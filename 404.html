@@ -47,6 +47,8 @@
     <div class="amb amb--forecast" data-amb="forecast"></div>
     <div class="amb amb--edge" data-amb="edge"></div>
   </div>
+  <!-- Data layer: live charts, streams and the lead globe, drawn on one canvas -->
+  <canvas id="data" aria-hidden="true"></canvas>
   <div class="grain" aria-hidden="true"></div>
   <div class="cursor" aria-hidden="true"><span></span></div>
   <div class="ray-label" aria-hidden="true"><i></i><span></span><b>Explore &rarr;</b></div>
@@ -255,36 +257,8 @@
         <p class="section-lead reveal-up">One dashboard, shared with you, updated live. No vanity metrics, no monthly PDF you never open.</p>
       </div>
 
-      <!-- Floating charts that wake up as they scroll into view -->
-      <div class="floaters" aria-hidden="true">
-        <div class="fl" data-speed="0.8" data-depth="18" data-spin="6" style="--x:60%; --y:2%; --rot:-2deg">
-          <div class="fcard fcard--chart" data-alive style="--c: var(--seo)">
-            <span class="fcard__label"><i></i>Weekly sessions</span>
-            <div class="fbars" style="--n:8">
-              <i style="--h:.3"></i><i style="--h:.42"></i><i style="--h:.38"></i><i style="--h:.55"></i><i style="--h:.5"></i><i style="--h:.7"></i><i style="--h:.78"></i><i style="--h:.95"></i>
-            </div>
-          </div>
-        </div>
-        <div class="fl fl--hide-m" data-speed="1.6" data-depth="30" data-spin="-8" style="--x:82%; --y:9%; --rot:3deg">
-          <div class="fcard fcard--donut" data-alive style="--c: var(--social)">
-            <svg class="fdonut fdonut--big" viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="18"/><circle class="fg" cx="22" cy="22" r="18" data-value="72"/></svg>
-            <b class="mono count" data-to="72" data-suffix="%">0%</b>
-            <span>Goal reached</span>
-          </div>
-        </div>
-        <div class="fl fl--hide-m" data-speed="1.1" data-depth="22" data-spin="4" style="--x:66%; --y:15%; --rot:-1deg">
-          <div class="fcard fcard--line" data-alive style="--c: var(--paid)">
-            <span class="fcard__label"><i></i>Conversion rate</span>
-            <svg viewBox="0 0 160 50" class="fline"><path class="fdraw" d="M0 44 L20 40 L40 42 L60 30 L80 33 L100 20 L120 22 L140 9 L160 4"/></svg>
-            <b class="mono count" data-to="6.4" data-decimals="1" data-suffix="%">0%</b>
-          </div>
-        </div>
-        <div class="fl fl--hide-m" data-speed="2.2" data-depth="40" style="--x:54%; --y:22%; --rot:2deg">
-          <div class="toast" data-alive style="--c: var(--content)"><i></i><span>New qualified lead</span><b class="mono">just now</b></div>
-        </div>
-      </div>
-
       <div class="board">
+        <div class="board__status mono" aria-hidden="true"><span class="board__dot"></span><span data-sync>Waiting for data</span><span class="board__sample">Sample data</span></div>
         <div class="board__kpis">
           <div class="kpi reveal-up" style="--c: var(--seo)">
             <span class="kpi__value mono count" data-to="312" data-prefix="+" data-suffix="%">+0%</span>

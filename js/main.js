@@ -2,6 +2,7 @@
 // Lenis runs on the GSAP ticker; ScrollTrigger drives the prism stage
 // (scene.js `state`) and the dashboard; Swiper handles the case studies.
 import { initScene, state } from './scene.js';
+import { initDataLayer } from './datalayer.js';
 
 const { gsap, ScrollTrigger, Lenis, Swiper } = window;
 gsap.registerPlugin(ScrollTrigger);
@@ -281,33 +282,46 @@ function buildReveals() {
     });
   });
 
-  // dashboard
+  // dashboard: every tile "fetches" its data first, then reveals
+  const tiles = $$('.board__kpis .kpi, .board__grid .panel');
+  if (!reduced) tiles.forEach((t) => t.classList.add('is-loading'));
+  const loaded = (tile, delay, fn) => {
+    if (reduced) { fn(); return; }
+    setTimeout(() => { tile.classList.remove('is-loading'); markSynced(); fn(); }, delay);
+  };
   ScrollTrigger.create({
     trigger: '.board', start: 'top 75%', once: true,
     onEnter: () => {
-      $$('.board__kpis .count').forEach((el, i) => setTimeout(() => countUp(el, 2), i * 120));
-      gsap.to('.kpi__bar i', { scaleX: 1, duration: 1.8, stagger: 0.12, ease: 'power3.out' });
+      boardFetching();
+      $$('.board__kpis .kpi').forEach((k, i) => loaded(k, 750 + i * 170, () => {
+        countUp($('.count', k), 2);
+        gsap.to($('.kpi__bar i', k), { scaleX: 1, duration: 1.8, ease: 'power3.out' });
+      }));
     },
   });
   ScrollTrigger.create({
     trigger: '.panel--chart', start: 'top 75%', once: true,
-    onEnter: () => {
+    onEnter: () => loaded($('.panel--chart'), 1100, () => {
       drawPath($('.linechart__line'), 2.4);
       gsap.to('.linechart__area', { opacity: 1, duration: 1.4, delay: 1.2 });
       gsap.to('.linechart__dot', { opacity: 1, duration: 0.4, delay: 2.3 });
-    },
+    }),
   });
   ScrollTrigger.create({
     trigger: '.panel--mix', start: 'top 80%', once: true,
-    onEnter: () => gsap.to('.mix b i', { scaleX: 1, duration: 1.6, stagger: 0.12, ease: 'power3.out' }),
+    onEnter: () => loaded($('.panel--mix'), 900, () => gsap.to('.mix b i', { scaleX: 1, duration: 1.6, stagger: 0.12, ease: 'power3.out' })),
   });
   ScrollTrigger.create({
     trigger: '.rings', start: 'top 80%', once: true,
-    onEnter: () => $$('.ring').forEach((r, i) => {
+    onEnter: () => loaded($('.panel--rings'), 1000, () => $$('.ring').forEach((r, i) => {
       const v = +r.dataset.value;
       gsap.to($('.ring__fg', r), { strokeDashoffset: 314.16 * (1 - v / 100), duration: 2, delay: i * 0.15, ease: 'power3.out' });
       countUp($('.count', r), 2);
-    }),
+    })),
+  });
+  ScrollTrigger.create({
+    trigger: '.panel--feed', start: 'top 85%', once: true,
+    onEnter: () => loaded($('.panel--feed'), 1200, () => {}),
   });
 
   // nav + rail
@@ -832,6 +846,7 @@ function buildAmbient() {
   const show = (key) => {
     if (key === current || !layers[key]) return;
     current = key;
+    dataLayer.setChapter(key);
     Object.entries(layers).forEach(([k, el]) => gsap.to(el, {
       opacity: k === key ? 1 : 0, duration: reduced ? 0 : 1.6, ease: 'power2.inOut', overwrite: true,
     }));
@@ -862,6 +877,41 @@ buildSimulator();
 buildSweeps();
 buildRefract();
 buildRayAim();
+/* ---------------------------------------------------------------
+   21. Sync status: "Fetching data", then "Synced Ns ago" with a quiet refresh
+---------------------------------------------------------------- */
+let lastSync = 0;
+const syncEl = $('[data-sync]');
+const statusEl = $('.board__status');
+function boardFetching() {
+  if (reduced) { markSynced(); return; }
+  statusEl.classList.add('is-fetching');
+  syncEl.textContent = 'Fetching data…';
+}
+function markSynced() {
+  lastSync = performance.now();
+  statusEl.classList.remove('is-fetching');
+  syncEl.textContent = 'Synced just now';
+  const dot = $('.board__dot');
+  dot.classList.remove('is-pulse'); void dot.offsetWidth; dot.classList.add('is-pulse');
+}
+setInterval(() => {
+  if (!lastSync || document.hidden) return;
+  const s = Math.round((performance.now() - lastSync) / 1000);
+  if (s >= 12 && !reduced) {
+    syncEl.textContent = 'Refreshing…';
+    setTimeout(() => {
+      markSynced();
+      const d = $('.linechart__dot');
+      d.classList.remove('is-pulse'); void d.getBoundingClientRect(); d.classList.add('is-pulse');
+    }, 700);
+    lastSync = performance.now() + 1e6; // wait for the refresh to finish
+    return;
+  }
+  if (s >= 0 && s < 1e5) syncEl.textContent = s < 2 ? 'Synced just now' : `Synced ${s}s ago`;
+}, 1000);
+
+const dataLayer = initDataLayer($('#data'), { reduced, isMobile: mobile, getVelocity: () => (lenis ? lenis.velocity : 0) });
 buildAmbient();
 buildSwipers();
 buildPointer();
