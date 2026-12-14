@@ -21,6 +21,8 @@ export const state = {
   focus: [1, 1, 1, 1],        // per-ray intensity
   converge: 0,                // 0 = spectrum, 1 = rays merge into one white beam
   opacity: 1,                 // whole stage fade (applied on the canvas element)
+  aim: 1,                     // 0..1 how much the cursor steers the incoming light (hero only)
+  hover: -1,                  // index of the ray under the cursor, -1 = none
 };
 
 const rayVertex = /* glsl */`
@@ -105,7 +107,7 @@ export function initScene(canvas, { mobile = false, reduced = false } = {}) {
     iridescenceIOR: 1.3,
     clearcoat: 0.3,
     clearcoatRoughness: 0.05,
-    envMapIntensity: 0.35,
+    envMapIntensity: 0.25,
     specularIntensity: 0.6,
     attenuationColor: new THREE.Color('#cfd8ff'),
     attenuationDistance: 6,
@@ -137,10 +139,13 @@ export function initScene(canvas, { mobile = false, reduced = false } = {}) {
   rig.add(glow);
 
   // Incoming white beam (from far left, rising slightly into the left face)
-  const beam = makeRay('#ffffff', 16, 0.24, 0.25);
-  beam.position.set(-16 * Math.cos(0.12) - 0.35, -16 * Math.sin(0.12) - 0.05, -0.3);
-  beam.rotation.z = 0.12;
+  // The beam always ends at the entry point on the left face; its angle can be steered by the cursor.
+  const ENTRY = new THREE.Vector2(-0.35, -0.05);
+  const BEAM_LEN = 16, BEAM_REST = 0.12;
+  const beam = makeRay('#ffffff', BEAM_LEN, 0.24, 0.25);
+  beam.position.z = -0.3;
   rig.add(beam);
+  let beamAngle = BEAM_REST;
 
   // Four outgoing rays from the right face
   const rays = CHANNEL_COLORS.map((col, i) => {
@@ -172,16 +177,55 @@ export function initScene(canvas, { mobile = false, reduced = false } = {}) {
   // ---- Post: bloom makes the rays read as light
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), mobile ? 0.7 : 0.9, 0.5, 0.35);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), mobile ? 0.7 : 0.9, 0.5, 0.45);
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
 
   // ---- Pointer parallax
-  const pointer = { x: 0, y: 0, sx: 0, sy: 0 };
+  const pointer = { x: 0, y: 0, sx: 0, sy: 0, ax: 0, ay: 0, cx: -1, cy: -1, has: false };
+  const finePointer = window.matchMedia('(pointer: fine)').matches && !reduced;
   window.addEventListener('pointermove', (e) => {
     pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
     pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
+    pointer.cx = e.clientX; pointer.cy = e.clientY; pointer.has = true;
   }, { passive: true });
+  document.addEventListener('pointerleave', () => { pointer.has = false; });
+
+  // cursor -> point on the z=0 plane -> rig space -> angle into the entry point
+  const v3 = new THREE.Vector3(), dir3 = new THREE.Vector3();
+  function cursorAngle() {
+    v3.set(pointer.ax, -pointer.ay, 0.5).unproject(camera);
+    dir3.copy(v3).sub(camera.position).normalize();
+    const d = -camera.position.z / dir3.z;
+    v3.copy(camera.position).addScaledVector(dir3, d);
+    rig.updateMatrixWorld();
+    rig.worldToLocal(v3);
+    const dx = Math.max(ENTRY.x - v3.x, 1.2); // light always arrives from the left
+    const ang = THREE.MathUtils.clamp(Math.atan((ENTRY.y - v3.y) / dx), -0.5, 0.6);
+    // to the right of the prism the cursor is exploring the rays: let the light settle
+    const weight = THREE.MathUtils.clamp((ENTRY.x - v3.x) / 2.5, 0, 1);
+    return THREE.MathUtils.lerp(BEAM_REST, ang, weight);
+  }
+
+  // which ray is under the cursor (screen-space distance to each ray's line)
+  const a3 = new THREE.Vector3(), b3 = new THREE.Vector3();
+  function rayUnderCursor() {
+    if (!pointer.has) return -1;
+    const w = window.innerWidth, h = window.innerHeight;
+    let best = -1, bestD = 26;
+    rays.forEach((r, i) => {
+      a3.set(0.3, 0, 0); r.localToWorld(a3).project(camera);
+      b3.set(7, 0, 0); r.localToWorld(b3).project(camera);
+      const ax = (a3.x + 1) / 2 * w, ay = (1 - a3.y) / 2 * h;
+      const bx = (b3.x + 1) / 2 * w, by = (1 - b3.y) / 2 * h;
+      const vx = bx - ax, vy = by - ay;
+      const t = ((pointer.cx - ax) * vx + (pointer.cy - ay) * vy) / (vx * vx + vy * vy);
+      if (t < 0 || t > 1.4) return;
+      const d = Math.hypot(ax + vx * t - pointer.cx, ay + vy * t - pointer.cy);
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    return best;
+  }
 
   function resize() {
     const w = window.innerWidth, h = window.innerHeight;
@@ -215,6 +259,18 @@ export function initScene(canvas, { mobile = false, reduced = false } = {}) {
     prism.rotation.z = state.turn * (Math.PI * 2 / 3) + idle;
     prism.rotation.y = state.spin + (reduced ? 0 : Math.sin(t * 0.3) * 0.22);
 
+    // cursor-aimed light (hero): smooth the cursor, then the beam angle
+    const aim = finePointer ? state.aim : 0;
+    pointer.ax += (pointer.x - pointer.ax) * 0.12;
+    pointer.ay += (pointer.y - pointer.ay) * 0.12;
+    const target = aim > 0.001 && pointer.has ? THREE.MathUtils.lerp(BEAM_REST, cursorAngle(), aim) : BEAM_REST;
+    beamAngle += (target - beamAngle) * 0.09;
+    beam.rotation.z = beamAngle;
+    beam.position.x = ENTRY.x - BEAM_LEN * Math.cos(beamAngle);
+    beam.position.y = ENTRY.y - BEAM_LEN * Math.sin(beamAngle);
+    const dev = beamAngle - BEAM_REST; // how far the light is steered
+    state.hover = aim > 0.5 && state.rays > 0.9 ? rayUnderCursor() : -1;
+
     beam.material.uniforms.uReveal.value = state.beam * 1.1;
     beam.material.uniforms.uTime.value = t;
     glow.material.opacity = Math.min(1, state.beam * 1.2) * (0.55 + 0.15 * Math.sin(t * 2));
@@ -224,9 +280,12 @@ export function initScene(canvas, { mobile = false, reduced = false } = {}) {
       const u = r.material.uniforms;
       u.uReveal.value = state.rays * 1.1;
       u.uTime.value = t;
-      u.uIntensity.value = state.focus[i] * (1 - c * 0.55);
+      const lit = state.hover === i ? 2.1 : state.hover >= 0 ? 0.55 : 1;
+      u.uIntensity.value = state.focus[i] * (1 - c * 0.55) * lit * (1 + Math.abs(dev) * 0.8);
       u.uColor.value.copy(baseCols[i]).lerp(white, c);
-      r.rotation.z = RAY_ANGLES[i] * (1 - c) + (-0.02) * c;
+      // steering the light bends and widens the spectrum
+      const spread = THREE.MathUtils.clamp(1 + dev * 1.6, 0.45, 1.9);
+      r.rotation.z = (RAY_ANGLES[i] * spread - dev * 0.75) * (1 - c) + (-0.02) * c;
     });
 
     dust.rotation.y = t * 0.01;

@@ -184,7 +184,8 @@ function buildStage() {
   gsap.matchMedia().add({ isMobile: '(max-width: 980px)', isDesktop: '(min-width: 981px)' }, () => {
     const k = K();
     Object.assign(state, k.hero);
-    stageTween('#noise', 'top bottom', 'top top', k.hero, k.noise, [1, 1, 1, 1], [0.5, 0.5, 0.5, 0.5]);
+    stageTween('#noise', 'top bottom', 'top top', k.hero, k.noise, [1, 1, 1, 1], [0.5, 0.5, 0.5, 0.5])
+      .fromTo(state, { aim: 1 }, { aim: 0, ease: 'none', immediateRender: false }, 0); // cursor steers the light only in the hero
     stageTween('#spectrum', 'top bottom', 'top top', k.noise, k.spec, [0.5, 0.5, 0.5, 0.5], SPEC_START);
     stageTween('#results', 'top bottom', 'top 30%', k.spec, k.res, SPEC_END, [0.8, 0.8, 0.8, 0.8]);
     const edge = stageTween('#edge', 'top bottom', 'top 15%', k.res, k.edge);
@@ -205,6 +206,7 @@ function setChannel(i) {
   activeChannel = i;
   const next = channels[i];
   dots.forEach((d, n) => d.classList.toggle('is-active', n === i));
+  document.documentElement.style.setProperty('--amb-c', AMB_COLORS[i]); // tint the spectrum room
   if (prev) {
     gsap.to(prev, { opacity: 0, y: -24, duration: 0.45, ease: 'power2.in', onComplete: () => prev.classList.remove('is-active') });
   }
@@ -218,6 +220,7 @@ function setChannel(i) {
 }
 
 let specSeen = false;
+let specST = null;
 function buildSpectrum() {
   // widgets only perform once the section is actually on screen
   ScrollTrigger.create({
@@ -227,7 +230,7 @@ function buildSpectrum() {
   });
   gsap.set(channels, { opacity: 0 });
   setChannel(0);
-  ScrollTrigger.create({
+  specST = ScrollTrigger.create({
     trigger: '#spectrum',
     pin: '.spectrum__pin',
     start: 'top top',
@@ -571,6 +574,281 @@ function buildFloaters() {
   }
 }
 
+/* ---------------------------------------------------------------
+   16. Cursor-aimed light: hover a ray to see its channel, click to go there
+---------------------------------------------------------------- */
+const CH_NAMES = ['Search & SEO', 'Paid media', 'Social & creators', 'Content & brand'];
+const CH_COLORS = ['var(--seo)', 'var(--paid)', 'var(--social)', 'var(--content)'];
+
+function goToChannel(i) {
+  if (!specST) return;
+  const y = specST.start + (specST.end - specST.start) * ((i + 0.5) / 4);
+  if (lenis) lenis.scrollTo(y, { duration: 2.2 });
+  else window.scrollTo(0, y);
+}
+
+function buildRayAim() {
+  if (reduced || !window.matchMedia('(pointer: fine)').matches) return;
+  const label = $('.ray-label');
+  const cur = $('.cursor');
+  const hint = $('.aim-hint');
+  let last = -2, mx = 0, my = 0;
+  window.addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  gsap.ticker.add(() => {
+    label.style.left = mx + 'px';
+    label.classList.toggle('is-left', mx > window.innerWidth - 280);
+    label.style.top = my + 'px';
+    const h = state.hover;
+    if (h === last) return;
+    last = h;
+    const on = h >= 0;
+    label.classList.toggle('is-on', on);
+    document.body.classList.toggle('on-ray', on);
+    cur.classList.toggle('is-ray', on);
+    if (on) {
+      label.style.setProperty('--c', CH_COLORS[h]);
+      cur.style.setProperty('--c', CH_COLORS[h]);
+      label.querySelector('span').textContent = CH_NAMES[h];
+    }
+  });
+  window.addEventListener('click', (e) => {
+    if (state.hover < 0 || e.target.closest('a, button, input, label')) return;
+    goToChannel(state.hover);
+  });
+  // the hint appears after the intro and leaves once the visitor has played with the light
+  gsap.to(hint, { opacity: 1, duration: 1, delay: 4.4 });
+  let moves = 0;
+  const onMove = () => {
+    if (++moves < 90) return;
+    gsap.to(hint, { opacity: 0, duration: 0.8 });
+    window.removeEventListener('pointermove', onMove);
+  };
+  window.addEventListener('pointermove', onMove, { passive: true });
+}
+
+/* ---------------------------------------------------------------
+   17. Headlines split into the spectrum with scroll speed and on hover
+---------------------------------------------------------------- */
+function buildRefract() {
+  if (reduced) return;
+  const root = document.documentElement;
+  const sTo = gsap.quickTo(root, '--s', { duration: 0.45, ease: 'power3.out' });
+  if (lenis) lenis.on('scroll', ({ velocity }) => sTo(Math.min(Math.abs(velocity) * 0.35, 12)));
+  // settle back to clean white when scrolling stops
+  let idle;
+  window.addEventListener('scroll', () => { clearTimeout(idle); idle = setTimeout(() => sTo(0), 120); }, { passive: true });
+
+  $$('.refract').forEach((el) => {
+    el.addEventListener('pointerenter', () => {
+      gsap.fromTo(el, { '--s': 9 }, {
+        '--s': 0, duration: 1.1, ease: 'elastic.out(1, 0.5)',
+        onComplete: () => el.style.removeProperty('--s'),
+      });
+    });
+  });
+}
+
+/* ---------------------------------------------------------------
+   18. A beam of light cuts across the screen at every new chapter
+---------------------------------------------------------------- */
+function buildSweeps() {
+  if (reduced) return;
+  const parts = [$('.sweep__beam'), $('.sweep__core')];
+  let dir = -1;
+  const run = (title) => {
+    dir *= -1;
+    const w = window.innerWidth;
+    const from = dir > 0 ? -0.75 * w : 1.25 * w;
+    const to = dir > 0 ? 1.25 * w : -0.75 * w;
+    gsap.killTweensOf(parts);
+    gsap.fromTo(parts, { x: from, rotation: 18 * dir, opacity: 1 }, {
+      x: to, duration: 1.2, ease: 'power2.inOut', stagger: 0.04,
+      onComplete: () => gsap.set(parts, { opacity: 0 }),
+    });
+    if (title) {
+      gsap.fromTo(title, { '--s': 16, filter: 'brightness(1.9)' }, {
+        '--s': 0, filter: 'brightness(1)', duration: 1.4, delay: 0.4, ease: 'power3.out',
+        onComplete: () => { title.style.removeProperty('--s'); title.style.removeProperty('filter'); },
+      });
+    }
+  };
+  $$('[data-chapter]:not(.hero)').forEach((sec) => {
+    const title = sec.querySelector('.refract, .noise__text');
+    ScrollTrigger.create({ trigger: sec.querySelector('.chapter') || sec, start: 'top 82%', onEnter: () => run(title) });
+  });
+}
+
+/* ---------------------------------------------------------------
+   19. Growth simulator (illustrative model, not a promise)
+---------------------------------------------------------------- */
+// cost per lead and value per lead by industry: typical ranges, replace with the agency's own numbers
+const SIM_IND = {
+  ecom: { cpl: 18, value: 95 },
+  saas: { cpl: 120, value: 1400 },
+  local: { cpl: 35, value: 260 },
+  hosp: { cpl: 24, value: 180 },
+};
+// how each channel ramps over the months: paid is fast, SEO and content compound
+const SIM_CH = [
+  { mult: 1.3, ramp: (m) => 0.12 + 1.15 * (1 - Math.exp(-m / 5)) },
+  { mult: 1.0, ramp: (m) => 0.62 + 0.4 * (1 - Math.exp(-m / 2)) },
+  { mult: 0.9, ramp: (m) => 0.35 + 0.75 * (1 - Math.exp(-m / 3.5)) },
+  { mult: 1.1, ramp: (m) => 0.22 + 0.95 * (1 - Math.exp(-m / 4.5)) },
+];
+
+function simModel(ind, budget, on) {
+  const n = on.filter(Boolean).length || 1;
+  const eff = Math.pow(budget / 10000, -0.12); // diminishing returns
+  const data = SIM_CH.map((c, i) => Array.from({ length: 12 }, (_, m) => (on[i] ? (budget / n) / SIM_IND[ind].cpl * c.mult * c.ramp(m + 1) * eff : 0)));
+  const total = data.reduce((s, d) => s + d.reduce((a, b) => a + b, 0), 0);
+  const m12 = data.reduce((s, d) => s + d[11], 0);
+  const rev = total * SIM_IND[ind].value;
+  return { data, m12, rev, roas: rev / (budget * 12) };
+}
+
+function smoothPath(pts) {
+  // Catmull-Rom through the points, as cubic beziers
+  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+  }
+  return d;
+}
+
+function buildSimulator() {
+  const root = $('.sim');
+  if (!root) return;
+  const areas = $$('[data-sim-areas] path', root);
+  const top = $('[data-sim-top]', root);
+  const dot = $('[data-sim-dot]', root);
+  const range = $('#sim-budget');
+  const budgetEl = $('[data-sim-budget]', root);
+  const kLeads = $('[data-sim="leads"]', root);
+  const kRev = $('[data-sim="rev"]', root);
+  const kRoas = $('[data-sim="roas"]', root);
+  const legend = $$('.sim__legend li', root);
+  const chBoxes = $$('input[name="ch"]', root);
+
+  const W = 600, H = 280, PAD = 26;
+  const shown = { data: SIM_CH.map(() => new Array(12).fill(0)), max: 1, leads: 0, rev: 0, roas: 0 };
+  let started = false;
+
+  const read = () => ({
+    ind: $('input[name="ind"]:checked', root).value,
+    budget: +range.value,
+    on: chBoxes.map((b) => b.checked),
+  });
+
+  function draw() {
+    const base = new Array(12).fill(0);
+    areas.forEach((path, i) => {
+      const topPts = [], basePts = [];
+      for (let m = 0; m < 12; m++) {
+        const x = (m / 11) * W;
+        basePts.push([x, H - (base[m] / shown.max) * (H - PAD)]);
+        base[m] += shown.data[i][m];
+        topPts.push([x, H - (base[m] / shown.max) * (H - PAD)]);
+      }
+      const back = basePts.slice().reverse();
+      path.setAttribute('d', `${smoothPath(topPts)} L${back[0][0]} ${back[0][1]} ${smoothPath(back).replace(/^M[^C]+/, '')} Z`);
+    });
+    const totalPts = base.map((v, m) => [(m / 11) * W, H - (v / shown.max) * (H - PAD)]);
+    top.setAttribute('d', smoothPath(totalPts));
+    dot.style.top = (totalPts[11][1] / H) * 100 + '%';
+    kLeads.textContent = Math.round(shown.leads).toLocaleString('en-US');
+    kRev.textContent = '$' + (shown.rev >= 1e6 ? (shown.rev / 1e6).toFixed(2) + 'M' : Math.round(shown.rev / 1000) + 'K');
+    kRoas.textContent = shown.roas.toFixed(1) + 'x';
+  }
+
+  function update(instant) {
+    const { ind, budget, on } = read();
+    budgetEl.textContent = '$' + budget.toLocaleString('en-US');
+    range.style.setProperty('--fill', ((budget - 2000) / 48000) * 100 + '%');
+    legend.forEach((li, i) => li.classList.toggle('is-off', !on[i]));
+    if (!started) return;
+    const r = simModel(ind, budget, on);
+    const maxTotal = Math.max(...Array.from({ length: 12 }, (_, m) => r.data.reduce((s, d) => s + d[m], 0)));
+    const from = { data: shown.data.map((d) => d.slice()), max: shown.max, leads: shown.leads, rev: shown.rev, roas: shown.roas };
+    const to = { data: r.data, max: maxTotal * 1.12, leads: r.m12, rev: r.rev, roas: r.roas };
+    const p = { t: 0 };
+    gsap.killTweensOf(shown);
+    gsap.to(p, {
+      t: 1, duration: instant || reduced ? 0 : 0.9, ease: 'power3.inOut', overwrite: true,
+      onUpdate: () => {
+        const t = p.t;
+        shown.data = from.data.map((d, i) => d.map((v, m) => v + (to.data[i][m] - v) * t));
+        // the scale moves a little behind the data, so growth feels like growth
+        shown.max = from.max + (to.max - from.max) * Math.min(1, t * 1.15);
+        shown.leads = from.leads + (to.leads - from.leads) * t;
+        shown.rev = from.rev + (to.rev - from.rev) * t;
+        shown.roas = from.roas + (to.roas - from.roas) * t;
+        draw();
+      },
+    });
+  }
+
+  range.addEventListener('input', () => update());
+  $$('input[name="ind"]', root).forEach((r) => r.addEventListener('change', () => update()));
+  chBoxes.forEach((b) => b.addEventListener('change', () => {
+    if (!chBoxes.some((x) => x.checked)) b.checked = true; // keep at least one channel
+    update();
+  }));
+
+  // the chart grows from zero the first time it is seen
+  shown.max = 1;
+  draw();
+  update();
+  ScrollTrigger.create({
+    trigger: '.sim__out', start: 'top 75%', once: true,
+    onEnter: () => {
+      started = true;
+      shown.max = simModel(read().ind, +range.value, read().on).m12 * 1.3; // start with a scale that makes the rise visible
+      update();
+    },
+  });
+
+  // carry the choices into the contact form
+  $('.sim__cta', root).addEventListener('click', () => {
+    const map = ['seo', 'paid', 'social', 'content'];
+    const on = read().on;
+    $$('.contact input[name="need"]').forEach((cb) => { cb.checked = on[map.indexOf(cb.value)]; });
+    const edge = $('#edge');
+    if (lenis) lenis.scrollTo(edge, { duration: 1.6, onComplete: () => $('#f-name').focus({ preventScroll: true }) });
+    else { edge.scrollIntoView(); $('#f-name').focus({ preventScroll: true }); }
+  });
+}
+
+/* ---------------------------------------------------------------
+   20. Ambient backgrounds: crossfade to each chapter's own room
+---------------------------------------------------------------- */
+const AMB_COLORS = ['#4de1ff', '#ffb547', '#ff4fa3', '#9b7bff'];
+function buildAmbient() {
+  const layers = {};
+  $$('.amb').forEach((a) => { layers[a.dataset.amb] = a; });
+  let current = null;
+  const show = (key) => {
+    if (key === current || !layers[key]) return;
+    current = key;
+    Object.entries(layers).forEach(([k, el]) => gsap.to(el, {
+      opacity: k === key ? 1 : 0, duration: reduced ? 0 : 1.6, ease: 'power2.inOut', overwrite: true,
+    }));
+  };
+  show('top');
+  $$('[data-chapter]').forEach((sec) => {
+    ScrollTrigger.create({
+      trigger: sec, start: 'top 55%', end: 'bottom 55%',
+      onToggle: (s) => { if (s.isActive) show(sec.dataset.chapter); },
+    });
+  });
+  // grid, lines and dots drift slowly with the scroll
+  if (!reduced) {
+    gsap.to(document.documentElement, { '--amb-y': '-600px', ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
+  }
+}
+
 wrapFloaters();
 gsap.set(widgets, { opacity: 0, visibility: 'hidden' });
 
@@ -580,6 +858,11 @@ buildMethod();
 if (stageOK) buildStage();
 buildReveals();
 buildFloaters();
+buildSimulator();
+buildSweeps();
+buildRefract();
+buildRayAim();
+buildAmbient();
 buildSwipers();
 buildPointer();
 buildForm();
