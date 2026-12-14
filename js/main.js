@@ -96,7 +96,9 @@ function countUp(el, duration = 1.8) {
   el._counted = true;
   const to = parseFloat(el.dataset.to);
   if (reduced) { el.textContent = formatNum(to, el); return; }
-  const o = { v: 0 };
+  const o = { v: parseFloat(el.dataset.from || 0) };
+  gsap.killTweensOf(el._countObj || {});
+  el._countObj = o;
   gsap.to(o, { v: to, duration, ease: 'power3.out', onUpdate: () => { el.textContent = formatNum(o.v, el); } });
 }
 function drawPath(path, duration = 1.6, delay = 0) {
@@ -212,9 +214,17 @@ function setChannel(i) {
   next.querySelector('.count')._counted = false;
   countUp(next.querySelector('.count'), 1.4);
   drawPath(next.querySelector('.draw'), 1.4, 0.3);
+  if (specSeen) showWidget(i);
 }
 
+let specSeen = false;
 function buildSpectrum() {
+  // widgets only perform once the section is actually on screen
+  ScrollTrigger.create({
+    trigger: '#spectrum', start: 'top 55%',
+    onEnter: () => { specSeen = true; showWidget(activeChannel); },
+    onLeaveBack: () => { specSeen = false; showWidget(-1); },
+  });
   gsap.set(channels, { opacity: 0 });
   setChannel(0);
   ScrollTrigger.create({
@@ -444,11 +454,132 @@ function buildForm() {
 /* ---------------------------------------------------------------
    Build
 ---------------------------------------------------------------- */
+/* ---------------------------------------------------------------
+   15. Floating layer: depth parallax, mouse depth, charts that wake up
+---------------------------------------------------------------- */
+function wrapFloaters() {
+  // .fl (scroll y via GSAP) > .fl__m (mouse depth, CSS vars) > .fl__in (idle bob)
+  $$('.fl').forEach((fl) => {
+    const inner = document.createElement('div');
+    inner.className = 'fl__in';
+    inner.style.setProperty('--bob', (5.5 + Math.random() * 3).toFixed(1) + 's');
+    inner.style.setProperty('--delay', (-Math.random() * 6).toFixed(1) + 's');
+    while (fl.firstChild) inner.appendChild(fl.firstChild);
+    const m = document.createElement('div');
+    m.className = 'fl__m';
+    m.style.setProperty('--d', fl.dataset.depth || 12);
+    m.appendChild(inner);
+    fl.appendChild(m);
+  });
+  $$('.widget').forEach((w) => {
+    const inner = document.createElement('div');
+    inner.className = 'fl__in';
+    inner.style.setProperty('--bob', '6.5s');
+    while (w.firstChild) inner.appendChild(w.firstChild);
+    w.appendChild(inner);
+  });
+}
+
+// run a card's "coming alive" sequence: bars grow, lines draw, donuts fill, numbers count
+function wake(root, replay = false) {
+  $$('.fbars i', root).forEach((b, i) => gsap.fromTo(b, { scaleY: 0 }, { scaleY: 1, duration: reduced ? 0 : 1.1, delay: 0.15 + i * 0.06, ease: 'back.out(1.6)' }));
+  $$('.fdraw', root).forEach((p) => drawPath(p, 1.4, 0.2));
+  $$('.fdonut .fg', root).forEach((c) => gsap.fromTo(c, { strokeDashoffset: 113.1 }, { strokeDashoffset: 113.1 * (1 - c.dataset.value / 100), duration: reduced ? 0 : 1.6, ease: 'power3.out' }));
+  $$('.count', root).forEach((el) => { if (replay) el._counted = false; countUp(el, 1.6); });
+}
+
+const widgets = $$('.widget');
+function showWidget(i) {
+  widgets.forEach((w, n) => {
+    if (n === i) {
+      gsap.killTweensOf(w);
+      gsap.set(w, { visibility: 'visible' });
+      gsap.fromTo(w, { opacity: 0, y: 60, scale: 0.85, rotation: -5 }, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.9, delay: 0.25, ease: 'back.out(1.5)' });
+      wake(w, true);
+    } else if (w.style.visibility === 'visible') {
+      gsap.killTweensOf(w);
+      gsap.to(w, { opacity: 0, y: -40, scale: 0.9, rotation: 4, duration: 0.4, ease: 'power2.in', onComplete: () => gsap.set(w, { visibility: 'hidden' }) });
+    }
+  });
+}
+
+function buildFloaters() {
+  // depth parallax: each floater travels at its own speed (and may tilt) through its section
+  $$('.fl[data-speed]').forEach((fl) => {
+    const s = +fl.dataset.speed;
+    const spin = +(fl.dataset.spin || 0);
+    gsap.fromTo(fl, { y: s * 140, rotation: -spin }, {
+      y: -s * 140, rotation: spin, ease: 'none',
+      scrollTrigger: { trigger: fl.closest('section'), start: 'top bottom', end: 'bottom top', scrub: true },
+    });
+  });
+
+  // the ad clutter dissolves while the real message is read
+  gsap.to('.fl--noise', {
+    opacity: 0, filter: 'blur(12px)', scale: 0.8, stagger: 0.06, ease: 'none',
+    scrollTrigger: { trigger: '.noise__text', start: 'top 65%', end: 'bottom 35%', scrub: true },
+  });
+
+  // charts and chips pop in and wake up the first time they enter
+  $$('.fl').forEach((fl) => {
+    const card = fl.querySelector('[data-alive], .mchip');
+    if (!card) return;
+    gsap.set(card, { opacity: 0, scale: 0.6, y: 40 });
+    ScrollTrigger.create({
+      trigger: fl, start: 'top 92%', end: 'bottom top',
+      onToggle: (s) => { card._vis = s.isActive; },
+      onEnter: () => {
+        if (card._woke) return;
+        card._woke = true;
+        gsap.to(card, { opacity: 1, scale: 1, y: 0, duration: 1.1, ease: 'back.out(1.7)' });
+        wake(card);
+      },
+    });
+  });
+
+  // stay alive: visible charts keep moving like live data
+  const TOASTS = ['New qualified lead', 'Demo booked', 'Cart recovered', 'Review: 5 stars', 'New subscriber'];
+  let toastI = 0;
+  setInterval(() => {
+    if (document.hidden || reduced) return;
+    $$('.fl [data-alive]').forEach((card) => {
+      if (!card._vis || !card._woke) return;
+      $$('.fbars i', card).forEach((b) => gsap.to(b, { scaleY: gsap.utils.random(0.55, 1.12), duration: 1.4, ease: 'power2.inOut' }));
+      if (card.classList.contains('toast')) {
+        card.querySelector('span').textContent = TOASTS[++toastI % TOASTS.length];
+        gsap.fromTo(card, { scale: 0.85, opacity: 0.4 }, { scale: 1, opacity: 1, duration: 0.7, ease: 'back.out(2)' });
+      }
+    });
+    const live = widgets[activeChannel];
+    if (live) {
+      $$('.fbars i', live).forEach((b) => gsap.to(b, { scaleY: gsap.utils.random(0.6, 1.08), duration: 1.4, ease: 'power2.inOut' }));
+      const likes = live.querySelector('.post .fcard__row > b.count');
+      if (likes && likes._countObj && !gsap.isTweening(likes._countObj)) {
+        likes._countObj.v += Math.floor(gsap.utils.random(12, 80));
+        likes.textContent = formatNum(likes._countObj.v, likes);
+      }
+    }
+  }, 2600);
+
+  // mouse depth for the whole layer
+  if (!reduced && window.matchMedia('(pointer: fine)').matches) {
+    const root = document.documentElement;
+    window.addEventListener('pointermove', (e) => {
+      root.style.setProperty('--mx', ((e.clientX / window.innerWidth) * 2 - 1).toFixed(3));
+      root.style.setProperty('--my', ((e.clientY / window.innerHeight) * 2 - 1).toFixed(3));
+    }, { passive: true });
+  }
+}
+
+wrapFloaters();
+gsap.set(widgets, { opacity: 0, visibility: 'hidden' });
+
 // pins first (in page order) so later triggers measure with pin spacing
 buildSpectrum();
 buildMethod();
 if (stageOK) buildStage();
 buildReveals();
+buildFloaters();
 buildSwipers();
 buildPointer();
 buildForm();

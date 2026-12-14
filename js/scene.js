@@ -105,8 +105,8 @@ export function initScene(canvas, { mobile = false, reduced = false } = {}) {
     iridescenceIOR: 1.3,
     clearcoat: 0.3,
     clearcoatRoughness: 0.05,
-    envMapIntensity: 0.55,
-    specularIntensity: 1,
+    envMapIntensity: 0.35,
+    specularIntensity: 0.6,
     attenuationColor: new THREE.Color('#cfd8ff'),
     attenuationDistance: 6,
   });
