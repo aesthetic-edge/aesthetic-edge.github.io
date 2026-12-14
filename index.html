@@ -3,588 +3,439 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aesthetic Edge Marketing | Light in. Growth out.</title>
-  <meta name="description" content="Aesthetic Edge is a digital marketing studio. We refract one brand into four channels, SEO, paid media, social and content, and measure every ray.">
-  <meta name="theme-color" content="#07070a">
+  <title>Aesthetic Edge | Marketing people stop scrolling for</title>
+  <meta name="description" content="Aesthetic Edge is a marketing studio. Films, reels and ads built for the feed, with the strategy and paid media behind them.">
+  <meta name="theme-color" content="#050506">
   <script>document.documentElement.classList.add('js');</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.6/swiper-bundle.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 
   <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-      }
-    }
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }
   </script>
 </head>
 <body class="is-loading">
 
-  <!-- Preloader -->
+  <!-- Loader: counts while the reel buffers -->
   <div class="loader" aria-hidden="true">
-    <div class="loader__inner">
-      <span class="loader__label">Calibrating signal</span>
-      <span class="loader__count"><span data-loader-count>000</span>%</span>
-      <span class="loader__bar"><i></i></span>
-    </div>
+    <span class="loader__label mono">Loading the reel</span>
+    <span class="loader__count mono"><span data-loader-count>00</span></span>
+    <span class="loader__bar"><i></i></span>
   </div>
 
-  <!-- Fixed 3D stage: the prism travels with the whole page -->
-  <canvas id="stage" aria-hidden="true"></canvas>
-  <!-- Ambient backgrounds: one mood per chapter, crossfaded on scroll -->
-  <div class="ambient" aria-hidden="true">
-    <div class="amb amb--top" data-amb="top"></div>
-    <div class="amb amb--noise" data-amb="noise"></div>
-    <div class="amb amb--spectrum" data-amb="spectrum"></div>
-    <div class="amb amb--results" data-amb="results"></div>
-    <div class="amb amb--method" data-amb="method"></div>
-    <div class="amb amb--work" data-amb="work"></div>
-    <div class="amb amb--forecast" data-amb="forecast"></div>
-    <div class="amb amb--edge" data-amb="edge"></div>
-  </div>
-  <!-- Data layer: live charts, streams and the lead globe, drawn on one canvas -->
-  <canvas id="data" aria-hidden="true"></canvas>
-  <div class="grain" aria-hidden="true"></div>
   <div class="cursor" aria-hidden="true"><span></span></div>
-  <div class="ray-label" aria-hidden="true"><i></i><span></span><b>Explore &rarr;</b></div>
-  <div class="sweep" aria-hidden="true"><i class="sweep__beam"></i><i class="sweep__core"></i></div>
 
-  <!-- Nav -->
   <header class="nav">
     <!-- LOGO: replace this wordmark with the real logo when it is ready -->
-    <a href="#top" class="wordmark" aria-label="Aesthetic Edge, back to top">
-      <span class="wordmark__mark" aria-hidden="true"></span>
-      <span class="wordmark__text">Aesthetic<b>Edge</b></span>
-    </a>
-    <nav class="nav__links" aria-label="Sections">
-      <a href="#spectrum">Services</a>
-      <a href="#results">Results</a>
-      <a href="#method">Method</a>
-      <a href="#work">Work</a>
-    </nav>
-    <a href="#edge" class="btn btn--small magnetic"><span>Start a project</span></a>
+    <a href="#top" class="wordmark" aria-label="Aesthetic Edge, back to top">Aesthetic<b>Edge</b></a>
+    <span class="nav__meta mono">Marketing studio</span>
+    <a href="#contact" class="btn btn--small"><span>Start a project</span></a>
   </header>
 
-  <!-- Journey progress (left rail) -->
-  <aside class="rail" aria-hidden="true">
-    <span class="rail__track"><i class="rail__fill"></i></span>
-    <ol class="rail__steps">
-      <li data-rail="top">00</li>
-      <li data-rail="noise">01</li>
-      <li data-rail="spectrum">02</li>
-      <li data-rail="results">03</li>
-      <li data-rail="method">04</li>
-      <li data-rail="work">05</li>
-      <li data-rail="forecast">06</li>
-      <li data-rail="edge">07</li>
-    </ol>
-  </aside>
-
   <main>
+    <!-- 00 · THE REEL: a ring of marketing videos around the viewer -->
+    <section class="intro" id="top">
+      <div class="intro__pin">
+        <canvas id="ring" aria-hidden="true"></canvas>
+        <div class="intro__shade" aria-hidden="true"></div>
 
-    <!-- 00 · HERO -->
-    <section class="hero" id="top" data-chapter="top">
-      <div class="hero__content">
-        <p class="eyebrow"><span class="dot"></span> Digital marketing studio</p>
-        <h1 class="hero__title refract">
-          <span class="line"><span class="split">Light in.</span></span>
-          <span class="line"><span class="split"><em>Growth</em> out.</span></span>
-        </h1>
-        <p class="hero__lead reveal-up">We take one brand and refract it into four channels: search, paid media, social and content. Then we measure every ray.</p>
-        <div class="hero__ctas reveal-up">
-          <a href="#edge" class="btn magnetic"><span>Book a strategy call</span></a>
-          <a href="#results" class="btn btn--ghost magnetic"><span>See the numbers</span></a>
+        <div class="beats">
+          <div class="beat beat--0">
+            <p class="kicker mono">Aesthetic Edge &mdash; Marketing studio</p>
+            <h1 class="beat__title">Marketing people <em>stop scrolling</em> for.</h1>
+          </div>
+          <div class="beat"><h2 class="beat__title">Films. Reels. Ads. <em>Made for the feed.</em></h2></div>
+          <div class="beat"><h2 class="beat__title">Every frame has one job: <em>sell.</em></h2></div>
+          <div class="beat"><h2 class="beat__title">Strategy, content and paid media, <em>in one room.</em></h2></div>
+          <div class="beat beat--end">
+            <h2 class="beat__title">Your brand <em>belongs here.</em></h2>
+            <a href="#contact" class="btn"><span>Start a project</span></a>
+          </div>
         </div>
+
+        <div class="intro__hud mono" aria-hidden="true">
+          <span class="hud__now"><i></i><span data-now>Reel 01 &mdash; Lum&eacute; skincare</span></span>
+          <span class="hud__progress"><span data-beat>01</span> / 05 <b><i></i></b></span>
+        </div>
+        <p class="intro__cue mono" aria-hidden="true">Scroll</p>
       </div>
-
-      <!-- Live HUD: the "results in motion" layer from the first frame -->
-      <div class="hud" aria-label="Live campaign snapshot">
-        <div class="hud__card hud__card--a">
-          <span class="hud__label"><i class="c-seo"></i>Organic sessions</span>
-          <span class="hud__value mono" data-live="sessions">48,210</span>
-          <svg class="hud__spark" viewBox="0 0 120 32" preserveAspectRatio="none"><path class="spark c-seo-stroke" d="M0 26 L15 24 L30 25 L45 18 L60 19 L75 12 L90 13 L105 6 L120 4"/></svg>
-        </div>
-        <div class="hud__card hud__card--b">
-          <span class="hud__label"><i class="c-paid"></i>ROAS</span>
-          <span class="hud__value mono" data-live="roas">4.8x</span>
-        </div>
-        <div class="hud__card hud__card--c">
-          <span class="hud__label"><i class="c-social"></i>Leads today</span>
-          <span class="hud__value mono" data-live="leads">127</span>
-        </div>
-      </div>
-
-      <p class="aim-hint mono" aria-hidden="true"><i></i>Move your cursor to aim the light</p>
-
-      <a href="#noise" class="scroll-cue" aria-label="Scroll to begin">
-        <span>Scroll to begin the journey</span><i></i>
-      </a>
     </section>
 
-    <!-- 01 · THE NOISE -->
-    <section class="noise" id="noise" data-chapter="noise">
-      <p class="chapter"><span>01</span> The noise</p>
-      <!-- Floating "noise": generic ad clutter that drifts, then fades as the message lands -->
-      <div class="floaters" aria-hidden="true">
-        <div class="fl fl--noise" data-speed="1.3" data-depth="22" style="--x:4%; --y:2%; --rot:-4deg"><span class="nchip">SALE 70% OFF!!!</span></div>
-        <div class="fl fl--noise" data-speed="0.6" data-depth="12" style="--x:66%; --y:-4%; --rot:3deg"><span class="nchip">Click here now &rarr;</span></div>
-        <div class="fl fl--noise fl--hide-m" data-speed="1.8" data-depth="30" style="--x:84%; --y:34%; --rot:-2deg"><span class="nchip nchip--ad"><i>Ad</i>You won’t believe #7</span></div>
-        <div class="fl fl--noise" data-speed="0.9" data-depth="16" style="--x:2%; --y:80%; --rot:5deg"><span class="nchip">Limited time only</span></div>
-        <div class="fl fl--noise fl--hide-m" data-speed="1.5" data-depth="26" style="--x:58%; --y:90%; --rot:-6deg"><span class="nchip">Subscribe!!</span></div>
-        <div class="fl fl--noise fl--hide-m" data-speed="0.4" data-depth="10" style="--x:36%; --y:-10%; --rot:2deg"><span class="nchip nchip--ad"><i>Ad</i>Free shipping*</span></div>
-        <div class="fl fl--noise fl--hide-m" data-speed="2.1" data-depth="34" style="--x:22%; --y:96%; --rot:-3deg"><span class="nchip">Trending now</span></div>
+    <!-- 02 · WORK UP CLOSE: one big video, the cases scroll beside it -->
+    <!-- PLACEHOLDER: clients, videos and numbers are samples until real cases arrive -->
+    <section class="work" id="work">
+      <div class="work__head">
+        <p class="kicker mono">02 &mdash; Work up close</p>
+        <h2 class="work__title">The work, <em>up close.</em></h2>
       </div>
-      <p class="noise__text scroll-words">Your customers scroll past thousands of messages a day. Most brands are just more noise in that stream. We find the one angle that cuts through, and then we turn it into a system.</p>
-    </section>
-
-    <!-- 02 · THE SPECTRUM (pinned, prism rotates through 4 channels) -->
-    <section class="spectrum" id="spectrum" data-chapter="spectrum">
-      <div class="spectrum__pin">
-        <p class="chapter"><span>02</span> The refraction</p>
-        <div class="spectrum__panels">
-
-          <article class="channel is-active" data-channel="0" style="--c: var(--seo)">
-            <span class="channel__index mono">01 / 04</span>
-            <h2 class="channel__title refract">Search <em>&amp;</em> SEO</h2>
-            <p class="channel__text">Technical SEO, content clusters and search visibility in AI answers. You get demand that compounds every month instead of rented traffic.</p>
-            <div class="channel__kpi">
-              <span class="mono count" data-to="214" data-prefix="+" data-suffix="%">+0%</span>
-              <span class="channel__kpi-label">organic traffic, 9 months</span>
-            </div>
-            <svg class="channel__chart" viewBox="0 0 300 80" preserveAspectRatio="none"><path class="draw" d="M0 72 C40 70 60 66 90 58 S150 50 180 36 S250 14 300 6"/></svg>
-          </article>
-
-          <article class="channel" data-channel="1" style="--c: var(--paid)">
-            <span class="channel__index mono">02 / 04</span>
-            <h2 class="channel__title refract">Paid <em>media</em></h2>
-            <p class="channel__text">Meta, Google, TikTok and LinkedIn campaigns built on creative testing and clean tracking. Budget only goes where it returns.</p>
-            <div class="channel__kpi">
-              <span class="mono count" data-to="4.8" data-decimals="1" data-suffix="x">0x</span>
-              <span class="channel__kpi-label">average return on ad spend</span>
-            </div>
-            <svg class="channel__chart" viewBox="0 0 300 80" preserveAspectRatio="none"><path class="draw" d="M0 70 L40 62 L70 66 L110 44 L140 50 L180 30 L220 34 L260 14 L300 10"/></svg>
-          </article>
-
-          <article class="channel" data-channel="2" style="--c: var(--social)">
-            <span class="channel__index mono">03 / 04</span>
-            <h2 class="channel__title refract">Social <em>&amp;</em> creators</h2>
-            <p class="channel__text">Short-form video, community and creator partnerships. A brand people recognise in the first second of the scroll.</p>
-            <div class="channel__kpi">
-              <span class="mono count" data-to="18" data-suffix="M+">0M+</span>
-              <span class="channel__kpi-label">organic views per year</span>
-            </div>
-            <svg class="channel__chart" viewBox="0 0 300 80" preserveAspectRatio="none"><path class="draw" d="M0 74 L30 70 L60 72 L90 60 L120 64 L150 40 L180 46 L210 22 L240 28 L270 12 L300 8"/></svg>
-          </article>
-
-          <article class="channel" data-channel="3" style="--c: var(--content)">
-            <span class="channel__index mono">04 / 04</span>
-            <h2 class="channel__title refract">Content <em>&amp;</em> brand</h2>
-            <p class="channel__text">Positioning, copy, design and email that turn attention into trust, and trust into revenue that keeps coming back.</p>
-            <div class="channel__kpi">
-              <span class="mono count" data-to="38" data-suffix="%">0%</span>
-              <span class="channel__kpi-label">of revenue from owned channels</span>
-            </div>
-            <svg class="channel__chart" viewBox="0 0 300 80" preserveAspectRatio="none"><path class="draw" d="M0 66 C50 64 70 60 100 52 S160 46 200 30 S260 20 300 12"/></svg>
-          </article>
-
-        </div>
-        <!-- One live widget per channel; pops in with its channel -->
-        <div class="widgets" aria-hidden="true">
-          <div class="widget" data-w="0" style="--c: var(--seo)">
-            <div class="fcard serp">
-              <span class="fcard__label"><i></i>Search results</span>
-              <span class="serp__url mono">yourbrand.com &rsaquo; growth</span>
-              <b class="serp__title">The growth studio your category is searching for</b>
-              <span class="serp__desc">Strategy, SEO and paid media for brands that want numbers, not noise.</span>
-              <span class="serp__rank">Position <b class="mono count" data-from="14" data-to="1" data-prefix="#">#14</b></span>
-            </div>
+      <div class="work__body">
+        <div class="work__stage">
+          <div class="work__glows" aria-hidden="true">
+        <img class="work__glow is-on" src="media/tile0.jpg" alt="">
+        <img class="work__glow" src="media/tile3.jpg" alt="">
+        <img class="work__glow" src="media/tile4.jpg" alt="">
+        <img class="work__glow" src="media/tile5.jpg" alt="">
+        <img class="work__glow" src="media/tile7.jpg" alt="">
           </div>
-          <div class="widget" data-w="1" style="--c: var(--paid)">
-            <div class="fcard">
-              <span class="fcard__label"><i></i>Spring launch · Meta + Google</span>
-              <div class="fbars" style="--n:7">
-                <i style="--h:.32"></i><i style="--h:.45"></i><i style="--h:.4"></i><i style="--h:.62"></i><i style="--h:.58"></i><i style="--h:.8"></i><i style="--h:.96"></i>
-              </div>
-              <div class="fcard__row"><span>ROAS</span><b class="mono count" data-to="4.8" data-decimals="1" data-suffix="x">0x</b></div>
+          <div class="stage">
+            <div class="stage__frame">
+          <video class="stage__video is-on" src="media/tile0.mp4" poster="media/tile0.jpg" muted loop playsinline preload="metadata"></video>
+          <video class="stage__video" src="media/tile3.mp4" poster="media/tile3.jpg" muted loop playsinline preload="metadata"></video>
+          <video class="stage__video" src="media/tile4.mp4" poster="media/tile4.jpg" muted loop playsinline preload="metadata"></video>
+          <video class="stage__video" src="media/tile5.mp4" poster="media/tile5.jpg" muted loop playsinline preload="metadata"></video>
+          <video class="stage__video" src="media/tile7.mp4" poster="media/tile7.jpg" muted loop playsinline preload="metadata"></video>
+              <i class="sc sc--tl"></i><i class="sc sc--tr"></i><i class="sc sc--bl"></i><i class="sc sc--br"></i>
             </div>
-          </div>
-          <div class="widget" data-w="2" style="--c: var(--social)">
-            <div class="fcard post">
-              <div class="post__head"><span class="post__avatar"></span><span class="mono">@yourbrand</span><span class="post__live">Reel</span></div>
-              <div class="post__media"><span class="post__play"></span></div>
-              <div class="fcard__row"><span class="post__heart">&#9829;</span><b class="mono count" data-to="24180">0</b><span class="post__views mono"><b class="count" data-to="1.2" data-decimals="1" data-suffix="M">0M</b> views</span></div>
-            </div>
-          </div>
-          <div class="widget" data-w="3" style="--c: var(--content)">
-            <div class="fcard">
-              <span class="fcard__label"><i></i>Email · Welcome flow</span>
-              <ul class="inbox">
-                <li><b>Your edge starts here</b><span class="mono">Sent</span></li>
-                <li><b>3 moves we’d make first</b><span class="mono">Day 2</span></li>
-                <li><b>The case study you asked for</b><span class="mono">Day 5</span></li>
-              </ul>
-              <div class="fcard__row">
-                <svg class="fdonut" viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="18"/><circle class="fg" cx="22" cy="22" r="18" data-value="48"/></svg>
-                <span>Open rate</span><b class="mono count" data-to="48" data-suffix="%">0%</b>
-              </div>
-            </div>
+            <div class="stage__bar mono"><span data-case-now>01</span><span class="stage__ticks"><i class="is-on"></i><i></i><i></i><i></i><i></i></span><span>05</span></div>
           </div>
         </div>
-        <div class="spectrum__dots" aria-hidden="true">
-          <i style="--c: var(--seo)"></i><i style="--c: var(--paid)"></i><i style="--c: var(--social)"></i><i style="--c: var(--content)"></i>
+        <div class="work__cases">
+        <article class="case" data-case="0">
+          <p class="case__meta mono"><span>01</span> Skincare launch</p>
+          <h3 class="case__client">Lumé</h3>
+          <p class="case__line">A new serum, zero awareness and six weeks to launch.</p>
+          <dl class="case__stats">
+            <div><dt class="mono">Views in launch month</dt><dd><span class="count" data-to="4.1" data-decimals="1" data-prefix="" data-suffix="M">0M</span></dd></div>
+            <div><dt class="mono">Return on ad spend</dt><dd><span class="count" data-to="3.6" data-decimals="1" data-prefix="" data-suffix="x">0x</span></dd></div>
+            <div><dt class="mono">Lift in site traffic</dt><dd><span class="count" data-to="212" data-decimals="0" data-prefix="+" data-suffix="%">+0%</span></dd></div>
+          </dl>
+          <ul class="case__tags mono"><li>Launch film</li><li>Paid social</li><li>Creators</li></ul>
+        </article>
+        <article class="case" data-case="1">
+          <p class="case__meta mono"><span>02</span> Fashion, SS27</p>
+          <h3 class="case__client">Atelier</h3>
+          <p class="case__line">Make a small label feel like a house.</p>
+          <dl class="case__stats">
+            <div><dt class="mono">Season reach</dt><dd><span class="count" data-to="1.9" data-decimals="1" data-prefix="" data-suffix="M">0M</span></dd></div>
+            <div><dt class="mono">Repeat buyers</dt><dd><span class="count" data-to="41" data-decimals="0" data-prefix="" data-suffix="%">0%</span></dd></div>
+            <div><dt class="mono">Engagement vs. last season</dt><dd><span class="count" data-to="2.4" data-decimals="1" data-prefix="" data-suffix="x">0x</span></dd></div>
+          </dl>
+          <ul class="case__tags mono"><li>Campaign</li><li>Lookbook film</li><li>Instagram</li></ul>
+        </article>
+        <article class="case" data-case="2">
+          <p class="case__meta mono"><span>03</span> Restaurant</p>
+          <h3 class="case__client">Golden Hour</h3>
+          <p class="case__line">Fill weekday tables without a single discount.</p>
+          <dl class="case__stats">
+            <div><dt class="mono">More weekday covers</dt><dd><span class="count" data-to="38" data-decimals="0" data-prefix="+" data-suffix="%">+0%</span></dd></div>
+            <div><dt class="mono">Bookings in a quarter</dt><dd><span class="count" data-to="9400" data-decimals="0" data-prefix="" data-suffix="">0</span></dd></div>
+            <div><dt class="mono">Discounts used</dt><dd><span class="count" data-to="0" data-decimals="0" data-prefix="" data-suffix="">0</span></dd></div>
+          </dl>
+          <ul class="case__tags mono"><li>Social content</li><li>Local search</li><li>Booking ads</li></ul>
+        </article>
+        <article class="case" data-case="3">
+          <p class="case__meta mono"><span>04</span> SaaS launch</p>
+          <h3 class="case__client">Northstack</h3>
+          <p class="case__line">Turn a product update into pipeline.</p>
+          <dl class="case__stats">
+            <div><dt class="mono">Demo requests</dt><dd><span class="count" data-to="1240" data-decimals="0" data-prefix="" data-suffix="">0</span></dd></div>
+            <div><dt class="mono">Lower cost per lead</dt><dd><span class="count" data-to="41" data-decimals="0" data-prefix="−" data-suffix="%">−0%</span></dd></div>
+            <div><dt class="mono">Pipeline to spend</dt><dd><span class="count" data-to="6.2" data-decimals="1" data-prefix="" data-suffix="x">0x</span></dd></div>
+          </dl>
+          <ul class="case__tags mono"><li>Launch video</li><li>LinkedIn ads</li><li>Landing page</li></ul>
+        </article>
+        <article class="case" data-case="4">
+          <p class="case__meta mono"><span>05</span> Travel</p>
+          <h3 class="case__client">Coastal Villas</h3>
+          <p class="case__line">Sell the stay before the season starts.</p>
+          <dl class="case__stats">
+            <div><dt class="mono">Summer occupancy</dt><dd><span class="count" data-to="92" data-decimals="0" data-prefix="" data-suffix="%">0%</span></dd></div>
+            <div><dt class="mono">Return on ad spend</dt><dd><span class="count" data-to="3.1" data-decimals="1" data-prefix="" data-suffix="x">0x</span></dd></div>
+            <div><dt class="mono">More direct bookings</dt><dd><span class="count" data-to="54" data-decimals="0" data-prefix="+" data-suffix="%">+0%</span></dd></div>
+          </dl>
+          <ul class="case__tags mono"><li>Destination film</li><li>Meta ads</li><li>Email</li></ul>
+        </article>
         </div>
       </div>
     </section>
 
-    <!-- Marquee transition -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Search</span><i></i><span>Paid media</span><i></i><span>Social</span><i></i><span>Content</span><i></i>
-        <span>Search</span><i></i><span>Paid media</span><i></i><span>Social</span><i></i><span>Content</span><i></i>
+    <!-- 03 · WHAT WE DO: one list, each line opens -->
+    <section class="services" id="services">
+      <div class="services__head">
+        <p class="kicker mono">03 &mdash; What we do</p>
+        <h2 class="services__title">Everything a brand needs <em>to be seen.</em></h2>
+        <p class="services__lead">Six disciplines under one roof, so the film, the post, the ad and the page all say the same thing.</p>
       </div>
-    </div>
-
-    <!-- 03 · RESULTS IN MOTION -->
-    <section class="results" id="results" data-chapter="results">
-      <div class="section-head">
-        <p class="chapter"><span>03</span> Results in motion</p>
-        <h2 class="section-title split-lines refract">Every ray ends in a <em>number</em>.</h2>
-        <p class="section-lead reveal-up">One dashboard, shared with you, updated live. No vanity metrics, no monthly PDF you never open.</p>
-      </div>
-
-      <div class="board">
-        <div class="board__status mono" aria-hidden="true"><span class="board__dot"></span><span data-sync>Waiting for data</span><span class="board__sample">Sample data</span></div>
-        <div class="board__kpis">
-          <div class="kpi reveal-up" style="--c: var(--seo)">
-            <span class="kpi__value mono count" data-to="312" data-prefix="+" data-suffix="%">+0%</span>
-            <span class="kpi__label">Qualified leads</span>
-            <span class="kpi__bar"><i></i></span>
-          </div>
-          <div class="kpi reveal-up" style="--c: var(--paid)">
-            <span class="kpi__value mono count" data-to="4.8" data-decimals="1" data-suffix="x">0x</span>
-            <span class="kpi__label">Average ROAS</span>
-            <span class="kpi__bar"><i></i></span>
-          </div>
-          <div class="kpi reveal-up" style="--c: var(--social)">
-            <span class="kpi__value mono count" data-to="41" data-prefix="-" data-suffix="%">-0%</span>
-            <span class="kpi__label">Cost per acquisition</span>
-            <span class="kpi__bar"><i></i></span>
-          </div>
-          <div class="kpi reveal-up" style="--c: var(--content)">
-            <span class="kpi__value mono count" data-to="92" data-suffix="%">0%</span>
-            <span class="kpi__label">Client retention</span>
-            <span class="kpi__bar"><i></i></span>
-          </div>
-        </div>
-
-        <div class="board__grid">
-          <div class="panel panel--chart reveal-up">
-            <div class="panel__head">
-              <span>Attributed revenue</span>
-              <span class="mono panel__tag">12 months</span>
+      <ul class="svc-list">
+        <li class="svc is-open" data-preview="0">
+          <button class="svc__head" type="button" aria-expanded="true" aria-controls="svc-0">
+            <span class="svc__idx mono">01</span>
+            <span class="svc__name">Brand films</span>
+            <span class="svc__icon" aria-hidden="true"></span>
+          </button>
+          <div class="svc__panel" id="svc-0" role="region">
+            <div class="svc__inner">
+              <p class="svc__line">Launch films, product films and the cut-downs that run everywhere.</p>
+              <ul class="svc__items mono"><li>Launch films</li><li>Product films</li><li>Cut-downs for every format</li><li>Motion graphics</li></ul>
             </div>
-            <svg class="linechart" viewBox="0 0 600 240" preserveAspectRatio="none" aria-label="Revenue rising over twelve months">
-              <defs>
-                <linearGradient id="spectrumStroke" x1="0" x2="1" y1="0" y2="0">
-                  <stop offset="0" stop-color="#4de1ff"/>
-                  <stop offset=".35" stop-color="#ffb547"/>
-                  <stop offset=".7" stop-color="#ff4fa3"/>
-                  <stop offset="1" stop-color="#9b7bff"/>
-                </linearGradient>
-                <linearGradient id="spectrumFill" x1="0" x2="0" y1="0" y2="1">
-                  <stop offset="0" stop-color="#9b7bff" stop-opacity=".28"/>
-                  <stop offset="1" stop-color="#9b7bff" stop-opacity="0"/>
-                </linearGradient>
-              </defs>
-              <g class="linechart__grid">
-                <line x1="0" x2="600" y1="60" y2="60"/><line x1="0" x2="600" y1="120" y2="120"/><line x1="0" x2="600" y1="180" y2="180"/>
-              </g>
-              <path class="linechart__area" d="M0 210 C50 205 80 200 110 190 S170 170 210 168 S270 140 320 130 S390 110 430 90 S510 60 545 40 S590 22 600 18 L600 240 L0 240 Z"/>
-              <path class="linechart__line draw" d="M0 210 C50 205 80 200 110 190 S170 170 210 168 S270 140 320 130 S390 110 430 90 S510 60 545 40 S590 22 600 18"/>
-              <circle class="linechart__dot" cx="600" cy="18" r="5"/>
+          </div>
+        </li>
+        <li class="svc" data-preview="1">
+          <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-1">
+            <span class="svc__idx mono">02</span>
+            <span class="svc__name">Social content</span>
+            <span class="svc__icon" aria-hidden="true"></span>
+          </button>
+          <div class="svc__panel" id="svc-1" role="region">
+            <div class="svc__inner">
+              <p class="svc__line">Reels, shorts and creator work, planned as a system rather than a post a day.</p>
+              <ul class="svc__items mono"><li>Content calendar</li><li>Reels and shorts</li><li>Creator partnerships</li><li>Community management</li></ul>
+            </div>
+          </div>
+        </li>
+        <li class="svc" data-preview="2">
+          <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-2">
+            <span class="svc__idx mono">03</span>
+            <span class="svc__name">Paid media</span>
+            <span class="svc__icon" aria-hidden="true"></span>
+          </button>
+          <div class="svc__panel" id="svc-2" role="region">
+            <div class="svc__inner">
+              <p class="svc__line">Meta, Google, TikTok and LinkedIn, run by the same people who make the ads.</p>
+              <ul class="svc__items mono"><li>Media buying</li><li>Creative testing</li><li>Retargeting</li><li>Weekly reporting</li></ul>
+            </div>
+          </div>
+        </li>
+        <li class="svc" data-preview="3">
+          <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-3">
+            <span class="svc__idx mono">04</span>
+            <span class="svc__name">Search &amp; SEO</span>
+            <span class="svc__icon" aria-hidden="true"></span>
+          </button>
+          <div class="svc__panel" id="svc-3" role="region">
+            <div class="svc__inner">
+              <p class="svc__line">Be the answer when people are ready to buy, on Google and in AI search.</p>
+              <ul class="svc__items mono"><li>Technical SEO</li><li>Search content</li><li>Local search</li><li>AI answers</li></ul>
+            </div>
+          </div>
+        </li>
+        <li class="svc" data-preview="4">
+          <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-4">
+            <span class="svc__idx mono">05</span>
+            <span class="svc__name">Strategy &amp; brand</span>
+            <span class="svc__icon" aria-hidden="true"></span>
+          </button>
+          <div class="svc__panel" id="svc-4" role="region">
+            <div class="svc__inner">
+              <p class="svc__line">The angle, the message and the plan that every channel follows.</p>
+              <ul class="svc__items mono"><li>Positioning</li><li>Messaging</li><li>Campaign planning</li><li>Brand identity</li></ul>
+            </div>
+          </div>
+        </li>
+        <li class="svc" data-preview="5">
+          <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-5">
+            <span class="svc__idx mono">06</span>
+            <span class="svc__name">Web &amp; landing pages</span>
+            <span class="svc__icon" aria-hidden="true"></span>
+          </button>
+          <div class="svc__panel" id="svc-5" role="region">
+            <div class="svc__inner">
+              <p class="svc__line">Pages built to turn the attention we earn into enquiries.</p>
+              <ul class="svc__items mono"><li>Landing pages</li><li>Websites</li><li>Conversion testing</li><li>Analytics</li></ul>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <!-- floating preview that follows the cursor over the list (desktop) -->
+      <div class="svc-preview" aria-hidden="true">
+      <video src="media/tile0.mp4" muted loop playsinline preload="metadata" data-pv="0"></video>
+      <video src="media/tile1.mp4" muted loop playsinline preload="metadata" data-pv="1"></video>
+      <video src="media/tile2.mp4" muted loop playsinline preload="metadata" data-pv="2"></video>
+      <video src="media/tile5.mp4" muted loop playsinline preload="metadata" data-pv="3"></video>
+      <video src="media/tile3.mp4" muted loop playsinline preload="metadata" data-pv="4"></video>
+      <video src="media/tile7.mp4" muted loop playsinline preload="metadata" data-pv="5"></video>
+      </div>
+    </section>
+
+    <!-- 04 · HOW WE WORK: four steps on a track that slides sideways as you scroll -->
+    <section class="process" id="process">
+      <div class="process__pin">
+        <div class="process__head">
+          <p class="kicker mono">04 &mdash; How we work</p>
+          <h2 class="process__title">Four steps. <em>No guesswork.</em></h2>
+        </div>
+        <div class="process__track">
+          <div class="process__rail" aria-hidden="true"><i></i></div>
+          <article class="step">
+            <div class="step__top"><span class="step__dot"></span><span class="step__when mono">Week 1</span></div>
+            <span class="step__num">01</span>
+            <h3 class="step__name">Listen</h3>
+            <p class="step__line">We learn the business, the buyer and the numbers that matter before we touch a camera.</p>
+            <ul class="step__out mono"><li>Discovery call</li><li>Audit of channels and ads</li><li>Goals we can measure</li></ul>
+          </article>
+          <article class="step">
+            <div class="step__top"><span class="step__dot"></span><span class="step__when mono">Week 2</span></div>
+            <span class="step__num">02</span>
+            <h3 class="step__name">Plan</h3>
+            <p class="step__line">One angle, one message, and a plan for where every piece will run.</p>
+            <ul class="step__out mono"><li>Strategy and positioning</li><li>Content and media plan</li><li>Budget split</li></ul>
+          </article>
+          <article class="step">
+            <div class="step__top"><span class="step__dot"></span><span class="step__when mono">Weeks 3–6</span></div>
+            <span class="step__num">03</span>
+            <h3 class="step__name">Make</h3>
+            <p class="step__line">Films, reels, ads and pages, made in-house and cut for every format.</p>
+            <ul class="step__out mono"><li>Shoot and edit</li><li>Ad variations to test</li><li>Landing pages</li></ul>
+          </article>
+          <article class="step">
+            <div class="step__top"><span class="step__dot"></span><span class="step__when mono">Every week after</span></div>
+            <span class="step__num">04</span>
+            <h3 class="step__name">Grow</h3>
+            <p class="step__line">We launch, test, keep what sells and put more behind it.</p>
+            <ul class="step__out mono"><li>Launch and testing</li><li>Weekly report</li><li>Monthly review</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · THE NUMBERS -->
+    <!-- PLACEHOLDER: figures and client names are samples until real ones arrive -->
+    <section class="numbers" id="numbers">
+      <div class="numbers__head">
+        <p class="kicker mono">05 &mdash; The numbers</p>
+        <h2 class="numbers__title">Pretty is nice. <em>Profit is the point.</em></h2>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <p class="stat__label mono"><span>01</span> Ad spend managed</p>
+          <p class="stat__num"><span class="count" data-to="48" data-decimals="0" data-prefix="$" data-suffix="M">$0M</span></p>
+          <div class="stat__foot">
+            <p class="stat__note">Across Meta, Google, TikTok and LinkedIn</p>
+            <svg class="spark" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="sg0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+              <path class="spark__area" d="M0 56 L10.4 54.4 L20.9 62 L31.3 54.9 L41.7 56.8 L52.2 51.2 L62.6 57.2 L73 50.1 L83.5 47.9 L93.9 47.1 L104.3 49.6 L114.8 45.3 L125.2 39.8 L135.7 39.9 L146.1 38 L156.5 29.9 L167 34.3 L177.4 30.2 L187.8 28.2 L198.3 20.3 L208.7 17.8 L219.1 15.3 L229.6 15.4 L240 10.7 L240 64 L0 64 Z" fill="url(#sg0)"/>
+              <path class="spark__line" d="M0 56 L10.4 54.4 L20.9 62 L31.3 54.9 L41.7 56.8 L52.2 51.2 L62.6 57.2 L73 50.1 L83.5 47.9 L93.9 47.1 L104.3 49.6 L114.8 45.3 L125.2 39.8 L135.7 39.9 L146.1 38 L156.5 29.9 L167 34.3 L177.4 30.2 L187.8 28.2 L198.3 20.3 L208.7 17.8 L219.1 15.3 L229.6 15.4 L240 10.7" pathLength="1"/>
+              <circle class="spark__dot" cx="240" cy="10.7" r="3"/>
             </svg>
-            <div class="linechart__axis mono"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span><span>Nov</span></div>
-          </div>
-
-          <div class="panel panel--mix reveal-up">
-            <div class="panel__head"><span>Channel mix</span><span class="mono panel__tag">Share of revenue</span></div>
-            <ul class="mix">
-              <li style="--c: var(--seo); --w: 34%"><span>Search</span><span class="mono">34%</span><b><i></i></b></li>
-              <li style="--c: var(--paid); --w: 28%"><span>Paid media</span><span class="mono">28%</span><b><i></i></b></li>
-              <li style="--c: var(--social); --w: 22%"><span>Social</span><span class="mono">22%</span><b><i></i></b></li>
-              <li style="--c: var(--content); --w: 16%"><span>Content &amp; email</span><span class="mono">16%</span><b><i></i></b></li>
-            </ul>
-          </div>
-
-          <div class="panel panel--rings reveal-up">
-            <div class="panel__head"><span>Health</span><span class="mono panel__tag">This quarter</span></div>
-            <div class="rings">
-              <figure class="ring" style="--c: var(--seo)" data-value="76">
-                <svg viewBox="0 0 120 120"><circle class="ring__bg" cx="60" cy="60" r="50"/><circle class="ring__fg" cx="60" cy="60" r="50"/></svg>
-                <figcaption><b class="mono count" data-to="76" data-suffix="%">0%</b><span>Brand search lift</span></figcaption>
-              </figure>
-              <figure class="ring" style="--c: var(--social)" data-value="58">
-                <svg viewBox="0 0 120 120"><circle class="ring__bg" cx="60" cy="60" r="50"/><circle class="ring__fg" cx="60" cy="60" r="50"/></svg>
-                <figcaption><b class="mono count" data-to="58" data-suffix="%">0%</b><span>Engagement rate gain</span></figcaption>
-              </figure>
-            </div>
-          </div>
-
-          <div class="panel panel--feed reveal-up">
-            <div class="panel__head"><span>Live feed</span><span class="mono panel__tag live"><i></i>Live</span></div>
-            <ul class="feed" data-feed></ul>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- 04 · THE METHOD (horizontal pinned) -->
-    <section class="method" id="method" data-chapter="method">
-      <div class="method__pin">
-        <div class="method__head">
-          <p class="chapter"><span>04</span> The method</p>
-          <h2 class="section-title refract">Five steps from <em>signal</em> to scale.</h2>
-        </div>
-        <div class="method__track">
-          <span class="method__line"><i></i></span>
-          <article class="step">
-            <span class="step__num mono">01</span>
-            <h3>Audit</h3>
-            <p>We map your funnel, tracking, competitors and creative. You find out where the money leaks before you spend more.</p>
-          </article>
-          <article class="step">
-            <span class="step__num mono">02</span>
-            <h3>Angle</h3>
-            <p>Positioning and messaging that set you apart. One sharp idea that every channel can carry.</p>
-          </article>
-          <article class="step">
-            <span class="step__num mono">03</span>
-            <h3>Launch</h3>
-            <p>Campaigns, content and landing pages go live together, with clean measurement from the first day.</p>
-          </article>
-          <article class="step">
-            <span class="step__num mono">04</span>
-            <h3>Optimise</h3>
-            <p>Weekly creative tests and budget shifts, driven by the dashboard rather than by opinions.</p>
-          </article>
-          <article class="step">
-            <span class="step__num mono">05</span>
-            <h3>Scale</h3>
-            <p>We double down on what works, open new channels and markets, and keep cost per result in check.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 · PROOF (Swiper) -->
-    <section class="work" id="work" data-chapter="work">
-      <div class="section-head section-head--row">
-        <div>
-          <p class="chapter"><span>05</span> Proof</p>
-          <h2 class="section-title split-lines refract">Case studies, <em>in numbers</em>.</h2>
-        </div>
-        <div class="work__nav">
-          <button class="round-btn work__prev" aria-label="Previous case study">&larr;</button>
-          <button class="round-btn work__next" aria-label="Next case study">&rarr;</button>
-        </div>
-      </div>
-
-      <!-- PLACEHOLDER case studies: replace with real clients and real numbers -->
-      <div class="swiper work__swiper">
-        <div class="swiper-wrapper">
-          <article class="swiper-slide case" style="--c1: var(--seo); --c2: var(--content)">
-            <div class="case__art"><span class="case__tag mono">E-commerce · Skincare</span></div>
-            <div class="case__body">
-              <h3>From invisible to page one in a crowded category.</h3>
-              <ul class="case__stats">
-                <li><b class="mono">+214%</b><span>Organic traffic</span></li>
-                <li><b class="mono">3.1x</b><span>Revenue from search</span></li>
-              </ul>
-              <span class="case__channels">SEO · Content</span>
-            </div>
-          </article>
-          <article class="swiper-slide case" style="--c1: var(--paid); --c2: var(--social)">
-            <div class="case__art"><span class="case__tag mono">B2B · SaaS</span></div>
-            <div class="case__body">
-              <h3>Cutting the cost of a demo almost in half.</h3>
-              <ul class="case__stats">
-                <li><b class="mono">-46%</b><span>Cost per demo</span></li>
-                <li><b class="mono">+180%</b><span>Pipeline value</span></li>
-              </ul>
-              <span class="case__channels">Paid · LinkedIn</span>
-            </div>
-          </article>
-          <article class="swiper-slide case" style="--c1: var(--social); --c2: var(--paid)">
-            <div class="case__art"><span class="case__tag mono">Hospitality · Boutique hotel</span></div>
-            <div class="case__body">
-              <h3>A short-form video engine that fills rooms off-season.</h3>
-              <ul class="case__stats">
-                <li><b class="mono">9.4M</b><span>Organic views</span></li>
-                <li><b class="mono">+62%</b><span>Direct bookings</span></li>
-              </ul>
-              <span class="case__channels">Social · Creators</span>
-            </div>
-          </article>
-          <article class="swiper-slide case" style="--c1: var(--content); --c2: var(--seo)">
-            <div class="case__art"><span class="case__tag mono">Professional services</span></div>
-            <div class="case__body">
-              <h3>Repositioning a firm to win bigger clients.</h3>
-              <ul class="case__stats">
-                <li><b class="mono">2.4x</b><span>Average deal size</span></li>
-                <li><b class="mono">+88%</b><span>Inbound leads</span></li>
-              </ul>
-              <span class="case__channels">Brand · Content · SEO</span>
-            </div>
-          </article>
-          <article class="swiper-slide case" style="--c1: var(--paid); --c2: var(--seo)">
-            <div class="case__art"><span class="case__tag mono">Retail · Home goods</span></div>
-            <div class="case__body">
-              <h3>Scaling paid social without the CPA climbing.</h3>
-              <ul class="case__stats">
-                <li><b class="mono">5.2x</b><span>ROAS at 3x spend</span></li>
-                <li><b class="mono">-28%</b><span>CPA</span></li>
-              </ul>
-              <span class="case__channels">Paid · Creative testing</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Testimonials marquee (PLACEHOLDER quotes) -->
-    <section class="voices" aria-label="What clients say">
-      <div class="swiper voices__swiper">
-        <div class="swiper-wrapper">
-          <blockquote class="swiper-slide voice"><p>“For the first time we know exactly which channel pays for itself.”</p><cite>Founder, DTC apparel brand</cite></blockquote>
-          <blockquote class="swiper-slide voice"><p>“The dashboard alone changed how our board talks about marketing.”</p><cite>CMO, B2B software</cite></blockquote>
-          <blockquote class="swiper-slide voice"><p>“They found an angle we had been circling for two years.”</p><cite>Owner, boutique hotel group</cite></blockquote>
-          <blockquote class="swiper-slide voice"><p>“Fast, sharp and honest about what isn’t working.”</p><cite>Head of growth, fintech</cite></blockquote>
-          <blockquote class="swiper-slide voice"><p>“Our content finally sounds like us, and it sells.”</p><cite>Partner, consulting firm</cite></blockquote>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06 · FORECAST (growth simulator) -->
-    <section class="sim" id="forecast" data-chapter="forecast">
-      <div class="section-head">
-        <p class="chapter"><span>06</span> Forecast</p>
-        <h2 class="section-title split-lines refract">See your growth <em>before</em> you start.</h2>
-        <p class="section-lead reveal-up">Pick an industry, a budget and your channels. The chart redraws live with a typical twelve-month curve.</p>
-      </div>
-
-      <div class="sim__grid reveal-up">
-        <form class="sim__controls" onsubmit="return false">
-          <fieldset class="sim__group">
-            <legend>Industry</legend>
-            <div class="seg">
-              <label><input type="radio" name="ind" value="ecom" checked><span>E-commerce</span></label>
-              <label><input type="radio" name="ind" value="saas"><span>B2B / SaaS</span></label>
-              <label><input type="radio" name="ind" value="local"><span>Local services</span></label>
-              <label><input type="radio" name="ind" value="hosp"><span>Hospitality</span></label>
-            </div>
-          </fieldset>
-
-          <div class="sim__group">
-            <label for="sim-budget" class="sim__label">Monthly budget <b class="mono" data-sim-budget>$10,000</b></label>
-            <input id="sim-budget" class="range" type="range" min="2000" max="50000" step="500" value="10000">
-            <div class="range__scale mono"><span>$2K</span><span>$50K</span></div>
-          </div>
-
-          <fieldset class="sim__group">
-            <legend>Channels</legend>
-            <div class="chips">
-              <label style="--c: var(--seo)"><input type="checkbox" name="ch" value="0" checked><span>SEO</span></label>
-              <label style="--c: var(--paid)"><input type="checkbox" name="ch" value="1" checked><span>Paid media</span></label>
-              <label style="--c: var(--social)"><input type="checkbox" name="ch" value="2" checked><span>Social</span></label>
-              <label style="--c: var(--content)"><input type="checkbox" name="ch" value="3"><span>Content &amp; brand</span></label>
-            </div>
-          </fieldset>
-
-          <button type="button" class="btn magnetic sim__cta"><span>Get my real forecast</span></button>
-          <p class="sim__note">Illustrative estimate from typical industry ranges, not a promise. Your real forecast comes with the audit.</p>
-        </form>
-
-        <div class="sim__out">
-          <div class="sim__kpis">
-            <div><span>Leads per month, month 12</span><b class="mono" data-sim="leads">0</b></div>
-            <div><span>Pipeline value, 12 months</span><b class="mono" data-sim="rev">$0</b></div>
-            <div><span>Projected return</span><b class="mono" data-sim="roas">0x</b></div>
-          </div>
-          <div class="sim__chartwrap">
-            <svg class="sim__chart" viewBox="0 0 600 280" preserveAspectRatio="none" aria-label="Projected monthly leads by channel over twelve months">
-              <defs>
-                <linearGradient id="simG0" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4de1ff" stop-opacity=".75"/><stop offset="1" stop-color="#4de1ff" stop-opacity=".12"/></linearGradient>
-                <linearGradient id="simG1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffb547" stop-opacity=".75"/><stop offset="1" stop-color="#ffb547" stop-opacity=".12"/></linearGradient>
-                <linearGradient id="simG2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff4fa3" stop-opacity=".75"/><stop offset="1" stop-color="#ff4fa3" stop-opacity=".12"/></linearGradient>
-                <linearGradient id="simG3" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9b7bff" stop-opacity=".75"/><stop offset="1" stop-color="#9b7bff" stop-opacity=".12"/></linearGradient>
-              </defs>
-              <g class="sim__lines"><line x1="0" x2="600" y1="70" y2="70"/><line x1="0" x2="600" y1="140" y2="140"/><line x1="0" x2="600" y1="210" y2="210"/></g>
-              <g data-sim-areas>
-                <path fill="url(#simG0)"/><path fill="url(#simG1)"/><path fill="url(#simG2)"/><path fill="url(#simG3)"/>
-              </g>
-              <path class="sim__top" data-sim-top/>
+        <div class="stat">
+          <p class="stat__label mono"><span>02</span> Average return on ad spend</p>
+          <p class="stat__num"><span class="count" data-to="3.4" data-decimals="1" data-prefix="" data-suffix="x">0x</span></p>
+          <div class="stat__foot">
+            <p class="stat__note">Blended, last 12 months</p>
+            <svg class="spark" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="sg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+              <path class="spark__area" d="M0 57.9 L10.4 58.4 L20.9 52.6 L31.3 53.3 L41.7 54.5 L52.2 53.9 L62.6 48 L73 54.7 L83.5 50 L93.9 46.4 L104.3 43.3 L114.8 45.8 L125.2 42.4 L135.7 35.1 L146.1 36.3 L156.5 31.6 L167 32.5 L177.4 25.8 L187.8 26 L198.3 22.6 L208.7 17.4 L219.1 13.6 L229.6 16 L240 12.8 L240 64 L0 64 Z" fill="url(#sg1)"/>
+              <path class="spark__line" d="M0 57.9 L10.4 58.4 L20.9 52.6 L31.3 53.3 L41.7 54.5 L52.2 53.9 L62.6 48 L73 54.7 L83.5 50 L93.9 46.4 L104.3 43.3 L114.8 45.8 L125.2 42.4 L135.7 35.1 L146.1 36.3 L156.5 31.6 L167 32.5 L177.4 25.8 L187.8 26 L198.3 22.6 L208.7 17.4 L219.1 13.6 L229.6 16 L240 12.8" pathLength="1"/>
+              <circle class="spark__dot" cx="240" cy="12.8" r="3"/>
             </svg>
-            <span class="sim__dot" data-sim-dot></span>
           </div>
-          <div class="sim__axis mono"><span>M1</span><span>M3</span><span>M6</span><span>M9</span><span>M12</span></div>
-          <ul class="sim__legend">
-            <li style="--c: var(--seo)">SEO</li><li style="--c: var(--paid)">Paid</li><li style="--c: var(--social)">Social</li><li style="--c: var(--content)">Content</li>
-          </ul>
+        </div>
+        <div class="stat">
+          <p class="stat__label mono"><span>03</span> Views delivered</p>
+          <p class="stat__num"><span class="count" data-to="1.2" data-decimals="1" data-prefix="" data-suffix="B">0B</span></p>
+          <div class="stat__foot">
+            <p class="stat__note">Films, reels and ads</p>
+            <svg class="spark" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="sg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+              <path class="spark__area" d="M0 59.8 L10.4 62 L20.9 54.7 L31.3 51.7 L41.7 52.1 L52.2 56.6 L62.6 49.2 L73 49.1 L83.5 52.1 L93.9 45.7 L104.3 46.5 L114.8 46.4 L125.2 45.1 L135.7 38.9 L146.1 34.6 L156.5 33.4 L167 30.7 L177.4 29 L187.8 23.8 L198.3 24.8 L208.7 17 L219.1 18.3 L229.6 10.4 L240 8.9 L240 64 L0 64 Z" fill="url(#sg2)"/>
+              <path class="spark__line" d="M0 59.8 L10.4 62 L20.9 54.7 L31.3 51.7 L41.7 52.1 L52.2 56.6 L62.6 49.2 L73 49.1 L83.5 52.1 L93.9 45.7 L104.3 46.5 L114.8 46.4 L125.2 45.1 L135.7 38.9 L146.1 34.6 L156.5 33.4 L167 30.7 L177.4 29 L187.8 23.8 L198.3 24.8 L208.7 17 L219.1 18.3 L229.6 10.4 L240 8.9" pathLength="1"/>
+              <circle class="spark__dot" cx="240" cy="8.9" r="3"/>
+            </svg>
+          </div>
+        </div>
+        <div class="stat">
+          <p class="stat__label mono"><span>04</span> Brands grown</p>
+          <p class="stat__num"><span class="count" data-to="120" data-decimals="0" data-prefix="" data-suffix="+">0+</span></p>
+          <div class="stat__foot">
+            <p class="stat__note">From first launch to category leader</p>
+            <svg class="spark" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="sg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+              <path class="spark__area" d="M0 56.9 L10.4 62 L20.9 57.3 L31.3 59.7 L41.7 55.6 L52.2 52.5 L62.6 47.4 L73 47.3 L83.5 53.9 L93.9 46.8 L104.3 41.7 L114.8 45.5 L125.2 41.1 L135.7 41.8 L146.1 33 L156.5 34.8 L167 33.4 L177.4 28 L187.8 23.5 L198.3 21.4 L208.7 17.6 L219.1 17.7 L229.6 15.7 L240 11.8 L240 64 L0 64 Z" fill="url(#sg3)"/>
+              <path class="spark__line" d="M0 56.9 L10.4 62 L20.9 57.3 L31.3 59.7 L41.7 55.6 L52.2 52.5 L62.6 47.4 L73 47.3 L83.5 53.9 L93.9 46.8 L104.3 41.7 L114.8 45.5 L125.2 41.1 L135.7 41.8 L146.1 33 L156.5 34.8 L167 33.4 L177.4 28 L187.8 23.5 L198.3 21.4 L208.7 17.6 L219.1 17.7 L229.6 15.7 L240 11.8" pathLength="1"/>
+              <circle class="spark__dot" cx="240" cy="11.8" r="3"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="marquee" aria-label="Brands we work with">
+        <p class="marquee__label mono">Trusted by</p>
+        <div class="marquee__track">
+          <ul><li>Lumé</li><li aria-hidden="true" class="sep">&#10022;</li><li>Atelier</li><li aria-hidden="true" class="sep">&#10022;</li><li>Golden Hour</li><li aria-hidden="true" class="sep">&#10022;</li><li>Northstack</li><li aria-hidden="true" class="sep">&#10022;</li><li>Coastal Villas</li><li aria-hidden="true" class="sep">&#10022;</li><li>Maison Verre</li><li aria-hidden="true" class="sep">&#10022;</li><li>Kinfolk Coffee</li><li aria-hidden="true" class="sep">&#10022;</li><li>Arcline</li><li aria-hidden="true" class="sep">&#10022;</li><li>Nord Supply</li><li aria-hidden="true" class="sep">&#10022;</li><li>Oaktree Health</li><li aria-hidden="true" class="sep">&#10022;</li></ul>
+          <ul aria-hidden="true"><li>Lumé</li><li aria-hidden="true" class="sep">&#10022;</li><li>Atelier</li><li aria-hidden="true" class="sep">&#10022;</li><li>Golden Hour</li><li aria-hidden="true" class="sep">&#10022;</li><li>Northstack</li><li aria-hidden="true" class="sep">&#10022;</li><li>Coastal Villas</li><li aria-hidden="true" class="sep">&#10022;</li><li>Maison Verre</li><li aria-hidden="true" class="sep">&#10022;</li><li>Kinfolk Coffee</li><li aria-hidden="true" class="sep">&#10022;</li><li>Arcline</li><li aria-hidden="true" class="sep">&#10022;</li><li>Nord Supply</li><li aria-hidden="true" class="sep">&#10022;</li><li>Oaktree Health</li><li aria-hidden="true" class="sep">&#10022;</li></ul>
         </div>
       </div>
     </section>
 
-    <!-- 07 · YOUR EDGE (rays converge back into one beam) -->
-    <section class="edge" id="edge" data-chapter="edge">
-      <!-- The four results float up around the final call -->
-      <div class="floaters" aria-hidden="true">
-        <div class="fl" data-speed="1.4" data-depth="24" style="--x:6%; --y:14%; --rot:-5deg"><span class="mchip count-chip" style="--c: var(--seo)"><b class="mono count" data-to="312" data-prefix="+" data-suffix="%">+0%</b>leads</span></div>
-        <div class="fl" data-speed="0.7" data-depth="14" style="--x:82%; --y:10%; --rot:4deg"><span class="mchip count-chip" style="--c: var(--paid)"><b class="mono count" data-to="4.8" data-decimals="1" data-suffix="x">0x</b>ROAS</span></div>
-        <div class="fl fl--hide-m" data-speed="2" data-depth="34" style="--x:4%; --y:58%; --rot:3deg"><span class="mchip count-chip" style="--c: var(--social)"><b class="mono count" data-to="18" data-suffix="M+">0M+</b>views</span></div>
-        <div class="fl fl--hide-m" data-speed="1" data-depth="20" style="--x:84%; --y:54%; --rot:-3deg"><span class="mchip count-chip" style="--c: var(--content)"><b class="mono count" data-to="41" data-prefix="-" data-suffix="%">-0%</b>CPA</span></div>
-      </div>
-      <div class="edge__inner">
-        <p class="chapter"><span>07</span> Your edge</p>
-        <h2 class="edge__title split-lines refract">Four rays.<br><em>One edge.</em></h2>
-        <p class="section-lead reveal-up">Tell us where you are and where you want to be. Within 48 hours you get a short growth audit with three moves we would make first.</p>
-
-        <!-- Form has no backend yet: connect it to email/CRM before going live -->
-        <form class="contact reveal-up" novalidate>
-          <div class="field"><input id="f-name" name="name" type="text" placeholder=" " autocomplete="name" required><label for="f-name">Your name</label></div>
-          <div class="field"><input id="f-email" name="email" type="email" placeholder=" " autocomplete="email" required><label for="f-email">Work email</label></div>
-          <div class="field field--wide"><input id="f-site" name="website" type="url" placeholder=" " autocomplete="url"><label for="f-site">Website</label></div>
-          <fieldset class="chips field--wide">
-            <legend>What do you need?</legend>
-            <label style="--c: var(--seo)"><input type="checkbox" name="need" value="seo"><span>SEO</span></label>
-            <label style="--c: var(--paid)"><input type="checkbox" name="need" value="paid"><span>Paid media</span></label>
-            <label style="--c: var(--social)"><input type="checkbox" name="need" value="social"><span>Social</span></label>
-            <label style="--c: var(--content)"><input type="checkbox" name="need" value="content"><span>Content &amp; brand</span></label>
-          </fieldset>
-          <button type="submit" class="btn btn--big magnetic field--wide"><span>Get my growth audit</span></button>
-          <p class="contact__note" role="status" aria-live="polite"></p>
-        </form>
+    <!-- 06 · CONTACT -->
+    <section class="contact" id="contact">
+      <div class="contact__inner">
+        <p class="kicker mono">06 &mdash; Start a project</p>
+        <h2 class="contact__title">Let&rsquo;s make something <em>people stop for.</em></h2>
+        <div class="contact__grid">
+          <div class="contact__side">
+            <p class="contact__lead">Tell us where the brand is and where you want it. We reply within one working day, with honest thoughts and a next step.</p>
+            <!-- PLACEHOLDER: real email, phone and city from the company -->
+            <dl class="contact__direct">
+              <div><dt class="mono">Email</dt><dd><a href="mailto:hello@aestheticedge.example">hello@aestheticedge.example</a></dd></div>
+              <div><dt class="mono">Studio</dt><dd>Tel Aviv &middot; working worldwide</dd></div>
+              <div><dt class="mono">Reply time</dt><dd>Within one working day</dd></div>
+            </dl>
+          </div>
+          <!-- PLACEHOLDER: no form endpoint yet. Connect one (e.g. Formspree) before going live. -->
+          <form class="brief" novalidate>
+            <div class="brief__row">
+              <label class="field"><span class="field__label mono">Your name</span><input name="name" autocomplete="name" required><i></i></label>
+              <label class="field"><span class="field__label mono">Email</span><input name="email" type="email" autocomplete="email" required><i></i></label>
+            </div>
+            <label class="field"><span class="field__label mono">Company or brand</span><input name="company" autocomplete="organization"><i></i></label>
+            <fieldset class="brief__set">
+              <legend class="field__label mono">What do you need?</legend>
+              <div class="chips"><label class="chip"><input type="checkbox" name="need" value="Brand film"><span>Brand film</span></label><label class="chip"><input type="checkbox" name="need" value="Social content"><span>Social content</span></label><label class="chip"><input type="checkbox" name="need" value="Paid media"><span>Paid media</span></label><label class="chip"><input type="checkbox" name="need" value="SEO"><span>SEO</span></label><label class="chip"><input type="checkbox" name="need" value="Strategy"><span>Strategy</span></label><label class="chip"><input type="checkbox" name="need" value="Website"><span>Website</span></label></div>
+            </fieldset>
+            <fieldset class="brief__set">
+              <legend class="field__label mono">Budget</legend>
+              <div class="chips"><label class="chip"><input type="radio" name="budget" value="Under $10k" required><span>Under $10k</span></label><label class="chip"><input type="radio" name="budget" value="$10–25k"><span>$10–25k</span></label><label class="chip"><input type="radio" name="budget" value="$25–50k"><span>$25–50k</span></label><label class="chip"><input type="radio" name="budget" value="$50k+"><span>$50k+</span></label></div>
+            </fieldset>
+            <label class="field"><span class="field__label mono">Anything else?</span><textarea name="message" rows="3"></textarea><i></i></label>
+            <div class="brief__foot">
+              <p class="brief__error mono" role="alert" aria-live="polite"></p>
+              <button class="btn" type="submit"><span>Send the brief</span></button>
+            </div>
+          </form>
+          <div class="brief__done" role="status" aria-live="polite" hidden>
+            <p class="kicker mono">Brief received</p>
+            <p class="brief__thanks">Thank you. <em>We&rsquo;ll be in touch tomorrow.</em></p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <a href="#top" class="wordmark" aria-label="Aesthetic Edge, back to top">
-      <span class="wordmark__mark" aria-hidden="true"></span>
-      <span class="wordmark__text">Aesthetic<b>Edge</b></span>
-    </a>
-    <p class="footer__line">Digital marketing studio. Light in, growth out.</p>
-    <p class="footer__copy mono">© <span data-year>2026</span> Aesthetic Edge Marketing</p>
+    <div class="footer__top">
+      <nav class="footer__nav mono" aria-label="Footer">
+        <a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#numbers">Results</a><a href="#contact">Contact</a>
+      </nav>
+      <!-- PLACEHOLDER: real social links -->
+      <nav class="footer__nav mono" aria-label="Social">
+        <a href="#" rel="noopener">Instagram</a><a href="#" rel="noopener">TikTok</a><a href="#" rel="noopener">LinkedIn</a>
+      </nav>
+      <a href="#top" class="footer__up mono">Back to top &uarr;</a>
+    </div>
+    <p class="footer__mark" aria-hidden="true">Aesthetic<b>Edge</b></p>
+    <div class="footer__bottom mono"><span>&copy; 2026 Aesthetic Edge Marketing</span><span>Made for the feed</span></div>
   </footer>
+
+  <!-- The reel: placeholder loops made in code (swap for real work later) -->
+  <div class="reel-src" aria-hidden="true">
+    <video src="media/tile0.mp4" poster="media/tile0.jpg" muted loop playsinline preload="auto"></video>
+    <video src="media/tile1.mp4" poster="media/tile1.jpg" muted loop playsinline preload="auto"></video>
+    <video src="media/tile2.mp4" poster="media/tile2.jpg" muted loop playsinline preload="auto"></video>
+    <video src="media/tile3.mp4" poster="media/tile3.jpg" muted loop playsinline preload="auto"></video>
+    <video src="media/tile4.mp4" poster="media/tile4.jpg" muted loop playsinline preload="auto"></video>
+    <video src="media/tile5.mp4" poster="media/tile5.jpg" muted loop playsinline preload="auto"></video>
+    <video src="media/tile6.mp4" poster="media/tile6.jpg" muted loop playsinline preload="auto"></video>
+    <video src="media/tile7.mp4" poster="media/tile7.jpg" muted loop playsinline preload="auto"></video>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.6/swiper-bundle.min.js"></script>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
