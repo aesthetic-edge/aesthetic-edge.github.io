@@ -13,9 +13,9 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
 const REELS = [
-  'Lumé — skincare launch', 'Social reel — stop the scroll', 'Performance ad — lead gen',
+  'Lumé — skincare launch', 'Always-on social', 'Performance ads — lead gen',
   'Atelier — fashion SS27', 'Golden Hour — restaurant', 'Northstack — SaaS launch',
-  'Podcast — founders series', 'Coastal villas — travel',
+  'Founders series — brand content', 'Coastal Villas — travel',
 ];
 
 /* ---------------------------------------------------------------
@@ -64,7 +64,7 @@ gsap.ticker.add(() => {
   reel?.frame();
   if (ring.focus !== shown) {
     shown = ring.focus;
-    nowEl.textContent = `Reel ${String(shown + 1).padStart(2, '0')} — ${REELS[shown]}`;
+    nowEl.textContent = `Campaign ${String(shown + 1).padStart(2, '0')} — ${REELS[shown]}`;
   }
 });
 
@@ -152,6 +152,25 @@ function whenReady() {
   }));
   return Promise.race([Promise.all(ready), new Promise((r) => setTimeout(r, 3500))]);
 }
+// Under the entrance cover, draw one small film the way the stage draws it and one line of blurred type.
+// The graphics card prepares those effects there, while nothing is scrolling, instead of on first sight.
+function warmUp() {
+  const box = document.createElement('div');
+  box.className = 'warm';
+  box.setAttribute('aria-hidden', 'true');
+  box.innerHTML = '<div class="stage__frame"><video class="stage__video" muted loop playsinline></video></div><p class="warm__type">Aesthetic</p>';
+  const v = box.querySelector('video');
+  v.muted = true;
+  v.src = 'media/tile0.mp4';
+  // one data card too, drawn the way the chapters draw theirs
+  const card = $('.work .float');
+  if (card) { const c = card.cloneNode(true); c.removeAttribute('style'); c.classList.add('is-in', 'warm__card'); box.appendChild(c); }
+  document.body.appendChild(box);
+  v.play().catch(() => {});
+  const t1 = setTimeout(() => v.classList.add('is-on'), 350);
+  const t2 = setTimeout(() => v.classList.remove('is-on'), 1700);
+  return () => { clearTimeout(t1); clearTimeout(t2); v.pause(); v.removeAttribute('src'); v.load(); box.remove(); };
+}
 function intro() {
   const loaded = whenReady();
   const start = () => {
@@ -168,6 +187,7 @@ function intro() {
     loaded.then(() => { loader.remove(); $('.loader-wash')?.remove(); start(); land(gsap.timeline(), 0); });
     return;
   }
+  const cool = warmUp();
   const name = $('.loader__name'), tag = $('.loader__tag');
   // split the name into letters that rise into place
   $$('.ln', name).forEach((part) => {
@@ -194,6 +214,7 @@ function intro() {
       loaded.then(() => tl.resume());
     })
     .addLabel('open')
+    .add(cool, 'open')
     .to(tag, { opacity: 0, duration: 0.3, ease: 'power2.out' }, 'open')
     .to('.loader-wash', { opacity: 0, duration: 0.7, ease: 'power2.in' }, 'open+=0.1')
     .set(name, { transformOrigin: door }, 'open')
@@ -213,10 +234,10 @@ function buildReel() {
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: {
-      trigger: '.intro', pin: '.intro__pin', start: 'top top', end: () => '+=' + window.innerHeight * 5,
+      trigger: '.intro', pin: '.intro__pin', start: 'top top', end: () => '+=' + window.innerHeight * 3,
       scrub: reduced ? true : 0.5, invalidateOnRefresh: true,
       onUpdate: (s) => {
-        const b = Math.min(4, Math.floor(s.progress * 5.2));
+        const b = s.progress < 0.15 ? 0 : s.progress < 0.67 ? 1 : 2;
         $('[data-beat]').textContent = String(b + 1).padStart(2, '0');
       },
       onToggle: (s) => reel?.setActive(s.isActive || s.progress < 1),
@@ -230,7 +251,7 @@ function buildReel() {
 
   // every line arrives and leaves in its own way: it falls, condenses out of
   // a cloud, blows in on the wind, or drifts apart
-  const IN = 0.055, OUT = 0.05;
+  const IN = 0.09, OUT = 0.08;
   const soft = mobile();
   const blur = (px) => (soft ? 'blur(0px)' : 'blur(' + px + 'px)');
   const R = gsap.utils.random;
@@ -273,9 +294,9 @@ function buildReel() {
   };
   function vw() { return window.innerWidth; }
 
-  LEAVE.cloud(beats[0], 0.03);
-  extrasOut(beats[0], 0.03);
-  [[1, 0.085, 0.265, 'fall', 'fall'], [2, 0.345, 0.5, 'cloud', 'wind'], [3, 0.565, 0.71, 'wind', 'roll']].forEach(([i, a, z, how, out]) => {
+  LEAVE.cloud(beats[0], 0.05);
+  extrasOut(beats[0], 0.05);
+  [[1, 0.15, 0.47, 'cloud', 'wind']].forEach(([i, a, z, how, out]) => {
     ARRIVE[how](beats[i], a);
     mono(a, 1);
     LEAVE[out](beats[i], z);
@@ -299,7 +320,7 @@ function buildReel() {
     const rest = words(b).filter((w) => !key.includes(w));
     const zoom = () => Math.max(1.15, Math.min(1.85, (vw() * 0.86) / Math.max(1, box(b).w)));
     const origin = () => { const o = box(b); return o.cx + 'px ' + o.cy + 'px'; };
-    const D = 0.03, U = 0.016;
+    const D = 0.05, U = 0.027;
     const dx = () => b.offsetWidth / 2 - box(b).cx, dy = () => b.offsetHeight / 2 - box(b).cy;
     ft(b, { scale: 1, x: 0, y: 0, transformOrigin: origin }, { scale: zoom, x: dx, y: dy, transformOrigin: origin, duration: D, ease: 'power2.inOut' }, at);
     ft(rest, { opacity: 1, filter: 'blur(0px)' }, { opacity: 0.08, filter: blur(8), duration: D, ease: 'power2.inOut' }, at);
@@ -308,17 +329,15 @@ function buildReel() {
     ft(rest, { opacity: 0.08, filter: blur(8) }, { opacity: 1, filter: 'blur(0px)', duration: U, ease: 'power2.inOut' }, back);
     ft(lens, { v: 1 }, { v: 0, duration: U, ease: 'power2.inOut' }, back);
   };
-  closeUp(beats[1], 0.175, 0.246);
-  closeUp(beats[2], 0.425, 0.481);
-  closeUp(beats[3], 0.66, 0.692);
+  closeUp(beats[1], 0.29, 0.425);
 
-  tl.fromTo(ring, { textDim: 1 }, { textDim: 0.35, duration: 0.1, immediateRender: false }, 0.03);
+  tl.fromTo(ring, { textDim: 1 }, { textDim: 0.35, duration: 0.14, immediateRender: false }, 0.05);
 
   // the camera pulls back out through the ring; the last line lands
-  tl.to(ring, { out: 1, duration: 0.2, ease: 'power2.inOut' }, 0.735)
-    .to(ring, { textDim: 0.9, duration: 0.1 }, 0.8);
-  ARRIVE.depth(beats[4], 0.8);
-  extrasIn(beats[4], 0.815);
+  tl.to(ring, { out: 1, duration: 0.3, ease: 'power2.inOut' }, 0.56)
+    .to(ring, { textDim: 0.9, duration: 0.14 }, 0.66);
+  ARRIVE.depth(beats[2], 0.67);
+  extrasIn(beats[2], 0.7);
   tl.to('.intro__hud', { opacity: 0, duration: 0.05 }, 0.92);
 }
 
@@ -363,7 +382,7 @@ function buildWork() {
     vids.forEach((v, k) => {
       const on = k === i;
       v.classList.toggle('is-on', on);
-      if (on && !reduced) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause();
+      if (on && !reduced) v.play().catch(() => {}); else v.pause();
     });
     glows.forEach((g, k) => g.classList.toggle('is-on', k === i));
     ticks.forEach((t, k) => t.classList.toggle('is-on', k <= i));
@@ -589,7 +608,7 @@ const TONES = {
   blue: ['#060a11', '#e5ebf2', '#93a0ae', '#5a6674', 'rgba(150,185,220,.15)'],
 };
 const CHAPTERS = [
-  ['.intro', 'dark', 'Reel'], ['.work', 'warm', 'Work'], ['.services', 'paper', 'Services'],
+  ['.intro', 'dark', 'Intro'], ['.work', 'warm', 'Work'], ['.services', 'paper', 'Services'],
   ['.process', 'blue', 'Process'], ['.numbers', 'dark', 'Numbers'], ['.contact', 'dark', 'Contact'],
 ];
 const toRGBA = (c) => {
@@ -599,21 +618,29 @@ const toRGBA = (c) => {
 function buildTones() {
   const list = CHAPTERS.map(([s, t]) => ({ el: $(s), c: TONES[t].map(toRGBA) })).filter((x) => x.el);
   const VARS = ['--bg', '--ink', '--ink-2', '--ink-3', '--line'];
-  const root = document.documentElement.style;
+  const css = (c) => `rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${+c[3].toFixed(3)})`;
+  const paint = (el, cols) => { const key = cols.join('|'); if (el._tone === key) return; el._tone = key; VARS.forEach((v, i) => el.style.setProperty(v, cols[i])); };
+  // every chapter starts in its own colours; the document itself keeps the defaults
+  list.forEach((x) => paint(x.el, x.c.map(css)));
+  const chrome = $$('.nav, .cursor');
   let last = '';
   let sts = [];
   const apply = () => {
     let k = 0, p = 0;
     sts.forEach((st, i) => { if (st.progress > 0) { k = i + 1; p = st.progress; } });
     const a = list[Math.max(0, k - 1)].c, b = list[k].c, t = k ? p : 0;
-    const out = a.map((ca, i) => {
-      const m = ca.map((v, j) => v + (b[i][j] - v) * t);
-      return `rgba(${Math.round(m[0])},${Math.round(m[1])},${Math.round(m[2])},${+m[3].toFixed(3)})`;
-    });
-    const key = out.join('|');
+    const out = a.map((ca, i) => css(ca.map((v, j) => v + (b[i][j] - v) * t)));
+    const key = out.join('|') + k;
     if (key === last) return;
     last = key;
-    VARS.forEach((v, i) => root.setProperty(v, out[i]));
+    paint(list[Math.max(0, k - 1)].el, out);
+    paint(list[k].el, out);
+    // the chapter coming up from below shares the tone until its own turn, so nothing pops at the seam
+    if (list[k + 1]) paint(list[k + 1].el, out);
+    chrome.forEach((el) => paint(el, out));
+    document.body.style.backgroundColor = out[0];
+    // chapters away from the seam go back to their own colours
+    list.forEach((x, i) => { if (Math.abs(i - k) > 1) paint(x.el, x.c.map(css)); });
   };
   sts = list.slice(1).map((x) => ScrollTrigger.create({ trigger: x.el, start: 'top 70%', end: 'top 15%', onUpdate: apply, onRefresh: apply }));
   apply();
@@ -936,11 +963,11 @@ function buildFlow() {
   groups.forEach(([sel]) => {
     const els = $$(sel);
     if (!els.length) return;
-    gsap.set(els, { opacity: 0, y: 34, filter: mobile() ? 'none' : 'blur(8px)' });
+    gsap.set(els, { opacity: 0, y: 34 });
     ScrollTrigger.batch(els, {
       start: 'top 94%', once: true,
       onEnter: (batch) => gsap.to(batch, {
-        opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, stagger: 0.06, ease: 'power3.out', clearProps: 'transform,filter',
+        opacity: 1, y: 0, duration: 0.9, stagger: 0.06, ease: 'power3.out', clearProps: 'transform',
       }),
     });
   });
@@ -972,4 +999,10 @@ buildFlow();
 buildTones();
 buildCursor();
 let resizeT;
-window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(() => ScrollTrigger.refresh(), 250); });
+let lastW = window.innerWidth;
+window.addEventListener('resize', () => {
+  if (window.innerWidth === lastW) return;
+  lastW = window.innerWidth;
+  clearTimeout(resizeT); resizeT = setTimeout(() => ScrollTrigger.refresh(), 250);
+});
+ScrollTrigger.config({ ignoreMobileResize: true });
