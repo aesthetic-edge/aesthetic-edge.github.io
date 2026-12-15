@@ -172,7 +172,7 @@ function warmUp() {
   if (card) { const c = card.cloneNode(true); c.removeAttribute('style'); c.classList.add('is-in', 'warm__card'); box.appendChild(c); }
   // and a small copy of the street, so its gradients and masks are known before the scroll reaches them
   const st = $('.street__pin');
-  if (st) { const c = st.cloneNode(true); c.className = 'street__pin warm__street'; c.querySelectorAll('video').forEach((x) => x.remove()); box.appendChild(c); }
+  if (st) { const c = st.cloneNode(true); c.className = 'street__pin warm__street'; c.querySelectorAll('video').forEach((x) => x.remove()); c.removeAttribute('style'); c.querySelectorAll('[style]').forEach((x) => x.removeAttribute('style')); box.appendChild(c); }
   document.body.appendChild(box);
   v.play().catch(() => {});
   const t1 = setTimeout(() => v.classList.add('is-on'), 350);
@@ -212,6 +212,12 @@ function intro() {
   };
   ring.boost = 1;
   spin.intro = 1.7;
+  // the film fades up inside the letters once its first pictures are decoded, instead of popping in tile by tile
+  ring.fade = 0;
+  ring.lift = 1;
+  const pics = videos.map((v) => { const im = new Image(); im.src = v.getAttribute('poster'); return im.decode().catch(() => {}); });
+  const filmIn = Promise.race([Promise.all(pics), new Promise((r) => setTimeout(r, 2500))])
+    .then(() => new Promise((done) => gsap.to(ring, { fade: 1, duration: 1.8, ease: 'power2.inOut', delay: 0.35, onComplete: done })));
   const tl = gsap.timeline();
   tl.to(spin, { intro: 0.9, duration: 2.4, ease: 'none' }, 0)
     .to($$('.lc', name), { y: 0, duration: 1.1, stagger: 0.04, ease: 'expo.out' }, 0.15)
@@ -219,7 +225,7 @@ function intro() {
     .to({}, { duration: 0.9 }, 1.5)
     .add(() => {
       tl.pause();
-      loaded.then(() => tl.resume());
+      Promise.all([loaded, filmIn]).then(() => tl.resume());
     })
     .addLabel('open')
     .add(cool, 'open')
@@ -231,6 +237,7 @@ function intro() {
     .add(start, 'open+=1.1')
     .add(() => { loader.remove(); $('.loader-wash')?.remove(); }, 'open+=1.8');
   tl.to(ring, { boost: 0, duration: 1.6, ease: 'power2.inOut' }, 'open+=1.1');
+  tl.to(ring, { lift: 0, duration: 1.5, ease: 'power2.inOut' }, 'open+=0.2');
   land(tl, 'open+=1.25');
 }
 (document.fonts?.ready || Promise.resolve()).then(intro);

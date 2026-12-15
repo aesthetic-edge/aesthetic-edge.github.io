@@ -12,6 +12,7 @@ export const ring = {
   mono: 0,      // 0..1 drains colour while text is on screen; colour returns between lines
   boost: 0,     // 0..1 lights every tile evenly (the entrance looks through the name at the whole reel)
   fade: 1,      // whole canvas opacity (applied by main.js)
+  lift: 0,      // 0..1 lowers the ring so its upper row sits on the horizon (the entrance name looks onto film, not the gap between rows)
   focus: 0,     // index of the video facing the camera (read only)
 };
 
@@ -139,6 +140,7 @@ export function initRing(canvas, { mobile, reduced, videos, posters }) {
 
     const o = ring.out;
     group.rotation.y = ring.rot;
+    group.position.y = -ring.lift * H * 0.56;
     // phones sit near the back of the ring so more of the front arc fits the narrow screen
     camera.position.set(pointer.sx * 0.6, lerp(0, 7, o) - pointer.sy * 0.4, lerp(mobile ? 3.4 : 0, mobile ? 24 : 21, o));
     look.set(pointer.sx * 2, lerp(0, -1, o), lerp(-10, 0, o));
