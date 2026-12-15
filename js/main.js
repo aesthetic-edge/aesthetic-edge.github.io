@@ -85,6 +85,51 @@ function splitWords(root) {
   };
   walk(root);
 }
+// Written text: letters appear one by one behind a caret, without moving the layout
+function typeIn(el, speed = 0.03, delay = 0) {
+  if (reduced || !el) return;
+  if (!el._tc) {
+    const walk = (node) => [...node.childNodes].forEach((child) => {
+      if (child.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        child.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+          const word = document.createElement('span');
+          word.className = 'tw';
+          [...part].forEach((ch) => { const c = document.createElement('span'); c.className = 'tc'; c.textContent = ch; word.appendChild(c); });
+          frag.appendChild(word);
+        });
+        child.replaceWith(frag);
+      } else if (child.nodeType === 1) walk(child);
+    });
+    walk(el);
+    el._tc = $$('.tc', el);
+  }
+  const cs = el._tc;
+  gsap.killTweensOf(cs);
+  el._caretOff?.kill();
+  cs.forEach((c) => c.classList.remove('is-caret'));
+  gsap.set(cs, { opacity: 0 });
+  gsap.to(cs, {
+    opacity: 1, duration: 0.01, ease: 'none', delay,
+    stagger: { each: speed, onStart() { cs.forEach((c) => c.classList.remove('is-caret')); this.targets()[0].classList.add('is-caret'); } },
+    onComplete: () => { el._caretOff = gsap.delayedCall(1.4, () => cs.forEach((c) => c.classList.remove('is-caret'))); },
+  });
+}
+// A pen stroke drawn under the last word of the italic phrase
+function swash(title, delay = 0) {
+  const ws = $$('em .w', title);
+  const w = ws[ws.length - 1];
+  if (!w || reduced) return;
+  w.insertAdjacentHTML('beforeend', '<svg class="swash" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 22 3, 44 13, 62 7 S 90 3, 98 8" pathLength="1"/></svg>');
+  gsap.fromTo($('.swash path', w), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.1, delay, ease: 'power2.inOut' });
+}
+// After it lands, a title keeps breathing: every word drifts on its own
+function alive(title) {
+  $$('.w', title).forEach((w, i) => w.style.setProperty('--i', i));
+  title.classList.add('is-alive');
+}
 $$('.beat__title').forEach(splitWords);
 const beats = $$('.beat');
 const parts = (b) => $$('.w, .kicker, .btn', b);
@@ -138,7 +183,7 @@ function buildReel() {
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: {
-      trigger: '.intro', pin: '.intro__pin', start: 'top top', end: () => '+=' + window.innerHeight * 5,
+      trigger: '.intro', pin: '.intro__pin', start: 'top top', end: () => '+=' + window.innerHeight * 6,
       scrub: reduced ? true : 1, invalidateOnRefresh: true,
       onUpdate: (s) => {
         const b = Math.min(4, Math.floor(s.progress * 5.2));
@@ -155,7 +200,7 @@ function buildReel() {
 
   // every line arrives and leaves in its own way: it falls, condenses out of
   // a cloud, blows in on the wind, or drifts apart
-  const IN = 0.07, OUT = 0.055;
+  const IN = 0.055, OUT = 0.05;
   const soft = mobile();
   const blur = (px) => (soft ? 'blur(0px)' : 'blur(' + px + 'px)');
   const R = gsap.utils.random;
@@ -172,41 +217,29 @@ function buildReel() {
   const mono = (at, v) => tl.to(ring, { mono: v, duration: 0.05, ease: 'power1.inOut' }, at);
 
   const ARRIVE = {
-    // drops from above and bounces to rest
-    fall: (b, at) => {
-      const w = words(b);
-      const st = { each: IN / 14, from: 'random' };
-      w.forEach((el) => { el._r = R(-16, 16); });
-      ft(w, { opacity: 0 }, { opacity: 1, duration: IN * 0.25, stagger: st, ease: 'none' }, at);
-      ft(w, { ...POSE, y: () => -vh() * 0.42, rotation: (i, el) => el._r }, { ...POSE, duration: IN, stagger: st, ease: 'bounce.out' }, at);
-    },
-    // condenses out of a cloud
-    cloud: (b, at) => ft(words(b), gone({ scale: 1.35, x: () => R(-70, 70), y: () => R(-34, 34), filter: blur(22) }),
-      { ...SHOWN, duration: IN, stagger: { each: IN / 16, from: 'center' }, ease: 'power2.out' }, at),
-    // blows in from the side and settles
-    wind: (b, at) => ft(words(b), gone({ x: () => vw() * 0.22, skewX: -22, filter: blur(8) }),
-      { ...SHOWN, duration: IN, stagger: IN / 12, ease: 'power3.out' }, at),
-    // lands from depth with a soft overshoot
-    depth: (b, at) => ft(words(b), gone({ scale: 0.55, y: 60, rotationX: 55, filter: blur(10) }),
-      { ...SHOWN, duration: IN, stagger: IN / 12, ease: 'back.out(1.6)' }, at),
+    // settles down from just above, coming into focus
+    fall: (b, at) => ft(words(b), gone({ y: -46, filter: blur(10) }),
+      { ...SHOWN, duration: IN, stagger: IN / 10, ease: 'power3.out' }, at),
+    // condenses out of a soft haze
+    cloud: (b, at) => ft(words(b), gone({ scale: 1.12, x: () => R(-18, 18), filter: blur(16) }),
+      { ...SHOWN, duration: IN, stagger: { each: IN / 14, from: 'center' }, ease: 'power2.out' }, at),
+    // glides in from the side
+    wind: (b, at) => ft(words(b), gone({ x: 70, filter: blur(6) }),
+      { ...SHOWN, duration: IN, stagger: IN / 10, ease: 'power3.out' }, at),
+    // eases forward out of the depth
+    depth: (b, at) => ft(words(b), gone({ scale: 0.9, y: 30, filter: blur(8) }),
+      { ...SHOWN, duration: IN, stagger: IN / 10, ease: 'power3.out' }, at),
   };
   const LEAVE = {
-    // drifts apart like a cloud
-    cloud: (b, at) => ft(words(b), SHOWN, gone({ scale: 1.45, x: () => R(-110, 110), y: () => R(-90, -20), filter: blur(26),
-      duration: OUT, stagger: { each: OUT / 16, from: 'edges' }, ease: 'power1.in' }), at),
-    // gravity takes it: each word tips and drops out of frame
-    fall: (b, at) => {
-      const w = words(b);
-      const st = { each: OUT / 12, from: 'random' };
-      w.forEach((el) => { el._q = R(-34, 34); });
-      ft(w, POSE, { ...POSE, y: () => vh() * 0.62, rotation: (i, el) => el._q, duration: OUT, stagger: st, ease: 'power2.in' }, at);
-      ft(w, { opacity: 1 }, { opacity: 0, duration: OUT * 0.4, stagger: st, ease: 'none' }, at + OUT * 0.5);
-    },
-    // blown off to the other side
-    wind: (b, at) => ft(words(b), SHOWN, gone({ x: () => -vw() * 0.24, skewX: 20, filter: blur(10),
-      duration: OUT, stagger: OUT / 12, ease: 'power2.in' }), at),
-    // rolls up and away
-    roll: (b, at) => ft(words(b), SHOWN, gone({ yPercent: -70, rotationX: 50, duration: OUT, stagger: OUT / 12, ease: 'power2.in' }), at),
+    // lifts and thins out like a cloud
+    cloud: (b, at) => ft(words(b), SHOWN, gone({ scale: 1.14, x: () => R(-22, 22), y: -30, filter: blur(18),
+      duration: OUT, stagger: { each: OUT / 14, from: 'edges' }, ease: 'power1.in' }), at),
+    // sinks away softly
+    fall: (b, at) => ft(words(b), SHOWN, gone({ y: 50, filter: blur(10), duration: OUT, stagger: OUT / 10, ease: 'power2.in' }), at),
+    // glides off to the other side
+    wind: (b, at) => ft(words(b), SHOWN, gone({ x: -70, filter: blur(8), duration: OUT, stagger: OUT / 10, ease: 'power2.in' }), at),
+    // lifts up and away
+    roll: (b, at) => ft(words(b), SHOWN, gone({ yPercent: -45, filter: blur(6), duration: OUT, stagger: OUT / 10, ease: 'power2.in' }), at),
   };
   function vw() { return window.innerWidth; }
 
@@ -218,6 +251,37 @@ function buildReel() {
     LEAVE[out](beats[i], z);
     mono(z, 0);
   });
+  // close-up: while a line holds, the camera pushes in on its key words,
+  // the rest of the line falls away and the reel behind goes softly out of focus
+  const box = (b) => {
+    // where the italic phrase sits inside its line, ignoring any transform in flight
+    const ws = $$('em .w', b);
+    let l = Infinity, t = Infinity, r = -Infinity, btm = -Infinity;
+    ws.forEach((w) => {
+      let x = 0, y = 0, n = w;
+      while (n && n !== b) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+      l = Math.min(l, x); t = Math.min(t, y); r = Math.max(r, x + w.offsetWidth); btm = Math.max(btm, y + w.offsetHeight);
+    });
+    return { cx: (l + r) / 2, cy: (t + btm) / 2, w: r - l };
+  };
+  const closeUp = (b, at, back) => {
+    const key = $$('em .w', b);
+    const rest = words(b).filter((w) => !key.includes(w));
+    const zoom = () => Math.max(1.15, Math.min(1.85, (vw() * 0.86) / Math.max(1, box(b).w)));
+    const origin = () => { const o = box(b); return o.cx + 'px ' + o.cy + 'px'; };
+    const D = 0.03, U = 0.016;
+    const dx = () => b.offsetWidth / 2 - box(b).cx, dy = () => b.offsetHeight / 2 - box(b).cy;
+    ft(b, { scale: 1, x: 0, y: 0, transformOrigin: origin }, { scale: zoom, x: dx, y: dy, transformOrigin: origin, duration: D, ease: 'power2.inOut' }, at);
+    ft(rest, { opacity: 1, filter: 'blur(0px)' }, { opacity: 0.08, filter: blur(8), duration: D, ease: 'power2.inOut' }, at);
+    ft(canvas, { filter: 'blur(0px)' }, { filter: soft ? 'blur(4px)' : 'blur(9px)', duration: D, ease: 'power2.inOut' }, at);
+    ft(b, { scale: zoom, x: dx, y: dy }, { scale: 1, x: 0, y: 0, duration: U, ease: 'power2.inOut' }, back);
+    ft(rest, { opacity: 0.08, filter: blur(8) }, { opacity: 1, filter: 'blur(0px)', duration: U, ease: 'power2.inOut' }, back);
+    ft(canvas, { filter: soft ? 'blur(4px)' : 'blur(9px)' }, { filter: 'blur(0px)', duration: U, ease: 'power2.inOut' }, back);
+  };
+  closeUp(beats[1], 0.2, 0.246);
+  closeUp(beats[2], 0.425, 0.481);
+  closeUp(beats[3], 0.66, 0.692);
+
   tl.fromTo(ring, { textDim: 1 }, { textDim: 0.35, duration: 0.1, immediateRender: false }, 0.03);
 
   // the camera pulls back out through the ring; the last line lands
@@ -275,6 +339,7 @@ function buildWork() {
     glows.forEach((g, k) => g.classList.toggle('is-on', k === i));
     ticks.forEach((t, k) => t.classList.toggle('is-on', k <= i));
     nowEl.textContent = String(i + 1).padStart(2, '0');
+    typeIn($('.case__line', cases[i]), 0.022, 0.35);
     $$('.count', cases[i]).forEach((el, k) => setTimeout(() => countUp(el), 150 + k * 120));
   };
   cases.forEach((c, i) => ScrollTrigger.create({
@@ -302,6 +367,8 @@ function buildWork() {
     $('.work__stage').addEventListener('pointerleave', () => { rx(0); ry(0); });
   }
   show(0);
+  // the first case is written when the reader actually reaches it
+  ScrollTrigger.create({ trigger: cases[0], start: 'top 75%', once: true, onEnter: () => typeIn($('.case__line', cases[current]), 0.022, 0.2) });
 }
 
 /* ---------------------------------------------------------------
@@ -373,7 +440,11 @@ function buildProcess() {
   const track = $('.process__track');
   const rail = $('.process__rail i');
   const steps = $$('.step');
-  const light = (p) => steps.forEach((s, i) => s.classList.toggle('is-on', p >= i / steps.length - 0.02));
+  const light = (p) => steps.forEach((s, i) => {
+    const on = p >= i / steps.length - 0.02;
+    if (on && !s._typed) { s._typed = true; typeIn($('.step__line', s), 0.018, 0.2); }
+    s.classList.toggle('is-on', on);
+  });
   if (reduced) { steps.forEach((s) => s.classList.add('is-on')); gsap.set(rail, { scaleX: 1, scaleY: 1 }); return; }
   const mm = gsap.matchMedia();
   mm.add('(min-width: 901px)', () => {
@@ -628,7 +699,7 @@ function buildTitles() {
   const R = gsap.utils.random;
   const soft = mobile();
   const blur = (px) => (soft ? 'blur(0px)' : 'blur(' + px + 'px)');
-  const make = (sel, fn) => {
+  const make = (sel, fn, opt = {}) => {
     const title = $(sel);
     if (!title) return;
     splitWords(title);
@@ -639,26 +710,62 @@ function buildTitles() {
     ScrollTrigger.create({
       trigger: title, start: 'top 82%', once: true,
       onEnter: () => {
-        if (kicker) gsap.to(kicker, { opacity: 1, duration: 1, ease: 'power2.out' });
+        if (kicker) { gsap.set(kicker, { opacity: 1 }); typeIn(kicker, 0.035); }
         fn(w);
+        if (opt.swash) swash(title, 1.3);
+        gsap.delayedCall(2.6, () => { alive(title); opt.then?.(title); });
       },
     });
   };
   const clean = 'transform,filter';
-  // 02: the words drop and bounce to rest
-  make('.work__title', (w) => {
-    gsap.to(w, { opacity: 1, duration: 0.25, stagger: 0.09, ease: 'none' });
-    gsap.fromTo(w, { y: -190, rotation: () => R(-12, 12) }, { y: 0, rotation: 0, duration: 1.35, stagger: 0.09, ease: 'bounce.out', clearProps: clean });
-  });
+  // 02: the words settle down from above
+  make('.work__title', (w) => gsap.fromTo(w, { opacity: 0, y: -60, filter: blur(10) },
+    { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.6, stagger: 0.1, ease: 'power4.out', clearProps: clean }), { swash: true });
   // 03: blown in from the side, settles hard
-  make('.services__title', (w) => gsap.fromTo(w, { opacity: 0, x: 160, skewX: -18, filter: blur(6) },
-    { opacity: 1, x: 0, skewX: 0, filter: 'blur(0px)', duration: 1.3, stagger: 0.055, ease: 'expo.out', clearProps: clean }));
+  make('.services__title', (w) => gsap.fromTo(w, { opacity: 0, x: 80, skewX: 0, filter: blur(6) },
+    { opacity: 1, x: 0, skewX: 0, filter: 'blur(0px)', duration: 1.6, stagger: 0.07, ease: 'power4.out', clearProps: clean }), { then: rotate });
   // 04: condenses out of a cloud
-  make('.process__title', (w) => gsap.fromTo(w, { opacity: 0, scale: 1.3, x: () => R(-50, 50), y: () => R(-24, 24), filter: blur(18) },
+  make('.process__title', (w) => gsap.fromTo(w, { opacity: 0, scale: 1.1, x: () => R(-16, 16), y: 0, filter: blur(16) },
     { opacity: 1, scale: 1, x: 0, y: 0, filter: 'blur(0px)', duration: 1.7, stagger: { each: 0.07, from: 'center' }, ease: 'power3.out', clearProps: clean }));
   // 05: springs up and settles
-  make('.numbers__title', (w) => gsap.fromTo(w, { opacity: 0, y: 90, scale: 0.86 },
-    { opacity: 1, y: 0, scale: 1, duration: 1.7, stagger: 0.07, ease: 'elastic.out(1, 0.62)', clearProps: clean }));
+  make('.numbers__title', (w) => gsap.fromTo(w, { opacity: 0, y: 60, scale: 0.96 },
+    { opacity: 1, y: 0, scale: 1, duration: 1.7, stagger: 0.07, ease: 'power4.out', clearProps: clean }), { swash: true });
+
+  // 06: kicker typed, pen stroke, idle life (the words themselves rise in buildContact)
+  const ct = $('.contact__title');
+  if (ct) {
+    const ck = $('.contact__inner > .kicker');
+    gsap.set(ck, { opacity: 0 });
+    ScrollTrigger.create({ trigger: ct, start: 'top 80%', once: true, onEnter: () => {
+      gsap.set(ck, { opacity: 1 }); typeIn(ck, 0.035);
+      swash(ct, 1.4);
+      gsap.delayedCall(2.8, () => alive(ct));
+    } });
+  }
+
+  // 03: the last phrase keeps rewriting itself
+  function rotate(title) {
+    const em = $('em', title);
+    if (!em) return;
+    const PHRASES = [em.textContent.trim(), 'to be heard.', 'to be chosen.', 'to be wanted.'];
+    em.innerHTML = '<span class="rot"></span><i class="rot__caret"></i>';
+    const out = $('.rot', em);
+    out.textContent = PHRASES[0];
+    let k = 0;
+    const live = () => $('.services').classList.contains('is-live') && !document.hidden;
+    const write = (text, n = 0) => {
+      out.textContent = text.slice(0, n);
+      if (n < text.length) gsap.delayedCall(0.055 + Math.random() * 0.05, write, [text, n + 1]);
+      else gsap.delayedCall(2.6, erase);
+    };
+    const erase = () => {
+      if (!live()) { gsap.delayedCall(1, erase); return; }
+      const t = out.textContent;
+      if (t.length) { out.textContent = t.slice(0, -1); gsap.delayedCall(0.028, erase); }
+      else { k = (k + 1) % PHRASES.length; gsap.delayedCall(0.35, write, [PHRASES[k]]); }
+    };
+    gsap.delayedCall(2.2, erase);
+  }
 }
 
 /* ---------------------------------------------------------------
