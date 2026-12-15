@@ -595,3 +595,19 @@ body { transition: none; }
 @keyframes lineFloat { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -8px, 0); } }
 @media (prefers-reduced-motion: reduce) { .is-alive .w, .beat__title, .tc.is-caret::after, .rot__caret { animation: none; } }
 .services__title em { display: block; white-space: nowrap; min-height: .96em; }
+/* clean entrance: a plain dark cover that fades once the reel is ready */
+.loader > * { display: none; }
+
+/* ===========================================================
+   Tight pass: less empty space between chapters, lighter scrolling
+   =========================================================== */
+.work { padding: 11vh 0 6vh; }
+.case { min-height: 86vh; padding: 6vh 0; }
+.services { padding: 12vh var(--pad) 9vh; }
+.numbers { padding: 12vh 0 8vh; }
+.numbers__head { margin-bottom: 6vh; }
+.contact { padding: 13vh 0 9vh; }
+.stage__video { transition: opacity 1s var(--ease), transform 1.6s var(--ease), filter 1s var(--ease); }
+.case > *, .step > :not(.step__top) { transition: opacity .7s var(--ease), transform .9s var(--ease); }
+.float__in.fcard { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+@media (max-width: 900px) { .case { min-height: 72vh; padding: 5vh 0; } .float__in.fcard { -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--bg) 90%, transparent); } }

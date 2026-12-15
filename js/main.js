@@ -23,7 +23,7 @@ const REELS = [
 ---------------------------------------------------------------- */
 let lenis = null;
 if (!reduced) {
-  lenis = new Lenis({ lerp: 0.07, smoothWheel: true, wheelMultiplier: 0.9 });
+  lenis = new Lenis({ lerp: 0.11, smoothWheel: true });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -53,7 +53,12 @@ try {
 const spin = { scroll: 0, intro: reduced ? 0 : 0.9 }; // ring angle = scroll part + intro settle
 const nowEl = $('[data-now]');
 let shown = -1;
+const lens = { v: 0 };
+let lensNow = '';
 gsap.ticker.add(() => {
+  const px = lens.v * (mobile() ? 3 : 7);
+  const f = px > 0.15 ? 'blur(' + px.toFixed(1) + 'px)' : '';
+  if (f !== lensNow) { lensNow = f; canvas.style.filter = f; }
   ring.rot = spin.scroll + spin.intro;
   canvas.style.opacity = ring.fade;
   reel?.frame();
@@ -152,8 +157,8 @@ function intro() {
   const o = { v: 0 };
   const loaded = whenReady();
   const tl = gsap.timeline();
-  tl.to(o, { v: 82, duration: reduced ? 0.2 : 1.1, ease: 'power2.out', onUpdate: () => { countEl.textContent = String(Math.round(o.v)).padStart(2, '0'); } })
-    .to('.loader__bar i', { scaleX: 0.82, duration: reduced ? 0.2 : 1.1, ease: 'power2.out' }, 0)
+  tl.to(o, { v: 82, duration: 0.25, ease: 'power2.out', onUpdate: () => { countEl.textContent = String(Math.round(o.v)).padStart(2, '0'); } })
+    .to('.loader__bar i', { scaleX: 0.82, duration: 0.25, ease: 'power2.out' }, 0)
     .add(() => {
       tl.pause();
       loaded.then(() => {
@@ -163,7 +168,7 @@ function intro() {
     })
     .to(o, { v: 100, duration: 0.4, onUpdate: () => { countEl.textContent = o.v >= 100 ? '100' : String(Math.round(o.v)).padStart(2, '0'); } })
     .to('.loader__bar i', { scaleX: 1, duration: 0.4 }, '<')
-    .to('.loader', { clipPath: 'inset(50% 0 50% 0)', duration: 1, ease: 'expo.inOut' }, '+=0.1')
+    .to('.loader', { opacity: 0, duration: 0.45, ease: 'power2.inOut' })
     .add(() => {
       document.body.classList.remove('is-loading');
       $('.loader').remove();
@@ -183,8 +188,8 @@ function buildReel() {
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: {
-      trigger: '.intro', pin: '.intro__pin', start: 'top top', end: () => '+=' + window.innerHeight * 6,
-      scrub: reduced ? true : 1, invalidateOnRefresh: true,
+      trigger: '.intro', pin: '.intro__pin', start: 'top top', end: () => '+=' + window.innerHeight * 5,
+      scrub: reduced ? true : 0.5, invalidateOnRefresh: true,
       onUpdate: (s) => {
         const b = Math.min(4, Math.floor(s.progress * 5.2));
         $('[data-beat]').textContent = String(b + 1).padStart(2, '0');
@@ -245,7 +250,7 @@ function buildReel() {
 
   LEAVE.cloud(beats[0], 0.03);
   extrasOut(beats[0], 0.03);
-  [[1, 0.12, 0.265, 'fall', 'fall'], [2, 0.345, 0.5, 'cloud', 'wind'], [3, 0.565, 0.71, 'wind', 'roll']].forEach(([i, a, z, how, out]) => {
+  [[1, 0.085, 0.265, 'fall', 'fall'], [2, 0.345, 0.5, 'cloud', 'wind'], [3, 0.565, 0.71, 'wind', 'roll']].forEach(([i, a, z, how, out]) => {
     ARRIVE[how](beats[i], a);
     mono(a, 1);
     LEAVE[out](beats[i], z);
@@ -273,24 +278,23 @@ function buildReel() {
     const dx = () => b.offsetWidth / 2 - box(b).cx, dy = () => b.offsetHeight / 2 - box(b).cy;
     ft(b, { scale: 1, x: 0, y: 0, transformOrigin: origin }, { scale: zoom, x: dx, y: dy, transformOrigin: origin, duration: D, ease: 'power2.inOut' }, at);
     ft(rest, { opacity: 1, filter: 'blur(0px)' }, { opacity: 0.08, filter: blur(8), duration: D, ease: 'power2.inOut' }, at);
-    ft(canvas, { filter: 'blur(0px)' }, { filter: soft ? 'blur(4px)' : 'blur(9px)', duration: D, ease: 'power2.inOut' }, at);
+    ft(lens, { v: 0 }, { v: 1, duration: D, ease: 'power2.inOut' }, at);
     ft(b, { scale: zoom, x: dx, y: dy }, { scale: 1, x: 0, y: 0, duration: U, ease: 'power2.inOut' }, back);
     ft(rest, { opacity: 0.08, filter: blur(8) }, { opacity: 1, filter: 'blur(0px)', duration: U, ease: 'power2.inOut' }, back);
-    ft(canvas, { filter: soft ? 'blur(4px)' : 'blur(9px)' }, { filter: 'blur(0px)', duration: U, ease: 'power2.inOut' }, back);
+    ft(lens, { v: 1 }, { v: 0, duration: U, ease: 'power2.inOut' }, back);
   };
-  closeUp(beats[1], 0.2, 0.246);
+  closeUp(beats[1], 0.175, 0.246);
   closeUp(beats[2], 0.425, 0.481);
   closeUp(beats[3], 0.66, 0.692);
 
   tl.fromTo(ring, { textDim: 1 }, { textDim: 0.35, duration: 0.1, immediateRender: false }, 0.03);
 
   // the camera pulls back out through the ring; the last line lands
-  tl.to(ring, { out: 1, duration: 0.24, ease: 'power2.inOut' }, 0.74)
+  tl.to(ring, { out: 1, duration: 0.2, ease: 'power2.inOut' }, 0.735)
     .to(ring, { textDim: 0.9, duration: 0.1 }, 0.8);
-  ARRIVE.depth(beats[4], 0.85);
-  extrasIn(beats[4], 0.86);
-  tl.to('.intro__hud', { opacity: 0, duration: 0.05 }, 0.92)
-    .to({}, { duration: 0.06 }, 0.94); // a short hold before the page moves on
+  ARRIVE.depth(beats[4], 0.8);
+  extrasIn(beats[4], 0.815);
+  tl.to('.intro__hud', { opacity: 0, duration: 0.05 }, 0.92);
 }
 
 /* ---------------------------------------------------------------
@@ -452,7 +456,7 @@ function buildProcess() {
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: '.process', pin: '.process__pin', start: 'top top',
-        end: () => '+=' + (dist() + innerHeight * 0.6), scrub: 1, invalidateOnRefresh: true,
+        end: () => '+=' + (dist() + innerHeight * 0.25), scrub: 0.5, invalidateOnRefresh: true,
         onUpdate: (s) => { light(s.progress); processHook(s.progress); },
       },
     });
@@ -639,7 +643,7 @@ function buildFloats() {
     if (reduced) { f.classList.add('is-in'); return; }
     gsap.to(f, {
       y: () => -f.dataset.depth * 110, ease: 'none',
-      scrollTrigger: { trigger: f.closest('section'), start: 'top bottom', end: 'bottom top', scrub: 1.2, invalidateOnRefresh: true },
+      scrollTrigger: { trigger: f.closest('section'), start: 'top bottom', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true },
     });
   });
   // captions lean away from the cursor, nearer ones more
@@ -708,7 +712,7 @@ function buildTitles() {
     gsap.set(w, { opacity: 0 });
     if (kicker) gsap.set(kicker, { opacity: 0 });
     ScrollTrigger.create({
-      trigger: title, start: 'top 82%', once: true,
+      trigger: title, start: 'top 92%', once: true,
       onEnter: () => {
         if (kicker) { gsap.set(kicker, { opacity: 1 }); typeIn(kicker, 0.035); }
         fn(w);
@@ -909,27 +913,22 @@ function buildFlow() {
     if (!els.length) return;
     gsap.set(els, { opacity: 0, y: 34, filter: mobile() ? 'none' : 'blur(8px)' });
     ScrollTrigger.batch(els, {
-      start: 'top 88%', once: true,
+      start: 'top 94%', once: true,
       onEnter: (batch) => gsap.to(batch, {
-        opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.5, stagger: 0.09, ease: 'power3.out', clearProps: 'transform,filter',
+        opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, stagger: 0.06, ease: 'power3.out', clearProps: 'transform,filter',
       }),
     });
   });
   // slow drift: big figures and the stage move a touch slower than the page
   const drift = (sel, amt, trig) => $$(sel).forEach((el) => gsap.fromTo(el, { y: amt }, {
     y: -amt, ease: 'none',
-    scrollTrigger: { trigger: trig ? el.closest(trig) : el, start: 'top bottom', end: 'bottom top', scrub: 1.4 },
+    scrollTrigger: { trigger: trig ? el.closest(trig) : el, start: 'top bottom', end: 'bottom top', scrub: 0.6 },
   }));
   drift('.stat__num .count', 26, '.stat');
   drift('.footer__nav', 14);
   if (!mobile()) {
     drift('.case__client', 22, '.case');
     drift('.svc-list', 18);
-  }
-  // the page leans very slightly into fast scrolling, then settles
-  if (lenis && !mobile()) {
-    const lean = gsap.quickTo('.work__cases, .stats, .svc-list', 'skewY', { duration: 0.9, ease: 'power3' });
-    lenis.on('scroll', (e) => lean(gsap.utils.clamp(-1.2, 1.2, e.velocity * 0.02)));
   }
 }
 
