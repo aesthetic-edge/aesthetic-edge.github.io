@@ -852,3 +852,12 @@ body[data-fx~="marker"] .case__stats div { gap: 54px; }
   body[data-fx~="flap"] .stat__num { font-size: 21vw; }
   body[data-fx~="marker"] .case__stats div { gap: 46px; }
 }
+
+/* --- street, clean studio: plain black, no city, no poles; three screens floating over a soft floor --- */
+.street__pin { background: radial-gradient(120% 60% at 50% 100%, #101012 0%, #060607 55%, #040405 100%); }
+.street__far, .street__near { display: none; }
+.ad--shelter::before, .ad--shelter::after, .ad--wall::before, .ad--totem::after { content: none; }
+.ad--wall { padding: 0; }
+.ad__box, .ad--wall .ad__box, .ad--totem .ad__box { margin-bottom: 0; border: 0; border-radius: 14px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }
+.ad__refl, .ad--wall .ad__refl, .ad--totem .ad__refl { display: block; left: 0; right: 0; top: calc(100% + 6px); width: 100%; height: 40%; border-radius: 14px; opacity: .16; }
+.street__world { bottom: 20%; }
