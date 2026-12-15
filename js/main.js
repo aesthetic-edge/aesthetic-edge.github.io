@@ -1054,7 +1054,7 @@ function buildStreet() {
     onToggle: (s) => vids.forEach((v) => { if (s.isActive) v.play().catch(() => {}); else v.pause(); }),
   });
   tl.to(world, { x: () => -dist() }, 0)
-    .to(far, { x: () => -dist() * 0.22 }, 0)
+    .to(far, { '--gx': () => -dist() * 0.6 + 'px' }, 0)
     .to(near, { x: () => -dist() * 1.8 }, 0)
     .to('.street__head', { opacity: 0, duration: 0.12 }, 0.1);
 }

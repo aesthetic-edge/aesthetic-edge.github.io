@@ -855,9 +855,26 @@ body[data-fx~="marker"] .case__stats div { gap: 54px; }
 
 /* --- street, clean studio: plain black, no city, no poles; three screens floating over a soft floor --- */
 .street__pin { background: radial-gradient(120% 60% at 50% 100%, #101012 0%, #060607 55%, #040405 100%); }
-.street__far, .street__near { display: none; }
+.street__near { display: none; }
 .ad--shelter::before, .ad--shelter::after, .ad--wall::before, .ad--totem::after { content: none; }
 .ad--wall { padding: 0; }
 .ad__box, .ad--wall .ad__box, .ad--totem .ad__box { margin-bottom: 0; border: 0; border-radius: 14px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08); }
 .ad__refl, .ad--wall .ad__refl, .ad--totem .ad__refl { display: block; left: 0; right: 0; top: calc(100% + 6px); width: 100%; height: 40%; border-radius: 14px; opacity: .16; }
 .street__world { bottom: 20%; }
+
+/* --- street floor: a thin perspective grid running to the horizon, sliding with the scroll (--gx) --- */
+.street__far { --gx: 0px; display: block; left: 0; right: 0; top: 58%; bottom: 0; width: auto; height: auto; background: none; opacity: 1; overflow: hidden; perspective: 34vh; perspective-origin: 50% 0; -webkit-mask-image: linear-gradient(transparent 16%, #000 72%); mask-image: linear-gradient(transparent 16%, #000 72%); will-change: auto; }
+.street__far::before { content: ""; position: absolute; left: -70%; right: -70%; bottom: 0; height: 220%; transform-origin: 50% 100%; transform: rotateX(80deg); background: linear-gradient(90deg, rgba(255, 255, 255, .17) 1px, transparent 1px) var(--gx) 0 / 9vh 9vh, linear-gradient(rgba(255, 255, 255, .17) 1px, transparent 1px) 0 0 / 9vh 9vh; }
+.street__far::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; }
+
+/* --- street floor motion: the grid flows toward the viewer, one cell per loop (transform only) --- */
+@keyframes gridFlow { from { transform: rotateX(80deg) translateY(0); } to { transform: rotateX(80deg) translateY(9vh); } }
+.street__far::before { animation: gridFlow 2.6s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .street__far::before { animation: none; } }
+
+/* --- street: no reflection images (their decode stalled the scroll); a soft pool of light under each screen --- */
+.ad__refl, .ad--wall .ad__refl, .ad--totem .ad__refl { display: none; }
+.ad::after, .ad--shelter::after, .ad--totem::after { content: ""; position: absolute; left: -22%; right: -22%; top: 100%; bottom: auto; width: auto; height: 12vh; border: 0; background: radial-gradient(50% 50% at 50% 0, var(--glow, rgba(255, 255, 255, .2)), transparent 100%); }
+.ad--shelter { --glow: rgba(60, 96, 255, .3); }
+.ad--wall { --glow: rgba(64, 190, 200, .26); }
+.ad--totem { --glow: rgba(255, 170, 90, .24); }
