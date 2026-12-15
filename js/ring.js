@@ -26,6 +26,7 @@ const frag = /* glsl */`
   uniform float uDim;
   uniform float uGray;
   uniform float uAspect;
+  uniform float uSheen;
   varying vec2 vUv;
   float roundedBox(vec2 p, vec2 b, float r) {
     vec2 q = abs(p) - b + r;
@@ -38,7 +39,13 @@ const frag = /* glsl */`
     // rounded corners
     vec2 p = (vUv - 0.5) * vec2(uAspect, 1.0);
     float d = roundedBox(p, vec2(uAspect * 0.5, 0.5), 0.035);
-    float a = 1.0 - smoothstep(-0.002, 0.002, d);
+    float aa = max(fwidth(d), 0.0008);
+    float a = 1.0 - smoothstep(-aa, aa, d);
+    // a soft diagonal sheen, like light across glass, that slides as the ring turns
+    float band = exp(-pow((vUv.x * 0.8 + vUv.y * 0.35 - uSheen) * 5.0, 2.0));
+    col += vec3(0.07) * band * (1.0 - uGray * 0.6);
+    // gentle falloff toward the edges, as a lens would
+    col *= 1.0 - 0.18 * smoothstep(0.25, 0.75, length((vUv - 0.5) * vec2(1.0, 0.8)));
     // the back of a tile reads as dark glass
     float back = gl_FrontFacing ? 1.0 : 0.07;
     gl_FragColor = vec4(col * uDim * back, a);
@@ -48,7 +55,8 @@ const frag = /* glsl */`
 
 export function initRing(canvas, { mobile, reduced, videos, posters }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1.5 : 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1.75 : 2));
+  const maxAniso = renderer.capabilities.getMaxAnisotropy();
   renderer.setClearColor(0x050506, 1);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -62,11 +70,15 @@ export function initRing(canvas, { mobile, reduced, videos, posters }) {
   const textures = posters.map((src) => {
     const t = loader.load(src);
     t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = maxAniso;
     return t;
   });
   const videoTex = videos.map((v) => {
     const t = new THREE.VideoTexture(v);
     t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = maxAniso;
+    // mipmaps keep distant tiles crisp instead of shimmering (desktop only: it costs a little each frame)
+    if (!mobile) { t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; }
     return t;
   });
   const N = videos.length;
@@ -84,7 +96,7 @@ export function initRing(canvas, { mobile, reduced, videos, posters }) {
       const vid = (i * 3 + r * 5) % N; // spread the videos so neighbours differ
       const mat = new THREE.ShaderMaterial({
         vertexShader: vert, fragmentShader: frag, transparent: true, side: THREE.DoubleSide,
-        uniforms: { map: { value: textures[vid] }, uDim: { value: 1 }, uGray: { value: 0 }, uAspect: { value: W / H } },
+        uniforms: { map: { value: textures[vid] }, uDim: { value: 1 }, uGray: { value: 0 }, uAspect: { value: W / H }, uSheen: { value: 0 } },
       });
       const m = new THREE.Mesh(geo, mat);
       const a = ((i + row.off) / PER) * Math.PI * 2;
@@ -141,6 +153,7 @@ export function initRing(canvas, { mobile, reduced, videos, posters }) {
       const u = m.material.uniforms;
       u.uDim.value = lerp(0.07, 1, Math.pow(smooth(f, -0.1, 0.99), 1.6)) * (1 - ring.textDim * 0.5) * lerp(1, 0.75, o);
       u.uGray.value = Math.max(lerp(1, 0, smooth(f, 0.45, 0.95)) * inside, ring.mono) + o * 0.85;
+      u.uSheen.value = 0.55 + Math.sin(ang) * 0.9;
       if (live[m.userData.vid]) u.map.value = videoTex[m.userData.vid];
       if (facing > best && m.position.y < 0.1) { best = facing; ring.focus = m.userData.vid; }
     });
