@@ -10,14 +10,15 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800&family=Caveat:wght@500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 
   <script type="importmap">
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }
   </script>
 </head>
-<body class="is-loading">
+<!-- data-fx: remove a word to switch that effect off (poster, flap, marker, print, street) -->
+<body class="is-loading" data-fx="poster flap marker print street">
 
   <!-- Entrance: the name fills the screen as a window onto the reel, then the camera goes through it -->
   <i class="loader-wash" aria-hidden="true"></i>
@@ -124,6 +125,32 @@
           </dl>
           <ul class="case__tags mono"><li>Product launch</li><li>LinkedIn ads</li><li>Landing page</li></ul>
         </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE STREET: campaigns out in the world (effect "street") -->
+    <section class="street" id="street" aria-label="Campaigns out in the world">
+      <div class="street__pin">
+        <div class="street__far" aria-hidden="true"></div>
+        <div class="street__world" aria-hidden="true">
+          <figure class="ad ad--shelter">
+            <div class="ad__box"><video src="media/tile3.mp4" poster="media/tile3.jpg" muted loop playsinline preload="metadata"></video></div>
+            <img class="ad__refl" src="media/tile3.jpg" alt="" decoding="async">
+          </figure>
+          <figure class="ad ad--wall">
+            <div class="ad__box"><video src="media/tile7.mp4" poster="media/tile7.jpg" muted loop playsinline preload="metadata"></video></div>
+            <img class="ad__refl" src="media/tile7.jpg" alt="" decoding="async">
+          </figure>
+          <figure class="ad ad--totem">
+            <div class="ad__box"><video src="media/tile1.mp4" poster="media/tile1.jpg" muted loop playsinline preload="metadata"></video></div>
+            <img class="ad__refl" src="media/tile1.jpg" alt="" decoding="async">
+          </figure>
+        </div>
+        <div class="street__near" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="street__head">
+          <p class="kicker mono">In the wild</p>
+          <h2 class="street__title">Where people <em>actually look.</em></h2>
         </div>
       </div>
     </section>

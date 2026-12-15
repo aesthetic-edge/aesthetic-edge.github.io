@@ -8,6 +8,11 @@ const { gsap, ScrollTrigger, Lenis } = window;
 gsap.registerPlugin(ScrollTrigger);
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// optional effects, listed on <body data-fx="..."> (or ?fx=a,b while testing)
+const fxParam = new URLSearchParams(location.search).get('fx');
+const FX = new Set((fxParam ?? document.body.dataset.fx ?? '').split(/[ ,]+/).filter(Boolean));
+document.body.dataset.fx = [...FX].join(' ');
+if (!FX.has('street')) document.querySelector('.street')?.remove();
 const mobile = () => window.matchMedia('(max-width: 760px)').matches;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -165,6 +170,9 @@ function warmUp() {
   // one data card too, drawn the way the chapters draw theirs
   const card = $('.work .float');
   if (card) { const c = card.cloneNode(true); c.removeAttribute('style'); c.classList.add('is-in', 'warm__card'); box.appendChild(c); }
+  // and a small copy of the street, so its gradients and masks are known before the scroll reaches them
+  const st = $('.street__pin');
+  if (st) { const c = st.cloneNode(true); c.className = 'street__pin warm__street'; c.querySelectorAll('video').forEach((x) => x.remove()); box.appendChild(c); }
   document.body.appendChild(box);
   v.play().catch(() => {});
   const t1 = setTimeout(() => v.classList.add('is-on'), 350);
@@ -520,7 +528,7 @@ function buildNumbers() {
   $$('.stat').forEach((stat) => {
     const count = $('.count', stat);
     const svg = $('.spark', stat);
-    if (reduced) { countUp(count); return; }
+    if (reduced) { (FX.has('flap') ? flapTo : countUp)(count); return; }
     gsap.set(svg, { '--draw': 1, '--area': 0 });
     gsap.from([$('.stat__label', stat), $('.stat__num', stat), $('.stat__foot', stat)], {
       opacity: 0, y: 40, duration: 1.2, stagger: 0.08, ease: 'expo.out', clearProps: 'transform',
@@ -529,7 +537,7 @@ function buildNumbers() {
     ScrollTrigger.create({
       trigger: stat, start: 'top 75%', once: true,
       onEnter: () => {
-        countUp(count);
+        (FX.has('flap') ? flapTo : countUp)(count);
         gsap.to(svg, { '--draw': 0, duration: 1.8, ease: 'power2.inOut' });
         gsap.to(svg, { '--area': 1, duration: 1, delay: 1.2, ease: 'power1.out' });
       },
@@ -598,11 +606,12 @@ const TONES = {
   dark: ['#050506', '#eeebe5', '#a5a29c', '#66645f', 'rgba(238,235,229,.12)'],
   warm: ['#110c09', '#f2e9de', '#b5a594', '#7a6b5d', 'rgba(242,233,222,.13)'],
   paper: ['#ebe6dd', '#100f0d', '#4b4842', '#8d887f', 'rgba(16,15,13,.14)'],
+  poster: ['#ff4b1f', '#0b0a09', '#2b130b', '#7c2c14', 'rgba(11,10,9,.24)'],
   blue: ['#060a11', '#e5ebf2', '#93a0ae', '#5a6674', 'rgba(150,185,220,.15)'],
 };
 const CHAPTERS = [
-  ['.intro', 'dark', 'Intro'], ['.work', 'warm', 'Work'], ['.services', 'paper', 'Services'],
-  ['.process', 'blue', 'Process'], ['.numbers', 'dark', 'Numbers'], ['.contact', 'dark', 'Contact'],
+  ['.intro', 'dark', 'Intro'], ['.work', 'warm', 'Work'], ['.street', 'dark', 'Street'],
+  ['.services', FX.has('poster') ? 'poster' : 'paper', 'Services'], ['.process', FX.has('print') ? 'paper' : 'blue', 'Process'], ['.numbers', 'dark', 'Numbers'], ['.contact', 'dark', 'Contact'],
 ];
 const toRGBA = (c) => {
   if (c[0] === '#') { const n = parseInt(c.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255, 1]; }
@@ -977,8 +986,83 @@ function buildFlow() {
   }
 }
 
+/* ----------------------------------------------------------------
+   Optional effects
+---------------------------------------------------------------- */
+// split-flap board: every character is a tile that flips through the set until it lands
+function flapTo(el) {
+  if (el._done) return;
+  el._done = true;
+  const dec = +el.dataset.decimals, to = parseFloat(el.dataset.to);
+  const text = el.dataset.prefix + (dec ? to.toFixed(dec) : Math.round(to).toLocaleString('en-US')) + el.dataset.suffix;
+  el.setAttribute('aria-label', text);
+  el.textContent = '';
+  const SET = '0123456789$%+xMB.';
+  const cells = [...text].map((ch) => {
+    const c = document.createElement('span');
+    c.className = 'flap';
+    c.setAttribute('aria-hidden', 'true');
+    c.textContent = reduced ? ch : SET[Math.floor(Math.random() * SET.length)];
+    el.appendChild(c);
+    return c;
+  });
+  if (reduced) return;
+  cells.forEach((c, i) => {
+    let n = 7 + i * 5;
+    const tick = () => {
+      n--;
+      c.textContent = n > 0 ? SET[Math.floor(Math.random() * SET.length)] : text[i];
+      c.animate([{ transform: 'rotateX(-85deg)' }, { transform: 'rotateX(0deg)' }], { duration: 110, easing: 'ease-out' });
+      if (n > 0) setTimeout(tick, 70);
+    };
+    setTimeout(tick, 120 + i * 60);
+  });
+}
+
+// marker notes: a creative director's pen circles the figure and scribbles next to it
+function buildMarker() {
+  if (!FX.has('marker')) return;
+  document.fonts?.load('600 30px Caveat').catch(() => {});
+  const NOTES = ['in six weeks', 'zero discounts', 'pipeline, not clicks'];
+  $$('.case').forEach((c, i) => {
+    const dd = $('.case__stats dd', c);
+    if (!dd) return;
+    dd.insertAdjacentHTML('beforeend',
+      '<svg class="mk" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 64 C 20 20, 110 6, 190 10 C 262 14, 292 40, 284 70 C 274 106, 170 116, 96 110 C 40 105, 8 88, 22 52 C 30 34, 60 22, 96 18"/></svg>'
+      + '<span class="mk-note" aria-hidden="true"><svg viewBox="0 0 60 40"><path pathLength="1" d="M54 34 C 36 34, 16 24, 8 6 M8 6 l -3 13 M8 6 l 12 5"/></svg>' + (NOTES[i] || '') + '</span>');
+  });
+}
+
+// the street: the camera walks past three ads on a night street
+function buildStreet() {
+  const sec = $('.street');
+  if (!sec) return;
+  const world = $('.street__world', sec), far = $('.street__far', sec), near = $('.street__near', sec);
+  const vids = $$('video', sec);
+  if (reduced) return;
+  const dist = () => Math.max(0, world.scrollWidth - innerWidth);
+  const tl = gsap.timeline({
+    defaults: { ease: 'none', duration: 1 },
+    scrollTrigger: {
+      trigger: sec, pin: '.street__pin', start: 'top top', end: () => '+=' + innerHeight * 1.7,
+      scrub: 0.5, invalidateOnRefresh: true,
+    },
+  });
+  // the screens start a screen early, so the first frames are decoded before they are seen
+  ScrollTrigger.create({
+    trigger: sec, start: 'top 220%', end: 'bottom top',
+    onToggle: (s) => vids.forEach((v) => { if (s.isActive) v.play().catch(() => {}); else v.pause(); }),
+  });
+  tl.to(world, { x: () => -dist() }, 0)
+    .to(far, { x: () => -dist() * 0.22 }, 0)
+    .to(near, { x: () => -dist() * 1.8 }, 0)
+    .to('.street__head', { opacity: 0, duration: 0.12 }, 0.1);
+}
+
 buildReel();
 buildWork();
+buildMarker();
+buildStreet();
 buildServices();
 buildServiceBars();
 buildProcess();

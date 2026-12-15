@@ -740,3 +740,115 @@ main > section, .nav, .footer { color: var(--ink); }
 .contact__direct { margin-top: 4vh; }
 .contact__direct dd { font-size: clamp(22px, 2.6vw, 38px); letter-spacing: -.03em; }
 .brief { text-align: left; }
+
+/* ===========================================================
+   Optional effects. Each one is switched on by a word in <body data-fx>.
+   =========================================================== */
+
+/* --- poster: the services chapter as a one-colour poster --- */
+body[data-fx~="poster"] .services { max-width: none; text-align: left; padding-top: 16vh; }
+body[data-fx~="poster"] .services__head { margin-bottom: 7vh; }
+body[data-fx~="poster"] .services__title { margin: 14px 0 0; max-width: 22ch; font-weight: 500; font-size: clamp(22px, 2.2vw, 34px); line-height: 1.1; letter-spacing: -.03em; }
+body[data-fx~="poster"] .svc__head { text-align: left; padding: 0; }
+body[data-fx~="poster"] .svc__name { display: block; font-weight: 800; text-transform: uppercase; font-size: clamp(36px, 7.1vw, 132px); line-height: .88; letter-spacing: -.065em; }
+body[data-fx~="poster"] .svc-list:hover .svc__name { opacity: .22; }
+body[data-fx~="poster"] .svc-list .svc:hover .svc__name { opacity: 1; }
+
+/* --- flap: split-flap board for the big figures --- */
+body[data-fx~="flap"] .stat__num { font-size: clamp(64px, 12.5vw, 200px); }
+body[data-fx~="flap"] .stat__num .count { display: inline-flex; gap: .05em; perspective: 600px; }
+.flap {
+  position: relative; display: inline-block; width: .7em; height: 1.12em; line-height: 1.12em; text-align: center;
+  font-family: var(--f-mono); font-weight: 500; font-size: .82em; letter-spacing: 0;
+  background: #17171a; color: #f3efe7; border-radius: .07em; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07);
+  backface-visibility: hidden;
+}
+.flap::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: #050506; }
+
+/* --- marker: pen marks on the case figures --- */
+body[data-fx~="marker"] .case__stats dd { position: relative; align-self: flex-start; }
+.mk { position: absolute; left: -9%; top: -10%; width: 118%; height: 120%; overflow: visible; pointer-events: none; }
+.mk path, .mk-note path { fill: none; stroke: #ff4b1f; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s cubic-bezier(.6, 0, .2, 1) .5s; }
+.mk-note { position: absolute; left: 72%; top: 96%; white-space: nowrap; font-family: "Caveat", cursive; font-weight: 600; font-size: clamp(24px, 2.5vw, 40px); line-height: 1; letter-spacing: 0; color: #ff4b1f; transform: rotate(-5deg); opacity: 0; transition: opacity .5s 1.5s; }
+.mk-note svg { position: absolute; right: 102%; bottom: 30%; width: 1.5em; height: 1em; overflow: visible; }
+.mk-note path { stroke-width: 2.5; transition-delay: 1.6s; transition-duration: .5s; }
+.case.is-on .mk path, .case.is-on .mk-note path { stroke-dashoffset: 0; }
+.case.is-on .mk-note { opacity: 1; }
+@media (max-width: 900px) { .mk-note { left: 48%; } }
+@media (prefers-reduced-motion: reduce) { .mk path, .mk-note path, .mk-note { transition: none; } }
+
+/* --- print: the process chapter as a full-page newspaper ad --- */
+body[data-fx~="print"] .process::before {
+  display: block !important; content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .8;
+  background-image: radial-gradient(circle, rgba(16, 15, 13, .2) 1.2px, transparent 1.7px); background-size: 9px 9px; background-position: 0 0;
+  -webkit-mask-image: linear-gradient(118deg, #000, transparent 30%, transparent 72%, #000); mask-image: linear-gradient(118deg, #000, transparent 30%, transparent 72%, #000);
+}
+body[data-fx~="print"] .process__head { text-align: center; }
+body[data-fx~="print"] .process__head::before {
+  content: "Advertisement"; display: block; margin-bottom: 5vh; padding: 11px 0;
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: .34em; text-transform: uppercase;
+  border-top: 3px double var(--ink); border-bottom: 1px solid var(--ink);
+}
+body[data-fx~="print"] .process__title { font-family: var(--f-serif); font-weight: 400; font-size: clamp(56px, 9.4vw, 176px); line-height: .86; letter-spacing: -.03em; }
+body[data-fx~="print"] .process__title em { font-family: var(--f-serif); font-style: italic; font-size: 1em; letter-spacing: -.03em; text-transform: none; color: var(--ink); vertical-align: baseline; }
+body[data-fx~="print"] .step__num { font-style: normal; }
+body[data-fx~="print"] .step__name { font-weight: 700; font-size: 15px; letter-spacing: .22em; text-transform: uppercase; margin-top: 2.4vh; }
+body[data-fx~="print"] .step__line { font-family: var(--f-serif); font-size: 22px; line-height: 1.28; color: var(--ink); max-width: none; }
+body[data-fx~="print"] .process__pin::after { content: ""; display: block; width: calc(100% - var(--pad) * 2); max-width: calc(1400px - var(--pad) * 2); margin: 0 auto; border-top: 3px double var(--ink); }
+@media (min-width: 901px) {
+  body[data-fx~="print"] .process__track { gap: 0; }
+  body[data-fx~="print"] .step { padding: 0 2vw; border-left: 1px solid var(--ink); }
+  body[data-fx~="print"] .step:first-of-type { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 900px) {
+  body[data-fx~="print"] .step { padding-top: 5vh; border-top: 1px solid var(--ink); }
+}
+
+/* --- street: three ads on a night street --- */
+.street { position: relative; }
+.street__pin { position: relative; height: 100vh; height: 100svh; overflow: hidden; background: linear-gradient(#04050a 0%, #0a0d19 60%, #141826 74%, #08090d 74.1%, #030304 100%); }
+.street__far { position: absolute; left: 0; bottom: 26%; width: 170vw; height: 38%; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22900%22%20height%3D%22300%22%3E%3Cg%20fill%3D%22%230b0f1a%22%3E%3Crect%20x%3D%220%22%20y%3D%22120%22%20width%3D%2290%22%20height%3D%22180%22%2F%3E%3Crect%20x%3D%2296%22%20y%3D%2260%22%20width%3D%2264%22%20height%3D%22240%22%2F%3E%3Crect%20x%3D%22170%22%20y%3D%22150%22%20width%3D%22120%22%20height%3D%22150%22%2F%3E%3Crect%20x%3D%22300%22%20y%3D%2230%22%20width%3D%2270%22%20height%3D%22270%22%2F%3E%3Crect%20x%3D%22380%22%20y%3D%22110%22%20width%3D%22100%22%20height%3D%22190%22%2F%3E%3Crect%20x%3D%22490%22%20y%3D%22170%22%20width%3D%2280%22%20height%3D%22130%22%2F%3E%3Crect%20x%3D%22580%22%20y%3D%2280%22%20width%3D%2256%22%20height%3D%22220%22%2F%3E%3Crect%20x%3D%22646%22%20y%3D%22140%22%20width%3D%22130%22%20height%3D%22160%22%2F%3E%3Crect%20x%3D%22786%22%20y%3D%2250%22%20width%3D%2260%22%20height%3D%22250%22%2F%3E%3Crect%20x%3D%22850%22%20y%3D%22130%22%20width%3D%2250%22%20height%3D%22170%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23f3d28a%22%20opacity%3D%22.55%22%3E%3Crect%20x%3D%22110%22%20y%3D%2290%22%20width%3D%225%22%20height%3D%227%22%2F%3E%3Crect%20x%3D%22130%22%20y%3D%22130%22%20width%3D%225%22%20height%3D%227%22%2F%3E%3Crect%20x%3D%22316%22%20y%3D%2260%22%20width%3D%225%22%20height%3D%227%22%2F%3E%3Crect%20x%3D%22340%22%20y%3D%22120%22%20width%3D%225%22%20height%3D%227%22%2F%3E%3Crect%20x%3D%22330%22%20y%3D%22200%22%20width%3D%225%22%20height%3D%227%22%2F%3E%3Crect%20x%3D%22410%22%20y%3D%22150%22%20width%3D%225%22%20height%3D%227%22%2F%3E%3Crect%20x%3D%22596%22%20y%3D%22110%22%20width%3D%225%22%20height%3D%227%22%2F%3E%3Crect%20x%3D%22610%22%20y%3D%22190%22%20width%3D%225%22%20height%3D%227%22%2F%3E%3Crect%20x%3D%22700%22%20y%3D%22170%22%20width%3D%225%22%20height%3D%227%22%2F%3E%3Crect%20x%3D%22806%22%20y%3D%2290%22%20width%3D%225%22%20height%3D%227%22%2F%3E%3Crect%20x%3D%22820%22%20y%3D%22160%22%20width%3D%225%22%20height%3D%227%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%22160%22%20width%3D%225%22%20height%3D%227%22%2F%3E%3Crect%20x%3D%22220%22%20y%3D%22190%22%20width%3D%225%22%20height%3D%227%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") repeat-x left bottom / auto 100%; opacity: .9; will-change: transform; }
+.street__world { position: absolute; left: 0; bottom: 13%; display: flex; align-items: flex-end; gap: 62vh; padding: 0 60vw 0 52vw; width: max-content; will-change: transform; }
+.ad { position: relative; margin: 0; flex: none; }
+.ad__box { position: relative; height: 58vh; aspect-ratio: 9 / 16; overflow: hidden; background: #000; border: 10px solid #16181d; border-radius: 6px; box-shadow: 0 0 0 1px rgba(255, 238, 214, .1); }
+.ad__box video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ad__refl { position: absolute; left: 10px; right: 10px; top: 100%; width: calc(100% - 20px); height: 46%; object-fit: cover; object-position: bottom; transform: scaleY(-1); opacity: .2; -webkit-mask-image: linear-gradient(to top, #000, transparent 90%); mask-image: linear-gradient(to top, #000, transparent 90%); }
+/* bus shelter: a roof and a glass side */
+.ad--shelter::before { content: ""; position: absolute; left: -6%; top: -16px; width: 300%; height: 12px; background: #1b1e25; border-radius: 3px; }
+.ad--shelter::after { content: ""; position: absolute; left: 100%; bottom: 0; width: 194%; height: 78%; border: 1px solid rgba(255, 255, 255, .09); border-left: 0; background: linear-gradient(rgba(255, 255, 255, .035), rgba(255, 255, 255, .01)); }
+/* a banner on the side of a building */
+.ad--wall { padding: 0 9vh; }
+.ad--wall .ad__box { height: 66vh; margin-bottom: 14vh; border-width: 6px; }
+.ad--wall::before { content: ""; position: absolute; inset: -12vh 0 0 0; background: #0a0c12 repeating-linear-gradient(90deg, transparent 0 3.2vh, rgba(255, 255, 255, .03) 3.2vh 3.4vh); border-top: 2px solid #171a22; }
+.ad--wall .ad__box, .ad--wall .ad__refl { z-index: 1; }
+.ad--wall .ad__refl { display: none; }
+/* a free-standing screen on a foot */
+.ad--totem .ad__box { height: 50vh; margin-bottom: 5vh; border-radius: 10px; }
+.ad--totem::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: 0; height: 5vh; background: #16181d; }
+.ad--totem .ad__refl { display: none; }
+.street__near { position: absolute; left: 0; top: 0; bottom: 0; width: 100vw; pointer-events: none; will-change: transform; }
+.street__near i { position: absolute; bottom: 0; width: 9px; height: 90vh; background: #020203; }
+.street__near i::before { content: ""; position: absolute; left: 50%; top: -18vh; width: 44vh; height: 44vh; margin-left: -22vh; background: radial-gradient(circle, rgba(255, 214, 150, .2), transparent 62%); }
+.street__near i:nth-child(1) { left: 118vw; } .street__near i:nth-child(2) { left: 250vw; } .street__near i:nth-child(3) { left: 390vw; } .street__near i:nth-child(4) { left: 520vw; }
+.street__head { position: absolute; left: var(--pad); top: 15vh; }
+.street__title { margin: 18px 0 0; font-weight: 200; font-size: clamp(40px, 5.6vw, 96px); line-height: .96; letter-spacing: -.055em; max-width: 9ch; }
+.street__title em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -.03em; }
+@media (max-width: 900px) {
+  .street__world { gap: 34vh; padding: 0 30vw 0 64vw; }
+  .ad__box { height: 46vh; }
+  .ad--wall .ad__box { height: 52vh; }
+  .ad--totem .ad__box { height: 40vh; }
+  .street__head { top: 13vh; }
+}
+.warm__street { width: 420px; height: 220px; margin-top: 8px; }
+.warm__street .street__far { width: 420px; }
+.warm__street .street__world { padding: 0; gap: 30px; bottom: 30px; transform: scale(.22); transform-origin: left bottom; }
+.warm__street .street__near i:nth-child(1) { left: 90px; height: 200px; }
+.warm__street .street__head { display: none; }
+/* room between a marked figure and its label, so the pen note has its own line */
+body[data-fx~="marker"] .case__stats div { gap: 54px; }
+.mk-note { top: 104%; }
+@media (max-width: 900px) {
+  body[data-fx~="flap"] .stat__num { font-size: 21vw; }
+  body[data-fx~="marker"] .case__stats div { gap: 46px; }
+}
