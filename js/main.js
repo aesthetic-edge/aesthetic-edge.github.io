@@ -181,10 +181,12 @@ function warmUp() {
 }
 function intro() {
   const loaded = whenReady();
-  const start = () => {
+  // measuring every scroll position is heavy: `later` moves it off the moving frames of the entrance
+  const start = (later) => {
     document.body.classList.remove('is-loading');
     lenis?.start();
-    ScrollTrigger.refresh();
+    if (later === true) setTimeout(() => (window.requestIdleCallback || setTimeout)(() => ScrollTrigger.refresh()), 2600);
+    else ScrollTrigger.refresh();
   };
   const land = (tl, at) => tl
     .to(spin, { intro: 0, duration: 2.6, ease: 'expo.out' }, at)
@@ -234,7 +236,7 @@ function intro() {
     .set(name, { transformOrigin: door }, 'open')
     .to(name, { scale: 90, duration: 1.7, ease: 'power3.in' }, 'open+=0.05')
     .to(loader, { opacity: 0, duration: 0.55, ease: 'power1.in' }, 'open+=1.2')
-    .add(start, 'open+=1.1')
+    .add(() => start(true), 'open+=1.1')
     .add(() => { loader.remove(); $('.loader-wash')?.remove(); }, 'open+=1.8');
   tl.to(ring, { boost: 0, duration: 1.6, ease: 'power2.inOut' }, 'open+=1.1');
   tl.to(ring, { lift: 0, duration: 1.5, ease: 'power2.inOut' }, 'open+=0.2');
