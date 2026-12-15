@@ -496,17 +496,10 @@ function buildProcess() {
   if (reduced) { steps.forEach((s) => s.classList.add('is-on')); gsap.set(rail, { scaleX: 1, scaleY: 1 }); return; }
   const mm = gsap.matchMedia();
   mm.add('(min-width: 901px)', () => {
-    const dist = () => Math.max(0, track.scrollWidth - innerWidth);
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: '.process', pin: '.process__pin', start: 'top top',
-        end: () => '+=' + (dist() + innerHeight * 0.25), scrub: 0.5, invalidateOnRefresh: true,
-        onUpdate: (s) => { light(s.progress); processHook(s.progress); },
-      },
+    ScrollTrigger.create({
+      trigger: track, start: 'top 78%', once: true,
+      onEnter: () => steps.forEach((s, i) => gsap.delayedCall(i * 0.16, () => s.classList.add('is-on'))),
     });
-    tl.to(track, { x: () => -dist(), ease: 'none', duration: 1 }, 0)
-      .to(rail, { scaleX: 1, ease: 'none', duration: 1 }, 0)
-      .to('.pc-line', { strokeDashoffset: 0, ease: 'none', duration: 1 }, 0);
   });
   mm.add('(max-width: 900px)', () => {
     gsap.to(rail, {
@@ -988,7 +981,6 @@ buildReel();
 buildWork();
 buildServices();
 buildServiceBars();
-buildProcessChart();
 buildProcess();
 buildNumbers();
 buildContact();
