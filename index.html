@@ -10,7 +10,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 
   <script type="importmap">
@@ -19,11 +19,13 @@
 </head>
 <body class="is-loading">
 
-  <!-- Loader: counts while the reel buffers -->
+  <!-- Entrance: the name fills the screen as a window onto the reel, then the camera goes through it -->
+  <i class="loader-wash" aria-hidden="true"></i>
   <div class="loader" aria-hidden="true">
-    <span class="loader__label mono">Loading the reel</span>
-    <span class="loader__count mono"><span data-loader-count>00</span></span>
-    <span class="loader__bar"><i></i></span>
+    <div class="loader__stage">
+      <p class="loader__name"><span class="ln">Aesthetic</span><b class="ln">Edge</b></p>
+      <p class="loader__tag mono">Marketing studio</p>
+    </div>
   </div>
 
   <div class="cursor" aria-hidden="true"><span></span></div>

@@ -153,31 +153,56 @@ function whenReady() {
   return Promise.race([Promise.all(ready), new Promise((r) => setTimeout(r, 3500))]);
 }
 function intro() {
-  const countEl = $('[data-loader-count]');
-  const o = { v: 0 };
   const loaded = whenReady();
+  const start = () => {
+    document.body.classList.remove('is-loading');
+    lenis?.start();
+    ScrollTrigger.refresh();
+  };
+  const land = (tl, at) => tl
+    .to(spin, { intro: 0, duration: 2.6, ease: 'expo.out' }, at)
+    .to(parts(beats[0]), { opacity: 1, yPercent: 0, duration: 1.3, stagger: 0.06, ease: 'expo.out' }, '<0.4')
+    .from('.wordmark, .nav__meta, .nav .btn, .intro__hud, .intro__cue', { opacity: 0, duration: 1.2, ease: 'power2.out' }, '<0.5');
+  const loader = $('.loader');
+  if (reduced) {
+    loaded.then(() => { loader.remove(); $('.loader-wash')?.remove(); start(); land(gsap.timeline(), 0); });
+    return;
+  }
+  const name = $('.loader__name'), tag = $('.loader__tag');
+  // split the name into letters that rise into place
+  $$('.ln', name).forEach((part) => {
+    const text = part.textContent;
+    part.textContent = '';
+    [...text].forEach((ch) => { const s = document.createElement('span'); s.className = 'lc'; s.textContent = ch; part.appendChild(s); });
+  });
+  // the reel plays behind the cover from the first frame, so the letters open onto moving film
+  videos.forEach((v) => v.play().catch(() => {}));
+  // the camera goes through the upright of the E in "Edge"
+  const door = () => {
+    const e = $('b .lc', name).getBoundingClientRect(), n = name.getBoundingClientRect();
+    return (e.left + e.width * 0.2 - n.left) + 'px ' + (e.top + e.height * 0.52 - n.top) + 'px';
+  };
+  ring.boost = 1;
+  spin.intro = 1.7;
   const tl = gsap.timeline();
-  tl.to(o, { v: 82, duration: 0.25, ease: 'power2.out', onUpdate: () => { countEl.textContent = String(Math.round(o.v)).padStart(2, '0'); } })
-    .to('.loader__bar i', { scaleX: 0.82, duration: 0.25, ease: 'power2.out' }, 0)
+  tl.to(spin, { intro: 0.9, duration: 2.4, ease: 'none' }, 0)
+    .to($$('.lc', name), { y: 0, duration: 1.1, stagger: 0.04, ease: 'expo.out' }, 0.15)
+    .add(() => typeIn(tag, 0.04), 0.9)
+    .to({}, { duration: 0.9 }, 1.5)
     .add(() => {
       tl.pause();
-      loaded.then(() => {
-        videos.forEach((v) => { if (!reduced) v.play().catch(() => {}); });
-        tl.resume();
-      });
+      loaded.then(() => tl.resume());
     })
-    .to(o, { v: 100, duration: 0.4, onUpdate: () => { countEl.textContent = o.v >= 100 ? '100' : String(Math.round(o.v)).padStart(2, '0'); } })
-    .to('.loader__bar i', { scaleX: 1, duration: 0.4 }, '<')
-    .to('.loader', { opacity: 0, duration: 0.45, ease: 'power2.inOut' })
-    .add(() => {
-      document.body.classList.remove('is-loading');
-      $('.loader').remove();
-      lenis?.start();
-      ScrollTrigger.refresh();
-    })
-    .to(spin, { intro: 0, duration: 2.6, ease: 'expo.out' }, '-=0.9')
-    .to(parts(beats[0]), { opacity: 1, yPercent: 0, duration: 1.3, stagger: 0.06, ease: 'expo.out' }, '-=2.2')
-    .from('.nav, .intro__hud, .intro__cue', { opacity: 0, duration: 1.2, ease: 'power2.out' }, '-=1.4');
+    .addLabel('open')
+    .to(tag, { opacity: 0, duration: 0.3, ease: 'power2.out' }, 'open')
+    .to('.loader-wash', { opacity: 0, duration: 0.7, ease: 'power2.in' }, 'open+=0.1')
+    .set(name, { transformOrigin: door }, 'open')
+    .to(name, { scale: 90, duration: 1.7, ease: 'power3.in' }, 'open+=0.05')
+    .to(loader, { opacity: 0, duration: 0.55, ease: 'power1.in' }, 'open+=1.2')
+    .add(start, 'open+=1.1')
+    .add(() => { loader.remove(); $('.loader-wash')?.remove(); }, 'open+=1.8');
+  tl.to(ring, { boost: 0, duration: 1.6, ease: 'power2.inOut' }, 'open+=1.1');
+  land(tl, 'open+=1.25');
 }
 (document.fonts?.ready || Promise.resolve()).then(intro);
 

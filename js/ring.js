@@ -10,6 +10,7 @@ export const ring = {
   out: 0,       // 0 = camera inside the ring, 1 = pulled out above it
   textDim: 0,   // 0..1 dims the tiles while a line of text is on screen
   mono: 0,      // 0..1 drains colour while text is on screen; colour returns between lines
+  boost: 0,     // 0..1 lights every tile evenly (the entrance looks through the name at the whole reel)
   fade: 1,      // whole canvas opacity (applied by main.js)
   focus: 0,     // index of the video facing the camera (read only)
 };
@@ -151,8 +152,8 @@ export function initRing(canvas, { mobile, reduced, videos, posters }) {
       const inside = 1 - o;
       const f = lerp(1, facing, inside);
       const u = m.material.uniforms;
-      u.uDim.value = lerp(0.07, 1, Math.pow(smooth(f, -0.1, 0.99), 1.6)) * (1 - ring.textDim * 0.5) * lerp(1, 0.75, o);
-      u.uGray.value = Math.max(lerp(1, 0, smooth(f, 0.45, 0.95)) * inside, ring.mono) + o * 0.85;
+      u.uDim.value = lerp(lerp(0.07, 0.95, ring.boost), 1, Math.pow(smooth(f, -0.1, 0.99), 1.6)) * (1 - ring.textDim * 0.5) * lerp(1, 0.75, o);
+      u.uGray.value = (Math.max(lerp(1, 0, smooth(f, 0.45, 0.95)) * inside, ring.mono) + o * 0.85) * (1 - ring.boost);
       u.uSheen.value = 0.55 + Math.sin(ang) * 0.9;
       if (live[m.userData.vid]) u.map.value = videoTex[m.userData.vid];
       if (facing > best && m.position.y < 0.1) { best = facing; ring.focus = m.userData.vid; }
