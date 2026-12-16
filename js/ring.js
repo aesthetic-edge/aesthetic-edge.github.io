@@ -56,10 +56,10 @@ const frag = /* glsl */`
 `;
 
 export function initRing(canvas, { mobile, reduced, videos, posters }) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1.75 : 2));
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
-  renderer.setClearColor(0x050506, 1);
+  renderer.setClearColor(0x050506, 0); // clear, so the fibre line behind the page shows between the tiles
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();

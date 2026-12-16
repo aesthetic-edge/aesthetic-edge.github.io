@@ -179,6 +179,71 @@ function warmUp() {
   const t2 = setTimeout(() => v.classList.remove('is-on'), 1700);
   return () => { clearTimeout(t1); clearTimeout(t2); v.pause(); v.removeAttribute('src'); v.load(); box.remove(); };
 }
+/* fibre line: a bundle of thin strands down the page that breathes and flows with the scroll */
+function buildFiber() {
+  if (!FX.has('fiber')) return;
+  const c = document.createElement('canvas');
+  c.className = 'fiber';
+  c.setAttribute('aria-hidden', 'true');
+  document.body.prepend(c);
+  const g = c.getContext('2d');
+  const N = mobile() ? 14 : 24;
+  let W = 0, H = 0, vel = 0, dark = 1;
+  const size = () => {
+    if (innerWidth === W && (c.clientHeight === H || matchMedia('(pointer: coarse)').matches)) return; // on phones width only: the address bar must not clear the canvas
+    const d = Math.min(devicePixelRatio, 1.5);
+    W = innerWidth; H = c.clientHeight;
+    c.width = W * d; c.height = H * d;
+    g.setTransform(d, 0, 0, d, 0, 0);
+  };
+  const spineAt = (y, sy) => { const u = (y + sy) * 0.0011; return W * (0.5 + 0.3 * Math.sin(u * 2.1 + 0.6) * Math.cos(u * 0.7)); };
+  // the line is fixed to the page and drawn down to a head that stays ahead of the reader: scrolling pulls it through the site
+  const strand = (o, i, t, sy, spread, tip) => {
+    g.beginPath();
+    for (let y = -24; ; y += 24) {
+      const yy = Math.min(y, tip);
+      const u = (yy + sy) * 0.0011;
+      const k = Math.min(1, (tip - yy) / 300);
+      const gather = k * k * (3 - 2 * k); // the strands run together into the head
+      const open = 0.6 + 0.4 * (0.5 + 0.5 * Math.sin(u * 3 + t * 0.4)); // the bundle gathers and opens along its length
+      const x = spineAt(yy, sy) + (o * spread * 2 * open + Math.sin(u * 7 + i * 1.7 + t * 0.5) * spread * 0.45) * gather;
+      if (y < 0) g.moveTo(x, yy); else g.lineTo(x, yy);
+      if (yy === tip) break;
+    }
+    g.stroke();
+  };
+  const draw = (t) => {
+    if (!reduced && document.body.classList.contains('is-loading')) return;
+    const sy = lenis ? lenis.scroll : scrollY;
+    vel += (Math.min(Math.abs(lenis?.velocity ?? 0), 70) - vel) * 0.08;
+    const breath = 0.5 + 0.5 * Math.sin(t * 0.9);
+    const spread = (mobile() ? 20 : 44) * (0.5 + 0.5 * breath) + vel * 0.8;
+    // the page changes tone per chapter: the strands go dark on the light ones
+    const bg = (document.body.style.backgroundColor.match(/[\d.]+/g) || [5, 5, 6]).map(Number);
+    dark += ((bg[0] * 0.3 + bg[1] * 0.59 + bg[2] * 0.11 < 150 ? 1 : 0) - dark) * 0.1;
+    const ink = Math.round(18 + 200 * dark) + ', ' + Math.round(20 + 208 * dark) + ', ' + Math.round(26 + 229 * dark);
+    // the head rides at 78% of the screen and runs off the bottom as the page ends
+    const left = Math.max(0, document.documentElement.scrollHeight - innerHeight - sy);
+    const tip = H * 0.78 + (H * 0.3) * (1 - Math.min(1, left / H));
+    g.clearRect(0, 0, W, H);
+    g.lineWidth = 18; g.strokeStyle = 'rgba(' + ink + ', ' + (0.02 + 0.02 * breath) + ')'; // soft halo, cheaper than a blur
+    strand(0, 0, t, sy, spread * 0.3, tip);
+    for (let i = 0; i < N; i++) {
+      g.lineWidth = i % 4 ? 1 : 1.8;
+      g.strokeStyle = 'rgba(' + ink + ', ' + (0.1 + 0.26 * (0.5 + 0.5 * Math.sin(i * 2.4 + t * 0.7))).toFixed(3) + ')';
+      strand(i / (N - 1) - 0.5, i, t, sy, spread, tip);
+    }
+    const hx = spineAt(tip, sy);
+    const r = 22 + 8 * breath, halo = g.createRadialGradient(hx, tip, 0, hx, tip, r);
+    halo.addColorStop(0, 'rgba(' + ink + ', ' + (0.22 + 0.1 * breath) + ')'); halo.addColorStop(1, 'rgba(' + ink + ', 0)');
+    g.fillStyle = halo; g.beginPath(); g.arc(hx, tip, r, 0, 7); g.fill();
+    g.fillStyle = 'rgba(' + ink + ', .95)'; g.beginPath(); g.arc(hx, tip, 2.6, 0, 7); g.fill();
+  };
+  size();
+  addEventListener('resize', size);
+  if (reduced) { draw(0); addEventListener('scroll', () => draw(0), { passive: true }); }
+  else gsap.ticker.add(draw);
+}
 function intro() {
   const loaded = whenReady();
   // measuring every scroll position is heavy: `later` moves it off the moving frames of the entrance
@@ -1083,6 +1148,7 @@ buildTitles();
 buildFlow();
 buildTones();
 buildCursor();
+buildFiber();
 let resizeT;
 let lastW = window.innerWidth;
 window.addEventListener('resize', () => {
