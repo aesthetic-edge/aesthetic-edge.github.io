@@ -222,10 +222,14 @@ function buildFiber() {
     const bg = (document.body.style.backgroundColor.match(/[\d.]+/g) || [5, 5, 6]).map(Number);
     dark += ((bg[0] * 0.3 + bg[1] * 0.59 + bg[2] * 0.11 < 150 ? 1 : 0) - dark) * 0.1;
     const ink = Math.round(18 + 200 * dark) + ', ' + Math.round(20 + 208 * dark) + ', ' + Math.round(26 + 229 * dark);
-    // the head rides at 78% of the screen and runs off the bottom as the page ends
-    const left = Math.max(0, document.documentElement.scrollHeight - innerHeight - sy);
-    const tip = H * 0.78 + (H * 0.3) * (1 - Math.min(1, left / H));
+    // the head rides at 78% of the screen; the line dives out of sight about every three screens and is gone before the last ones
+    const left = Math.max(0, document.documentElement.scrollHeight - innerHeight - sy) / H;
+    const tip = H * 0.78;
+    const ss = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+    const vis = ss(-0.45, 0, Math.cos(sy / H * 2.1)) * ss(1.5, 2.6, left);
     g.clearRect(0, 0, W, H);
+    if (vis < 0.01) return;
+    g.globalAlpha = vis;
     g.lineWidth = 18; g.strokeStyle = 'rgba(' + ink + ', ' + (0.02 + 0.02 * breath) + ')'; // soft halo, cheaper than a blur
     strand(0, 0, t, sy, spread * 0.3, tip);
     for (let i = 0; i < N; i++) {
