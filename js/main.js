@@ -248,6 +248,8 @@ function buildFiber() {
   if (reduced) { draw(0); addEventListener('scroll', () => draw(0), { passive: true }); }
   else gsap.ticker.add(draw);
 }
+// the 3D layer behind the chapters says when it has drawn once; the entrance does not open onto that work
+const ambReady = new Promise((r) => { addEventListener('ambient-ready', r, { once: true }); setTimeout(r, 3500); });
 function intro() {
   const loaded = whenReady();
   // measuring every scroll position is heavy: `later` moves it off the moving frames of the entrance
@@ -268,11 +270,12 @@ function intro() {
   }
   const cool = warmUp();
   const name = $('.loader__name'), tag = $('.loader__tag');
-  // split the name into letters that rise into place
-  $$('.ln', name).forEach((part) => {
-    const text = part.textContent;
-    part.textContent = '';
-    [...text].forEach((ch) => { const s = document.createElement('span'); s.className = 'lc'; s.textContent = ch; part.appendChild(s); });
+  name.classList.add('is-in'); // the letters are in the page and rise by CSS (see index.html)
+  // the cover opens only once the page has stopped working: a run of quick frames in a row, or four seconds
+  const calm = () => new Promise((done) => {
+    let run = 0, last = performance.now(); const t0 = last;
+    const tick = (t) => { run = t - last < 34 ? run + 1 : 0; last = t; if (run >= 15 || t - t0 > 4000) done(); else requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
   });
   // the reel plays behind the cover from the first frame, so the letters open onto moving film
   videos.forEach((v) => v.play().catch(() => {}));
@@ -291,12 +294,11 @@ function intro() {
     .then(() => new Promise((done) => gsap.to(ring, { fade: 1, duration: 1.8, ease: 'power2.inOut', delay: 0.35, onComplete: done })));
   const tl = gsap.timeline();
   tl.to(spin, { intro: 0.9, duration: 2.4, ease: 'none' }, 0)
-    .to($$('.lc', name), { y: 0, duration: 1.1, stagger: 0.04, ease: 'expo.out' }, 0.15)
     .add(() => typeIn(tag, 0.04), 0.9)
     .to({}, { duration: 0.9 }, 1.5)
     .add(() => {
       tl.pause();
-      Promise.all([loaded, filmIn]).then(() => tl.resume());
+      Promise.all([loaded, filmIn, ambReady]).then(calm).then(() => tl.resume());
     })
     .addLabel('open')
     .add(cool, 'open')
@@ -534,36 +536,6 @@ function buildServices() {
     });
   }
 
-  // floating video preview (fine pointers only)
-  if (reduced || !window.matchMedia('(pointer: fine)').matches) return;
-  const pv = $('.svc-preview');
-  const vids = $$('video', pv);
-  const xTo = gsap.quickTo(pv, 'x', { duration: 0.6, ease: 'power3' });
-  const yTo = gsap.quickTo(pv, 'y', { duration: 0.6, ease: 'power3' });
-  const rot = gsap.quickTo(pv, 'rotation', { duration: 0.8, ease: 'power3' });
-  let lastX = 0, active = -1;
-  const setActive = (i) => {
-    if (i === active) return;
-    active = i;
-    vids.forEach((v, k) => {
-      v.classList.toggle('is-on', k === i);
-      if (k === i) v.play().catch(() => {}); else v.pause();
-    });
-  };
-  const list = $('.svc-list');
-  list.addEventListener('pointerenter', () => gsap.to(pv, { opacity: 1, scale: 1, duration: 0.5, ease: 'expo.out' }));
-  list.addEventListener('pointerleave', () => {
-    gsap.to(pv, { opacity: 0, scale: 0.6, duration: 0.4, ease: 'power3.in' });
-    vids.forEach((v) => v.pause());
-    active = -1;
-  });
-  list.addEventListener('pointermove', (e) => {
-    xTo(e.clientX + 40);
-    yTo(e.clientY - 170);
-    rot(gsap.utils.clamp(-8, 8, (e.clientX - lastX) * 0.6));
-    lastX = e.clientX;
-  });
-  rows.forEach((row, i) => row.addEventListener('pointerenter', () => setActive(+row.dataset.preview)));
 }
 
 /* ---------------------------------------------------------------

@@ -24,10 +24,13 @@
   <i class="loader-wash" aria-hidden="true"></i>
   <div class="loader" aria-hidden="true">
     <div class="loader__stage">
-      <p class="loader__name"><span class="ln">Aesthetic</span><b class="ln">Edge</b></p>
+      <p class="loader__name"><span class="ln"><span class="lc" style="--i:0">A</span><span class="lc" style="--i:1">e</span><span class="lc" style="--i:2">s</span><span class="lc" style="--i:3">t</span><span class="lc" style="--i:4">h</span><span class="lc" style="--i:5">e</span><span class="lc" style="--i:6">t</span><span class="lc" style="--i:7">i</span><span class="lc" style="--i:8">c</span></span><b class="ln"><span class="lc" style="--i:9">E</span><span class="lc" style="--i:10">d</span><span class="lc" style="--i:11">g</span><span class="lc" style="--i:12">e</span></b></p>
       <p class="loader__tag mono">Marketing for aesthetic clinics</p>
     </div>
   </div>
+
+    <!-- the letters rise as soon as their font is in, without waiting for the scripts -->
+    <script>(function () { var n = document.querySelector('.loader__name'), go = function () { n.classList.add('is-in'); }; try { document.fonts.load('600 1em Geist').then(go, go); } catch (e) { go(); } setTimeout(go, 1800); })();</script>
 
   <div class="cursor" aria-hidden="true"><span></span></div>
 
@@ -242,15 +245,6 @@
           </div>
         </li>
       </ul>
-      <!-- floating preview that follows the cursor over the list (desktop) -->
-      <div class="svc-preview" aria-hidden="true">
-        <video src="media/tile3.mp4" muted loop playsinline preload="metadata" data-pv="0"></video>
-        <video src="media/tile0.mp4" muted loop playsinline preload="metadata" data-pv="1"></video>
-        <video src="media/tile2.mp4" muted loop playsinline preload="metadata" data-pv="2"></video>
-        <video src="media/tile1.mp4" muted loop playsinline preload="metadata" data-pv="3"></video>
-        <video src="media/tile5.mp4" muted loop playsinline preload="metadata" data-pv="4"></video>
-        <video src="media/tile7.mp4" muted loop playsinline preload="metadata" data-pv="5"></video>
-      </div>
     </section>
 
     <!-- 04 · HOW WE WORK: four steps on a track that slides sideways as you scroll -->

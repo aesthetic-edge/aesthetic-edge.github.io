@@ -64,7 +64,7 @@ export function initAmbient({ mobile, reduced }) {
     drops.forEach((m) => { m.visible = true; });
     weave(0, 0);
     // ready only after that draw: until then the layer stays out, and it fades in from nothing whenever the light arrives
-    renderer.compileAsync(scene, camera).then(() => (window.requestIdleCallback || setTimeout)(() => { renderer.render(scene, camera); ready = true; }));
+    renderer.compileAsync(scene, camera).then(() => (window.requestIdleCallback || setTimeout)(() => { renderer.render(scene, camera); ready = true; dispatchEvent(new Event('ambient-ready')); }));
   };
 
   // B: the pearl. Nacre is layered: fine wavy bands change the colour play and break up the shine.
