@@ -123,6 +123,8 @@ export function initRing(canvas, { mobile, reduced, videos, posters }) {
     camera.aspect = w / h;
     camera.fov = w / h < 0.8 ? 74 : 55;
     camera.updateProjectionMatrix();
+    // a 4K screen would otherwise ask for four times the pixels of a laptop: the film tiles stay sharp at six million
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1.75 : 2, Math.sqrt(6e6 / (w * h))));
     renderer.setSize(w, h, false);
   }
   window.addEventListener('resize', resize);

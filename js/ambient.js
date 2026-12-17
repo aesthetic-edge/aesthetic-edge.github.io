@@ -21,7 +21,7 @@ export function initAmbient({ mobile, reduced }) {
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; // until the studio arrives
+  let ready = false; // nothing is drawn until the light has arrived: building a stand-in first cost a second pause under the entrance
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
   camera.position.z = 14;
   const key = new THREE.DirectionalLight(0xfff3ec, 1.6);
@@ -52,18 +52,31 @@ export function initAmbient({ mobile, reduced }) {
     scene.environment = pmrem.fromEquirectangular(hdr).texture;
     envMap.value = hdr;
     pmrem.dispose();
+    warm();
+  }, undefined, () => { // the studio did not load: a plain room lights the pearl and the silk, the drops stay away
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+    ready = true;
   });
+  // the first draw compiles every shader and uploads every texture: done here, out of sight,
+  // it would otherwise freeze the page for a second when the first chapter scrolls in
+  const warm = () => {
+    drops.forEach((m) => { m.visible = true; });
+    weave(0, 0);
+    // ready only after that draw: until then the layer stays out, and it fades in from nothing whenever the light arrives
+    renderer.compileAsync(scene, camera).then(() => (window.requestIdleCallback || setTimeout)(() => { renderer.render(scene, camera); ready = true; }));
+  };
 
   // B: the pearl. Nacre is layered: fine wavy bands change the colour play and break up the shine.
   const nacre = (() => {
-    const w = 512, h = 256, c = document.createElement('canvas');
+    const w = 256, h = 128, c = document.createElement('canvas'); // a small map is enough for a pearl this size, and a quarter of the work while the page loads
     c.width = w; c.height = h;
     const g = c.getContext('2d'), img = g.createImageData(w, h);
     const waves = Array.from({ length: 7 }, (_, i) => [Math.random() * 6.28, 2 + i * 3.1, 0.6 + Math.random() * 1.6]);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const u = x / w * 6.283, v = y / h * 3.1416;
       let n = 0;
-      waves.forEach(([ph, f, s]) => { n += Math.sin(v * f + Math.sin(u * s + ph) * 1.4 + ph) / f; });
+      for (let k = 0; k < waves.length; k++) { const wv = waves[k]; n += Math.sin(v * wv[1] + Math.sin(u * wv[2] + wv[0]) * 1.4 + wv[0]) / wv[1]; }
       const val = Math.max(0, Math.min(255, 128 + n * 70));
       const o = (y * w + x) * 4;
       img.data[o] = img.data[o + 1] = img.data[o + 2] = val; img.data[o + 3] = 255;
@@ -166,12 +179,25 @@ export function initAmbient({ mobile, reduced }) {
   const STOPS = [
     ['.work', 0.8, 0.46, 0.7], ['.services', 0.72, -0.1, 0.95], ['.process', -0.84, 0.55, 0.5],
     ['.numbers', 0.3, 0.7, 0.45], ['.contact', 0.82, 0.4, 0.65],
-  ].map(([sel, ...v]) => ({ el: document.querySelector(sel), v })).filter((s) => s.el);
+  ].map(([sel, ...v]) => ({ el: document.querySelector(sel), v, top: 0, bottom: 0 })).filter((s) => s.el);
+  // where the chapters sit on the page, measured when the layout changes rather than on every frame
+  const footer = document.querySelector('.footer');
+  let footTop = Infinity;
+  const measure = () => {
+    const y = scrollY;
+    STOPS.forEach((s) => { const r = s.el.getBoundingClientRect(); s.top = r.top + y; s.bottom = r.bottom + y; });
+    footTop = footer ? footer.getBoundingClientRect().top + y : Infinity;
+  };
+  measure();
+  new ResizeObserver(measure).observe(document.body);
+  window.ScrollTrigger?.addEventListener('refresh', measure);
 
   let W = 0, H = 0, halfW = 1, halfH = 1;
   const size = () => {
     if (innerWidth === W && (innerHeight === H || matchMedia('(pointer: coarse)').matches)) return;
     W = innerWidth; H = innerHeight;
+    // soft, out-of-focus shapes: on a large or dense screen they are drawn at no more than about three million pixels
+    renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.25 : 1.5, Math.sqrt(3e6 / (W * H))));
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
     camera.updateProjectionMatrix();
@@ -216,10 +242,11 @@ export function initAmbient({ mobile, reduced }) {
   };
 
   const frame = (t, scroll) => {
+    if (!ready) return;
     time.value = t;
     // nothing over the reel; in once the first chapter rises, out at the footer
-    const first = STOPS[0]?.el.getBoundingClientRect().top ?? 0;
-    const foot = document.querySelector('.footer')?.getBoundingClientRect().top ?? H * 2;
+    const first = (STOPS[0]?.top ?? 0) - scroll;
+    const foot = footTop - scroll;
     const target = smooth(Math.min(1, Math.max(0, (H - first) / (H * 0.6)))) * smooth(Math.min(1, Math.max(0, (foot - H * 0.15) / (H * 0.5))));
     vis = lerp(vis, target, 0.08);
     canvas.style.opacity = vis.toFixed(3);
@@ -228,8 +255,7 @@ export function initAmbient({ mobile, reduced }) {
     // pearl: glide toward the stop of the chapter that holds the middle of the screen, blending at the seams
     let a = STOPS[0].v, b = a, k = 0;
     for (let i = 0; i < STOPS.length; i++) {
-      const r = STOPS[i].el.getBoundingClientRect();
-      if (r.top <= H * 0.5) { a = STOPS[i].v; b = (STOPS[i + 1] || STOPS[i]).v; k = smooth(Math.min(1, Math.max(0, (H * 0.5 - r.bottom + H * 0.35) / (H * 0.7)))); }
+      if (STOPS[i].top - scroll <= H * 0.5) { a = STOPS[i].v; b = (STOPS[i + 1] || STOPS[i]).v; k = smooth(Math.min(1, Math.max(0, (H * 0.5 - (STOPS[i].bottom - scroll) + H * 0.35) / (H * 0.7)))); }
     }
     // on a phone the text fills the width: the pearl keeps to the lower corner
     const tx = mobile ? 0.78 : lerp(a[0], b[0], k), ty = mobile ? 0.78 : lerp(a[1], b[1], k), ts = lerp(a[2], b[2], k) * (mobile ? 0.6 : 1);
@@ -249,7 +275,7 @@ export function initAmbient({ mobile, reduced }) {
       m.rotation.set(Math.sin(t * 0.4 + d.ph) * 0.25, t * 0.2 + d.ph, Math.sin(t * 0.5 + d.ph) * 0.18 + mouse.x * 0.15);
     });
     weave(t, scroll);
-    dropMat.visible = !!envMap.value; // the drops need the studio to see through
+    drops.forEach((m) => { m.visible = !!envMap.value; }); // the drops need the studio to see through
     renderer.render(scene, camera);
   };
 

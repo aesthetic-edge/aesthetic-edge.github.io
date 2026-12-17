@@ -910,3 +910,6 @@ body:not(.is-loading) .fiber { opacity: 1; }
 
 /* ambient: the pearl and the serum drops, behind the chapters like the silk */
 .ambient { position: fixed; left: 0; top: 0; width: 100%; height: 100lvh; z-index: -1; pointer-events: none; opacity: 0; }
+
+/* looping animations rest while their chapter is off screen */
+.is-off *, .is-off *::before, .is-off *::after { animation-play-state: paused !important; }

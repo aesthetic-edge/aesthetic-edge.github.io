@@ -718,16 +718,20 @@ function buildTones() {
     let k = 0, p = 0;
     sts.forEach((st, i) => { if (st.progress > 0) { k = i + 1; p = st.progress; } });
     const a = list[Math.max(0, k - 1)].c, b = list[k].c, t = k ? p : 0;
-    const out = a.map((ca, i) => css(ca.map((v, j) => v + (b[i][j] - v) * t)));
+    // the page colour is one element, so it blends on every frame
+    document.body.style.backgroundColor = css(a[0].map((v, j) => v + (b[0][j] - v) * t));
+    // the text colours are inherited by a whole chapter: changing them restyles every element in it,
+    // so they move in eight steps across the seam instead of on every frame
+    const tq = Math.round(t * 8) / 8;
+    const out = a.map((ca, i) => css(ca.map((v, j) => v + (b[i][j] - v) * tq)));
     const key = out.join('|') + k;
     if (key === last) return;
     last = key;
     paint(list[Math.max(0, k - 1)].el, out);
     paint(list[k].el, out);
-    // the chapter coming up from below shares the tone until its own turn, so nothing pops at the seam
-    if (list[k + 1]) paint(list[k + 1].el, out);
+    // the chapter after that waits in the tone this seam ends on, which is where its own seam starts: nothing pops, and it is restyled once
+    if (list[k + 1]) paint(list[k + 1].el, b.map(css));
     chrome.forEach((el) => paint(el, out));
-    document.body.style.backgroundColor = out[0];
     // chapters away from the seam go back to their own colours
     list.forEach((x, i) => { if (Math.abs(i - k) > 1) paint(x.el, x.c.map(css)); });
   };
@@ -1162,12 +1166,19 @@ buildFlow();
 buildTones();
 buildCursor();
 buildFiber();
+// chapters that are off screen stop their looping CSS animations: each one costs a style pass on every frame
+const offIO = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-off', !e.isIntersecting)), { rootMargin: '25% 0px' });
+$$('main > section, .footer').forEach((el) => offIO.observe(el));
 // the pearl and the serum drops behind the chapters
-try {
-  const amb = initAmbient({ mobile: mobile(), reduced });
-  if (reduced) { amb.still(); addEventListener('scroll', () => amb.frame(0, scrollY), { passive: true }); }
-  else gsap.ticker.add((t) => amb.frame(t, lenis ? lenis.scroll : scrollY));
-} catch (err) { console.warn('Ambient layer off:', err); }
+// set up in its own turn, after the page has started: it is not seen before the first chapter, and building it here made the entrance wait
+const startAmbient = () => {
+  try {
+    const amb = initAmbient({ mobile: mobile(), reduced });
+    if (reduced) { amb.still(); addEventListener('scroll', () => amb.frame(0, scrollY), { passive: true }); }
+    else gsap.ticker.add((t) => amb.frame(t, lenis ? lenis.scroll : scrollY));
+  } catch (err) { console.warn('Ambient layer off:', err); }
+};
+if (window.requestIdleCallback) requestIdleCallback(startAmbient, { timeout: 2500 }); else setTimeout(startAmbient, 600);
 let resizeT;
 let lastW = window.innerWidth;
 window.addEventListener('resize', () => {
