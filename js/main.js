@@ -3,6 +3,7 @@
 // the video ring, reveals and retires each line of text, then pulls the
 // camera out of the ring.
 import { initRing, ring } from './ring.js';
+import { initAmbient } from './ambient.js';
 
 const { gsap, ScrollTrigger, Lenis } = window;
 gsap.registerPlugin(ScrollTrigger);
@@ -18,9 +19,9 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
 const REELS = [
-  'Lumé — skincare launch', 'Always-on social', 'Performance ads — lead gen',
-  'Atelier — fashion SS27', 'Golden Hour — restaurant', 'Northstack — SaaS launch',
-  'Founders series — brand content', 'Coastal Villas — travel',
+  'Lumé — injectables clinic', 'Always-on social', 'Performance ads — skincare',
+  'Atelier Skin — skin clinic', 'Golden Hour — med spa', 'Halo Aesthetics — laser launch',
+  'Doctor series — clinic content', 'Coastal Skin — serums',
 ];
 
 /* ---------------------------------------------------------------
@@ -179,7 +180,7 @@ function warmUp() {
   const t2 = setTimeout(() => v.classList.remove('is-on'), 1700);
   return () => { clearTimeout(t1); clearTimeout(t2); v.pause(); v.removeAttribute('src'); v.load(); box.remove(); };
 }
-/* fibre line: a bundle of thin strands down the page that breathes and flows with the scroll */
+/* silk ribbon: one band of silk runs down the page, twists as it flows and ties the chapters together */
 function buildFiber() {
   if (!FX.has('fiber')) return;
   const c = document.createElement('canvas');
@@ -187,7 +188,6 @@ function buildFiber() {
   c.setAttribute('aria-hidden', 'true');
   document.body.prepend(c);
   const g = c.getContext('2d');
-  const N = mobile() ? 14 : 24;
   let W = 0, H = 0, vel = 0, dark = 1;
   const size = () => {
     if (innerWidth === W && (c.clientHeight === H || matchMedia('(pointer: coarse)').matches)) return; // on phones width only: the address bar must not clear the canvas
@@ -196,52 +196,52 @@ function buildFiber() {
     c.width = W * d; c.height = H * d;
     g.setTransform(d, 0, 0, d, 0, 0);
   };
-  const spineAt = (y, sy) => { const u = (y + sy) * 0.0011; return W * (0.5 + 0.3 * Math.sin(u * 2.1 + 0.6) * Math.cos(u * 0.7)); };
-  // the line is fixed to the page and drawn down to a head that stays ahead of the reader: scrolling pulls it through the site
-  const strand = (o, i, t, sy, spread, tip) => {
-    g.beginPath();
-    for (let y = -24; ; y += 24) {
-      const yy = Math.min(y, tip);
-      const u = (yy + sy) * 0.0011;
-      const k = Math.min(1, (tip - yy) / 300);
-      const gather = k * k * (3 - 2 * k); // the strands run together into the head
-      const open = 0.6 + 0.4 * (0.5 + 0.5 * Math.sin(u * 3 + t * 0.4)); // the bundle gathers and opens along its length
-      const x = spineAt(yy, sy) + (o * spread * 2 * open + Math.sin(u * 7 + i * 1.7 + t * 0.5) * spread * 0.45) * gather;
-      if (y < 0) g.moveTo(x, yy); else g.lineTo(x, yy);
-      if (yy === tip) break;
-    }
-    g.stroke();
-  };
+  const ss = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+  const spineAt = (y, sy, t) => { const u = (y + sy) * 0.0009; return W * (0.5 + 0.34 * Math.sin(u * 2.1 + 0.6 + t * 0.05) * Math.cos(u * 0.7)); };
+  const STEP = 10;
   const draw = (t) => {
     if (!reduced && document.body.classList.contains('is-loading')) return;
     const sy = lenis ? lenis.scroll : scrollY;
-    vel += (Math.min(Math.abs(lenis?.velocity ?? 0), 70) - vel) * 0.08;
-    const breath = 0.5 + 0.5 * Math.sin(t * 0.9);
-    const spread = (mobile() ? 20 : 44) * (0.5 + 0.5 * breath) + vel * 0.8;
-    // the page changes tone per chapter: the strands go dark on the light ones
+    vel += (Math.min(Math.abs(lenis?.velocity ?? 0), 70) - vel) * 0.06;
+    // light chapters get a darker silk, dark ones a pale, pearly one
     const bg = (document.body.style.backgroundColor.match(/[\d.]+/g) || [5, 5, 6]).map(Number);
-    dark += ((bg[0] * 0.3 + bg[1] * 0.59 + bg[2] * 0.11 < 150 ? 1 : 0) - dark) * 0.1;
-    const ink = Math.round(18 + 200 * dark) + ', ' + Math.round(20 + 208 * dark) + ', ' + Math.round(26 + 229 * dark);
-    // the head rides at 78% of the screen; the line dives out of sight about every three screens and is gone before the last ones
+    dark += ((bg[0] * 0.3 + bg[1] * 0.59 + bg[2] * 0.11 < 150 ? 1 : 0) - dark) * 0.08;
+    const mix = (a, b) => a.map((v, i) => Math.round(b[i] + (v - b[i]) * dark)).join(', ');
+    const lit = mix([255, 232, 226], [120, 78, 70]), shade = mix([196, 178, 214], [70, 52, 58]);
+    // in after the reel, gone before the last screens
     const left = Math.max(0, document.documentElement.scrollHeight - innerHeight - sy) / H;
-    const tip = H * 0.78;
-    const ss = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
-    const vis = ss(-0.45, 0, Math.cos(sy / H * 2.1)) * ss(1.5, 2.6, left);
+    const vis = ss(0.5, 1.3, sy / H) * ss(1.2, 2.4, left);
     g.clearRect(0, 0, W, H);
     if (vis < 0.01) return;
-    g.globalAlpha = vis;
-    g.lineWidth = 18; g.strokeStyle = 'rgba(' + ink + ', ' + (0.02 + 0.02 * breath) + ')'; // soft halo, cheaper than a blur
-    strand(0, 0, t, sy, spread * 0.3, tip);
-    for (let i = 0; i < N; i++) {
-      g.lineWidth = i % 4 ? 1 : 1.8;
-      g.strokeStyle = 'rgba(' + ink + ', ' + (0.1 + 0.26 * (0.5 + 0.5 * Math.sin(i * 2.4 + t * 0.7))).toFixed(3) + ')';
-      strand(i / (N - 1) - 0.5, i, t, sy, spread, tip);
+    const hw = (mobile() ? 26 : 54) * (1 + vel * 0.004); // half the width of the band
+    let prev = null;
+    for (let y = -STEP * 2; y <= H + STEP * 2; y += STEP) {
+      const u = (y + sy) * 0.0009;
+      const x = spineAt(y, sy, t);
+      const s = Math.sin(u * 5.2 + t * 0.35); // the twist: -1..1, the band turns through edge-on at 0
+      const lean = Math.cos(u * 3.1 + t * 0.2) * 0.35; // the band rarely lies flat across the page
+      const cur = { a: [x - hw * s, y - hw * s * lean], b: [x + hw * s, y + hw * s * lean], s };
+      if (prev) {
+        const face = Math.abs((prev.s + cur.s) / 2); // face-on catches the light, edge-on goes thin and dark
+        const col = face > 0.55 ? lit : shade;
+        g.fillStyle = 'rgba(' + col + ', ' + ((0.05 + 0.16 * face) * vis).toFixed(3) + ')';
+        g.beginPath();
+        g.moveTo(prev.a[0], prev.a[1]); g.lineTo(prev.b[0], prev.b[1]); g.lineTo(cur.b[0], cur.b[1]); g.lineTo(cur.a[0], cur.a[1]);
+        g.closePath(); g.fill();
+      }
+      prev = cur;
     }
-    const hx = spineAt(tip, sy);
-    const r = 22 + 8 * breath, halo = g.createRadialGradient(hx, tip, 0, hx, tip, r);
-    halo.addColorStop(0, 'rgba(' + ink + ', ' + (0.22 + 0.1 * breath) + ')'); halo.addColorStop(1, 'rgba(' + ink + ', 0)');
-    g.fillStyle = halo; g.beginPath(); g.arc(hx, tip, r, 0, 7); g.fill();
-    g.fillStyle = 'rgba(' + ink + ', .95)'; g.beginPath(); g.arc(hx, tip, 2.6, 0, 7); g.fill();
+    // a fine sheen along one edge
+    g.lineWidth = 1;
+    g.strokeStyle = 'rgba(' + lit + ', ' + (0.42 * vis).toFixed(3) + ')';
+    g.beginPath();
+    for (let y = -STEP * 2; y <= H + STEP * 2; y += STEP) {
+      const u = (y + sy) * 0.0009;
+      const s = Math.sin(u * 5.2 + t * 0.35), lean = Math.cos(u * 3.1 + t * 0.2) * 0.35;
+      const px = spineAt(y, sy, t) + hw * s, py = y + hw * s * lean;
+      if (y === -STEP * 2) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.stroke();
   };
   size();
   addEventListener('resize', size);
@@ -603,6 +603,15 @@ function buildProcess() {
    10. 05 The numbers: count up and draw the line as each one arrives
 ---------------------------------------------------------------- */
 function buildNumbers() {
+  const face = $('.face');
+  if (face && !reduced) {
+    gsap.set($$('.fl', face), { strokeDashoffset: 1 });
+    gsap.set($$('.fg, .ft, .fp', face), { opacity: 0 });
+    gsap.timeline({ scrollTrigger: { trigger: '.stats', start: 'top 72%', once: true } })
+      .to($$('.fl', face), { strokeDashoffset: 0, duration: 1.7, stagger: 0.07, ease: 'power2.inOut' })
+      .to($$('.fg, .ft', face), { opacity: 1, duration: 0.8, stagger: 0.08 }, '-=1.6')
+      .to($$('.fp', face), { opacity: 1, duration: 0.5, stagger: 0.14 }, '-=1');
+  }
   $$('.stat').forEach((stat) => {
     const count = $('.count', stat);
     const svg = $('.spark', stat);
@@ -684,7 +693,7 @@ const TONES = {
   dark: ['#050506', '#eeebe5', '#a5a29c', '#66645f', 'rgba(238,235,229,.12)'],
   warm: ['#110c09', '#f2e9de', '#b5a594', '#7a6b5d', 'rgba(242,233,222,.13)'],
   paper: ['#ebe6dd', '#100f0d', '#4b4842', '#8d887f', 'rgba(16,15,13,.14)'],
-  poster: ['#ff4b1f', '#0b0a09', '#2b130b', '#7c2c14', 'rgba(11,10,9,.24)'],
+  poster: ['#ead9d1', '#1c1412', '#4d3a35', '#8f7770', 'rgba(28,20,18,.16)'], // blush, the colour of the clinic world
   blue: ['#060a11', '#e5ebf2', '#93a0ae', '#5a6674', 'rgba(150,185,220,.15)'],
 };
 const CHAPTERS = [
@@ -1101,7 +1110,7 @@ function flapTo(el) {
 function buildMarker() {
   if (!FX.has('marker')) return;
   document.fonts?.load('600 30px Caveat').catch(() => {});
-  const NOTES = ['in six weeks', 'zero discounts', 'pipeline, not clicks'];
+  const NOTES = ['in six weeks', 'zero discounts', 'bookings, not clicks'];
   $$('.case').forEach((c, i) => {
     const dd = $('.case__stats dd', c);
     if (!dd) return;
@@ -1153,6 +1162,12 @@ buildFlow();
 buildTones();
 buildCursor();
 buildFiber();
+// the pearl and the serum drops behind the chapters
+try {
+  const amb = initAmbient({ mobile: mobile(), reduced });
+  if (reduced) { amb.still(); addEventListener('scroll', () => amb.frame(0, scrollY), { passive: true }); }
+  else gsap.ticker.add((t) => amb.frame(t, lenis ? lenis.scroll : scrollY));
+} catch (err) { console.warn('Ambient layer off:', err); }
 let resizeT;
 let lastW = window.innerWidth;
 window.addEventListener('resize', () => {

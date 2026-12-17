@@ -92,6 +92,12 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
     radial-gradient(48% 42% at 50% 50%, rgba(5, 5, 6, .55), transparent 75%),
     linear-gradient(rgba(5, 5, 6, .7), transparent 18%, transparent 82%, rgba(5, 5, 6, .8));
 }
+/* on a phone the line sits on the films themselves: a wider, deeper pool of dark keeps it readable */
+@media (max-width: 760px) {
+  .intro__shade { background:
+    radial-gradient(90% 34% at 50% 50%, rgba(5, 5, 6, .78), rgba(5, 5, 6, .35) 70%, transparent),
+    linear-gradient(rgba(5, 5, 6, .7), transparent 18%, transparent 82%, rgba(5, 5, 6, .8)); }
+}
 .beats { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
 .beat { grid-area: 1 / 1; display: grid; justify-items: center; gap: 26px; text-align: center; padding: 0 var(--pad); max-width: 1100px; }
 .beat .btn { pointer-events: auto; }
@@ -750,7 +756,7 @@ body[data-fx~="poster"] .services { max-width: none; text-align: left; padding-t
 body[data-fx~="poster"] .services__head { margin-bottom: 7vh; }
 body[data-fx~="poster"] .services__title { margin: 14px 0 0; max-width: 22ch; font-weight: 500; font-size: clamp(22px, 2.2vw, 34px); line-height: 1.1; letter-spacing: -.03em; }
 body[data-fx~="poster"] .svc__head { text-align: left; padding: 0; }
-body[data-fx~="poster"] .svc__name { display: block; font-weight: 800; text-transform: uppercase; font-size: clamp(36px, 7.1vw, 132px); line-height: .88; letter-spacing: -.065em; }
+body[data-fx~="poster"] .svc__name { display: block; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 7.4vw, 138px); line-height: .92; letter-spacing: -.025em; }
 body[data-fx~="poster"] .svc-list:hover .svc__name { opacity: .22; }
 body[data-fx~="poster"] .svc-list .svc:hover .svc__name { opacity: 1; }
 
@@ -884,3 +890,23 @@ body[data-fx~="marker"] .case__stats div { gap: 54px; }
 body:not(.is-loading) .fiber { opacity: 1; }
 /* the line runs behind the page, so the pinned street scene only tints what is under it */
 .street__pin { background: radial-gradient(120% 60% at 50% 100%, rgba(255, 255, 255, .045) 0%, rgba(255, 255, 255, .004) 55%, transparent 100%); }
+
+/* ---------- face drawing (05 numbers) ---------- */
+.stats { position: relative; }
+.stat { position: relative; z-index: 1; }
+.face { position: absolute; z-index: 0; top: 1%; left: 52%; height: 98%; aspect-ratio: 400 / 540; pointer-events: none; overflow: visible; }
+.fl { stroke: rgba(240, 236, 228, .6); stroke-width: .85; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.fl--main { stroke: rgba(240, 236, 228, .95); stroke-width: 1.05; }
+.fl--fine { stroke: rgba(240, 236, 228, .46); stroke-width: .6; }
+.fl--hatch { stroke: rgba(240, 236, 228, .24); stroke-width: .45; }
+.fg { stroke: rgba(255, 75, 31, .5); stroke-width: .5; stroke-dasharray: 1.5 3; }
+.ft { font: 6.5px var(--f-mono); letter-spacing: .22em; fill: rgba(255, 75, 31, .85); text-transform: uppercase; }
+.fp circle { stroke: rgba(255, 75, 31, .8); stroke-width: .5; transform-box: fill-box; transform-origin: center; animation: facePoint 3.2s ease-in-out infinite; }
+.fp .fp__dot { fill: #ff4b1f; stroke: none; animation: none; }
+.fp:nth-of-type(2n) circle { animation-delay: -1.1s; } .fp:nth-of-type(3n) circle { animation-delay: -2.2s; }
+@keyframes facePoint { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: .35; } }
+@media (max-width: 900px) { .face { left: auto; right: -14%; top: 4%; height: 92%; opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .fp circle { animation: none; } }
+
+/* ambient: the pearl and the serum drops, behind the chapters like the silk */
+.ambient { position: fixed; left: 0; top: 0; width: 100%; height: 100lvh; z-index: -1; pointer-events: none; opacity: 0; }
