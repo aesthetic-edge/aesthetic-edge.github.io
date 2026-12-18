@@ -1,474 +1,150 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aesthetic Edge | Marketing for aesthetic clinics and med spas</title>
-  <meta name="description" content="Aesthetic Edge is a marketing agency for aesthetic clinics and med spas: injectables, skin treatments and cosmetics. Strategy, campaigns, paid media, social and web, run by one team and measured on bookings.">
-  <meta name="theme-color" content="#050506">
-  <script>document.documentElement.classList.add('js');</script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600;700;800&family=Caveat:wght@500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-
-  <script type="importmap">
-    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aesthetic Edge Marketing | Booked Patients for Med Spas in Florida &amp; Texas</title>
+<meta name="description" content="Meta ads, an AI call to every lead in 60 seconds, a live team behind it, and new patients booked into your calendar. 30-day free trial.">
+<meta property="og:title" content="Aesthetic Edge Marketing | Booked Patients for Med Spas in Florida &amp; Texas">
+<meta property="og:description" content="Meta ads, an AI call to every lead in 60 seconds, a live team behind it, and new patients booked into your calendar. 30-day free trial.">
+<meta property="og:type" content="website">
+<!-- TODO: Open Graph image -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<!-- data-fx: remove a word to switch that effect off (poster, flap, marker, print, street, fiber) -->
-<body class="is-loading" data-fx="poster marker print">
+<body>
 
-  <!-- Entrance: the name fills the screen as a window onto the reel, then the camera goes through it -->
-  <i class="loader-wash" aria-hidden="true"></i>
-  <div class="loader" aria-hidden="true">
-    <div class="loader__stage">
-      <p class="loader__name"><span class="ln"><span class="lc" style="--i:0">A</span><span class="lc" style="--i:1">e</span><span class="lc" style="--i:2">s</span><span class="lc" style="--i:3">t</span><span class="lc" style="--i:4">h</span><span class="lc" style="--i:5">e</span><span class="lc" style="--i:6">t</span><span class="lc" style="--i:7">i</span><span class="lc" style="--i:8">c</span></span><b class="ln"><span class="lc" style="--i:9">E</span><span class="lc" style="--i:10">d</span><span class="lc" style="--i:11">g</span><span class="lc" style="--i:12">e</span></b></p>
-      <p class="loader__tag mono">Marketing for aesthetic clinics</p>
-    </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="logo" href="#top" aria-label="Aesthetic Edge Marketing, home">
+      <span class="logo__mark" aria-hidden="true">ae</span>
+      <span class="logo__word">Aesthetic Edge Marketing</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#team">The team</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--sm" href="#city">Check my city</a>
   </div>
+</header>
 
-    <!-- the letters rise as soon as their font is in, without waiting for the scripts -->
-    <script>(function () { var n = document.querySelector('.loader__name'), go = function () { n.classList.add('is-in'); }; try { document.fonts.load('600 1em Geist').then(go, go); } catch (e) { go(); } setTimeout(go, 1800); })();</script>
+<main id="top">
 
-  <div class="cursor" aria-hidden="true"><span></span></div>
+  <!-- 1. Hero -->
+  <section class="hero wrap">
+    <div>
+    <p class="tag" data-rise>Med spa growth · Florida &amp; Texas</p>
+    <h1 class="h1" data-rise style="--i:1">
+      <span>More booked patients.</span>
+      <span class="hl glow">Zero chasing.</span>
+    </h1>
 
-  <header class="nav">
-    <!-- LOGO: replace this wordmark with the real logo when it is ready -->
-    <a href="#top" class="wordmark" aria-label="Aesthetic Edge, back to top">Aesthetic<b>Edge</b></a>
-    <span class="nav__meta mono">Marketing for aesthetic clinics</span>
-    <a href="#contact" class="btn btn--small"><span>Start a project</span></a>
-  </header>
-
-  <main>
-    <!-- 00 · THE REEL: a ring of marketing videos around the viewer -->
-    <section class="intro" id="top">
-      <div class="intro__pin">
-        <canvas id="ring" aria-hidden="true"></canvas>
-        <div class="intro__shade" aria-hidden="true"></div>
-
-        <div class="beats">
-          <div class="beat beat--0">
-            <p class="kicker mono">Aesthetic Edge &mdash; Clinic marketing</p>
-            <h1 class="beat__title">Marketing that fills <em>your clinic.</em></h1>
-          </div>
-          <div class="beat"><h2 class="beat__title">Strategy, creative and media, <em>in one team.</em></h2></div>
-          <div class="beat beat--end">
-            <h2 class="beat__title">Let&rsquo;s grow <em>your clinic.</em></h2>
-            <a href="#contact" class="btn"><span>Start a project</span></a>
-          </div>
-        </div>
-
-        <div class="intro__hud mono" aria-hidden="true">
-          <span class="hud__now"><i></i><span data-now>Campaign 01 &mdash; Lum&eacute; clinic</span></span>
-          <span class="hud__progress"><span data-beat>01</span> / 03 <b><i></i></b></span>
-        </div>
-        <p class="intro__cue mono" aria-hidden="true">Scroll</p>
-      </div>
-    </section>
-
-    <!-- 02 · WORK UP CLOSE: one big video, the cases scroll beside it -->
-    <!-- PLACEHOLDER: clients, videos and numbers are samples until real cases arrive -->
-    <section class="work" id="work">
-      <div class="work__head">
-        <p class="kicker mono">01 &mdash; Selected work</p>
-        <h2 class="work__title">Results, <em>up close.</em></h2>
-      </div>
-      <div class="work__body">
-        <div class="work__stage">
-          <!-- PLACEHOLDER: floating live metrics are samples -->
-          <span class="float mono" style="top:15%;left:0" data-depth="0.5"><span class="float__in" style="--d:0s"><i></i>Reach <b data-live="count" data-v="4128904">4,128,904</b></span></span>
-          <div class="work__glows" aria-hidden="true">
-        <img class="work__glow is-on" src="media/tile0.jpg" alt="">
-        <img class="work__glow" src="media/tile4.jpg" alt="">
-        <img class="work__glow" src="media/tile5.jpg" alt="">
-          </div>
-          <div class="stage">
-            <div class="stage__frame">
-          <video class="stage__video is-on" src="media/tile0.mp4" poster="media/tile0.jpg" muted loop playsinline preload="metadata"></video>
-          <video class="stage__video" src="media/tile4.mp4" poster="media/tile4.jpg" muted loop playsinline preload="metadata"></video>
-          <video class="stage__video" src="media/tile5.mp4" poster="media/tile5.jpg" muted loop playsinline preload="metadata"></video>
-              <i class="sc sc--tl"></i><i class="sc sc--tr"></i><i class="sc sc--bl"></i><i class="sc sc--br"></i>
-            </div>
-            <div class="stage__bar mono"><span data-case-now>01</span><span class="stage__ticks"><i class="is-on"></i><i></i><i></i></span><span>03</span></div>
-          </div>
-        </div>
-        <div class="work__cases">
-        <article class="case" data-case="0">
-          <p class="case__meta mono"><span>01</span> Injectables clinic</p>
-          <h3 class="case__client">Lumé</h3>
-          <p class="case__line">A new clinic, zero awareness and six weeks to opening day.</p>
-          <dl class="case__stats">
-            <div><dt class="mono">Views in launch month</dt><dd><span class="count" data-to="4.1" data-decimals="1" data-prefix="" data-suffix="M">0M</span></dd></div>
-            <div><dt class="mono">Return on ad spend</dt><dd><span class="count" data-to="3.6" data-decimals="1" data-prefix="" data-suffix="x">0x</span></dd></div>
-            <div><dt class="mono">More consultation requests</dt><dd><span class="count" data-to="212" data-decimals="0" data-prefix="+" data-suffix="%">+0%</span></dd></div>
-          </dl>
-          <ul class="case__tags mono"><li>Launch campaign</li><li>Paid social</li><li>Creators</li></ul>
-        </article>
-        <article class="case" data-case="1">
-          <p class="case__meta mono"><span>02</span> Med spa</p>
-          <h3 class="case__client">Golden Hour</h3>
-          <p class="case__line">Fill weekday appointments without a single discount.</p>
-          <dl class="case__stats">
-            <div><dt class="mono">More weekday bookings</dt><dd><span class="count" data-to="38" data-decimals="0" data-prefix="+" data-suffix="%">+0%</span></dd></div>
-            <div><dt class="mono">Bookings in a quarter</dt><dd><span class="count" data-to="2400" data-decimals="0" data-prefix="" data-suffix="">0</span></dd></div>
-            <div><dt class="mono">Discounts used</dt><dd><span class="count" data-to="0" data-decimals="0" data-prefix="" data-suffix="">0</span></dd></div>
-          </dl>
-          <ul class="case__tags mono"><li>Social content</li><li>Local search</li><li>Booking ads</li></ul>
-        </article>
-        <article class="case" data-case="2">
-          <p class="case__meta mono"><span>03</span> Laser &amp; skin clinic</p>
-          <h3 class="case__client">Halo Aesthetics</h3>
-          <p class="case__line">Turn a new laser treatment into a full calendar.</p>
-          <dl class="case__stats">
-            <div><dt class="mono">Consultations booked</dt><dd><span class="count" data-to="1240" data-decimals="0" data-prefix="" data-suffix="">0</span></dd></div>
-            <div><dt class="mono">Lower cost per lead</dt><dd><span class="count" data-to="41" data-decimals="0" data-prefix="−" data-suffix="%">−0%</span></dd></div>
-            <div><dt class="mono">Revenue to ad spend</dt><dd><span class="count" data-to="6.2" data-decimals="1" data-prefix="" data-suffix="x">0x</span></dd></div>
-          </dl>
-          <ul class="case__tags mono"><li>Treatment launch</li><li>Google ads</li><li>Landing page</li></ul>
-        </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- THE STREET: campaigns out in the world (effect "street") -->
-    <section class="street" id="street" aria-label="Campaigns out in the world">
-      <div class="street__pin">
-        <div class="street__far" aria-hidden="true"></div>
-        <div class="street__world" aria-hidden="true">
-          <figure class="ad ad--shelter">
-            <div class="ad__box"><video src="media/tile3.mp4" poster="media/tile3.jpg" muted loop playsinline preload="metadata"></video></div>
-            <img class="ad__refl" src="media/tile3.jpg" alt="" decoding="async">
-          </figure>
-          <figure class="ad ad--wall">
-            <div class="ad__box"><video src="media/tile7.mp4" poster="media/tile7.jpg" muted loop playsinline preload="metadata"></video></div>
-            <img class="ad__refl" src="media/tile7.jpg" alt="" decoding="async">
-          </figure>
-          <figure class="ad ad--totem">
-            <div class="ad__box"><video src="media/tile1.mp4" poster="media/tile1.jpg" muted loop playsinline preload="metadata"></video></div>
-            <img class="ad__refl" src="media/tile1.jpg" alt="" decoding="async">
-          </figure>
-        </div>
-        <div class="street__near" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <div class="street__head">
-          <p class="kicker mono">In the wild</p>
-          <h2 class="street__title">Where people <em>actually look.</em></h2>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 · WHAT WE DO: one list, each line opens -->
-    <section class="services" id="services">
-      <div class="services__head">
-        <p class="kicker mono">02 &mdash; What we do</p>
-        <h2 class="services__title">Everything a clinic needs <em>to be booked.</em></h2>
-        <p class="services__lead">Six disciplines, one team, one message across every channel.</p>
-      </div>
-      <ul class="svc-list">
-        <li class="svc is-open" data-preview="0">
-          <button class="svc__head" type="button" aria-expanded="true" aria-controls="svc-0">
-            <span class="svc__idx mono">01</span>
-            <span class="svc__name">Strategy &amp; brand</span>
-            <span class="svc__icon" aria-hidden="true"></span>
-          </button>
-          <div class="svc__panel" id="svc-0" role="region">
-            <div class="svc__inner">
-              <p class="svc__line">The positioning, the message and the plan every channel follows.</p>
-              <ul class="svc__items mono"><li>Positioning</li><li>Messaging</li><li>Brand identity</li></ul>
-            </div>
-          </div>
-        </li>
-        <li class="svc" data-preview="1">
-          <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-1">
-            <span class="svc__idx mono">02</span>
-            <span class="svc__name">Campaigns &amp; creative</span>
-            <span class="svc__icon" aria-hidden="true"></span>
-          </button>
-          <div class="svc__panel" id="svc-1" role="region">
-            <div class="svc__inner">
-              <p class="svc__line">The idea, and every ad, visual and video that carries it.</p>
-              <ul class="svc__items mono"><li>Campaign concepts</li><li>Ad creative</li><li>Video and photo</li></ul>
-            </div>
-          </div>
-        </li>
-        <li class="svc" data-preview="2">
-          <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-2">
-            <span class="svc__idx mono">03</span>
-            <span class="svc__name">Paid media</span>
-            <span class="svc__icon" aria-hidden="true"></span>
-          </button>
-          <div class="svc__panel" id="svc-2" role="region">
-            <div class="svc__inner">
-              <p class="svc__line">Meta, Google and TikTok, run by the people who make the ads.</p>
-              <ul class="svc__items mono"><li>Media buying</li><li>Creative testing</li><li>Weekly reporting</li></ul>
-            </div>
-          </div>
-        </li>
-        <li class="svc" data-preview="3">
-          <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-3">
-            <span class="svc__idx mono">04</span>
-            <span class="svc__name">Social media</span>
-            <span class="svc__icon" aria-hidden="true"></span>
-          </button>
-          <div class="svc__panel" id="svc-3" role="region">
-            <div class="svc__inner">
-              <p class="svc__line">Content and community, planned as a system rather than a post a day.</p>
-              <ul class="svc__items mono"><li>Content calendar</li><li>Community management</li><li>Creator partnerships</li></ul>
-            </div>
-          </div>
-        </li>
-        <li class="svc" data-preview="4">
-          <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-4">
-            <span class="svc__idx mono">05</span>
-            <span class="svc__name">Search &amp; SEO</span>
-            <span class="svc__icon" aria-hidden="true"></span>
-          </button>
-          <div class="svc__panel" id="svc-4" role="region">
-            <div class="svc__inner">
-              <p class="svc__line">Be the answer when someone searches for a treatment nearby, on Google and in AI search.</p>
-              <ul class="svc__items mono"><li>Technical SEO</li><li>Search content</li><li>Local search</li></ul>
-            </div>
-          </div>
-        </li>
-        <li class="svc" data-preview="5">
-          <button class="svc__head" type="button" aria-expanded="false" aria-controls="svc-5">
-            <span class="svc__idx mono">06</span>
-            <span class="svc__name">Web &amp; landing pages</span>
-            <span class="svc__icon" aria-hidden="true"></span>
-          </button>
-          <div class="svc__panel" id="svc-5" role="region">
-            <div class="svc__inner">
-              <p class="svc__line">Pages built to turn attention into booked consultations.</p>
-              <ul class="svc__items mono"><li>Landing pages</li><li>Websites</li><li>Conversion testing</li></ul>
-            </div>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <!-- 04 · HOW WE WORK: four steps on a track that slides sideways as you scroll -->
-    <section class="process" id="process">
-      <div class="process__pin">
-        <span class="float mono" style="bottom:7vh;right:var(--pad)" data-depth="0.7"><span class="float__in" style="--d:-3s"><i></i>Progress <b data-live="track">00%</b></span></span>
-        <div class="process__head">
-          <p class="kicker mono">03 &mdash; How we work</p>
-          <h2 class="process__title">Four steps. <em>No guesswork.</em></h2>
-        </div>
-        <div class="process__track">
-          <div class="process__rail" aria-hidden="true"><i></i></div>
-          <svg class="process__chart" aria-hidden="true"><path class="pc-area"/><path class="pc-line" pathLength="1"/><g class="pc-marks"></g><circle class="pc-head" r="4"/></svg>
-          <article class="step">
-            <div class="step__top"><span class="step__dot"></span><span class="step__when mono">Week 1</span></div>
-            <span class="step__num">01</span>
-            <h3 class="step__name">Listen</h3>
-            <p class="step__line">We learn the clinic, the patient and the numbers that matter before we spend a dollar.</p>
-            <ul class="step__out mono"><li>Discovery call</li><li>Audit of channels and ads</li><li>Goals we can measure</li></ul>
-          </article>
-          <article class="step">
-            <div class="step__top"><span class="step__dot"></span><span class="step__when mono">Week 2</span></div>
-            <span class="step__num">02</span>
-            <h3 class="step__name">Plan</h3>
-            <p class="step__line">One angle, one message, and a plan for where every piece will run.</p>
-            <ul class="step__out mono"><li>Strategy and positioning</li><li>Content and media plan</li><li>Budget split</li></ul>
-          </article>
-          <article class="step">
-            <div class="step__top"><span class="step__dot"></span><span class="step__when mono">Weeks 3–6</span></div>
-            <span class="step__num">03</span>
-            <h3 class="step__name">Make</h3>
-            <p class="step__line">Campaigns, ads, content and pages, made in-house.</p>
-            <ul class="step__out mono"><li>Creative production</li><li>Ad variations to test</li><li>Landing pages</li></ul>
-          </article>
-          <article class="step">
-            <div class="step__top"><span class="step__dot"></span><span class="step__when mono">Every week after</span></div>
-            <span class="step__num">04</span>
-            <h3 class="step__name">Grow</h3>
-            <p class="step__line">We launch, test, keep what books and put more behind it.</p>
-            <ul class="step__out mono"><li>Launch and testing</li><li>Weekly report</li><li>Monthly review</li></ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 · THE NUMBERS -->
-    <!-- PLACEHOLDER: figures and client names are samples until real ones arrive -->
-    <section class="numbers" id="numbers">
-      <div class="numbers__head">
-        <p class="kicker mono">04 &mdash; The numbers</p>
-        <h2 class="numbers__title">Pretty is nice. <em>Profit is the point.</em></h2>
-      </div>
-      <div class="stats">
-        <div class="stat">
-          <p class="stat__label mono"><span>01</span> Ad spend managed</p>
-          <p class="stat__num"><span class="count" data-to="48" data-decimals="0" data-prefix="$" data-suffix="M">$0M</span></p>
-          <div class="stat__foot">
-            <p class="stat__note">Across Meta, Google and TikTok</p>
-            <svg class="spark" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true">
-              <defs><linearGradient id="sg0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-              <path class="spark__area" d="M0 56 L10.4 54.4 L20.9 62 L31.3 54.9 L41.7 56.8 L52.2 51.2 L62.6 57.2 L73 50.1 L83.5 47.9 L93.9 47.1 L104.3 49.6 L114.8 45.3 L125.2 39.8 L135.7 39.9 L146.1 38 L156.5 29.9 L167 34.3 L177.4 30.2 L187.8 28.2 L198.3 20.3 L208.7 17.8 L219.1 15.3 L229.6 15.4 L240 10.7 L240 64 L0 64 Z" fill="url(#sg0)"/>
-              <path class="spark__line" d="M0 56 L10.4 54.4 L20.9 62 L31.3 54.9 L41.7 56.8 L52.2 51.2 L62.6 57.2 L73 50.1 L83.5 47.9 L93.9 47.1 L104.3 49.6 L114.8 45.3 L125.2 39.8 L135.7 39.9 L146.1 38 L156.5 29.9 L167 34.3 L177.4 30.2 L187.8 28.2 L198.3 20.3 L208.7 17.8 L219.1 15.3 L229.6 15.4 L240 10.7" pathLength="1"/>
-              <circle class="spark__dot" cx="240" cy="10.7" r="3"/>
-            </svg>
-          </div>
-        </div>
-        <div class="stat">
-          <p class="stat__label mono"><span>02</span> Average return on ad spend</p>
-          <p class="stat__num"><span class="count" data-to="3.4" data-decimals="1" data-prefix="" data-suffix="x">0x</span></p>
-          <div class="stat__foot">
-            <p class="stat__note">Blended, last 12 months</p>
-            <svg class="spark" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true">
-              <defs><linearGradient id="sg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-              <path class="spark__area" d="M0 57.9 L10.4 58.4 L20.9 52.6 L31.3 53.3 L41.7 54.5 L52.2 53.9 L62.6 48 L73 54.7 L83.5 50 L93.9 46.4 L104.3 43.3 L114.8 45.8 L125.2 42.4 L135.7 35.1 L146.1 36.3 L156.5 31.6 L167 32.5 L177.4 25.8 L187.8 26 L198.3 22.6 L208.7 17.4 L219.1 13.6 L229.6 16 L240 12.8 L240 64 L0 64 Z" fill="url(#sg1)"/>
-              <path class="spark__line" d="M0 57.9 L10.4 58.4 L20.9 52.6 L31.3 53.3 L41.7 54.5 L52.2 53.9 L62.6 48 L73 54.7 L83.5 50 L93.9 46.4 L104.3 43.3 L114.8 45.8 L125.2 42.4 L135.7 35.1 L146.1 36.3 L156.5 31.6 L167 32.5 L177.4 25.8 L187.8 26 L198.3 22.6 L208.7 17.4 L219.1 13.6 L229.6 16 L240 12.8" pathLength="1"/>
-              <circle class="spark__dot" cx="240" cy="12.8" r="3"/>
-            </svg>
-          </div>
-        </div>
-        <div class="stat">
-          <p class="stat__label mono"><span>03</span> Clinics grown</p>
-          <p class="stat__num"><span class="count" data-to="120" data-decimals="0" data-prefix="" data-suffix="+">0+</span></p>
-          <div class="stat__foot">
-            <p class="stat__note">From opening day to fully booked</p>
-            <svg class="spark" viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true">
-              <defs><linearGradient id="sg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-              <path class="spark__area" d="M0 56.9 L10.4 62 L20.9 57.3 L31.3 59.7 L41.7 55.6 L52.2 52.5 L62.6 47.4 L73 47.3 L83.5 53.9 L93.9 46.8 L104.3 41.7 L114.8 45.5 L125.2 41.1 L135.7 41.8 L146.1 33 L156.5 34.8 L167 33.4 L177.4 28 L187.8 23.5 L198.3 21.4 L208.7 17.6 L219.1 17.7 L229.6 15.7 L240 11.8 L240 64 L0 64 Z" fill="url(#sg3)"/>
-              <path class="spark__line" d="M0 56.9 L10.4 62 L20.9 57.3 L31.3 59.7 L41.7 55.6 L52.2 52.5 L62.6 47.4 L73 47.3 L83.5 53.9 L93.9 46.8 L104.3 41.7 L114.8 45.5 L125.2 41.1 L135.7 41.8 L146.1 33 L156.5 34.8 L167 33.4 L177.4 28 L187.8 23.5 L198.3 21.4 L208.7 17.6 L219.1 17.7 L229.6 15.7 L240 11.8" pathLength="1"/>
-              <circle class="spark__dot" cx="240" cy="11.8" r="3"/>
-            </svg>
-          </div>
-        </div>
-        <!-- a face in fine lines, drawn as the figures arrive -->
-        <svg class="face" viewBox="0 0 400 540" fill="none" aria-hidden="true">
-        <path class="fl fl--main" pathLength="1" d="M158 50C140 76 125 110 122 150C121 161 124 170 130 181C123 201 105 228 92 246C88 253 92 260 102 262C109 264 114 267 117 272C115 280 111 286 106 292C101 297 98 302 102 306C106 309 110 310 114 311C108 313 101 317 101 323C101 330 110 334 118 341C113 348 108 358 108 368C108 382 120 393 137 394"/>
-        <path class="fl fl--main" pathLength="1" d="M137 394C172 392 210 374 238 349C248 337 254 318 256 300"/>
-        <path class="fl" pathLength="1" d="M152 395C158 430 160 468 150 520"/>
-        <path class="fl" pathLength="1" d="M270 336C272 410 286 468 308 512"/>
-        <path class="fl fl--fine" pathLength="1" d="M258 326C242 398 212 468 180 522"/>
-        <path class="fl" pathLength="1" d="M252 250C266 236 286 246 283 271C281 291 268 307 258 304C252 300 254 291 259 284"/>
-        <path class="fl fl--fine" pathLength="1" d="M262 258C273 255 275 271 266 283"/>
-        <path class="fl" pathLength="1" d="M146 197C157 188 171 190 181 199"/>
-        <path class="fl fl--fine" pathLength="1" d="M150 190C160 183 172 184 183 193"/>
-        <path class="fl fl--fine" pathLength="1" d="M150 204C160 208 172 206 181 199"/>
-        <path class="fl fl--fine" pathLength="1" d="M153 193C150 199 152 204 156 205"/>
-        <path class="fl fl--fine" pathLength="1" d="M146 197L138 192M148 194L141 187M152 192L147 184"/>
-        <path class="fl" pathLength="1" d="M133 173C150 160 173 160 193 171"/>
-        <path class="fl fl--fine" pathLength="1" d="M112 258C118 252 126 254 126 262C131 256 129 246 120 243"/>
-        <path class="fl fl--fine" pathLength="1" d="M114 311C121 313 128 312 134 307"/>
-        <path class="fl" pathLength="1" d="M158 50C178 68 198 100 207 136C213 160 232 178 240 204C246 222 251 236 252 250"/>
-        <path class="fl fl--main" pathLength="1" d="M158 50C196 6 292 4 334 66C350 92 356 130 350 168"/>
-        <path class="fl" pathLength="1" d="M350 168C376 172 392 198 384 226C376 254 344 262 324 244C316 236 312 226 312 216"/>
-        <path class="fl fl--fine" pathLength="1" d="M336 190C352 186 368 198 366 216C364 232 348 240 336 232"/>
-        <path class="fl fl--fine" pathLength="1" d="M312 216C300 250 284 290 270 336"/>
-        <path class="fl fl--fine" pathLength="1" d="M168 60C218 26 316 100 346 170"/>
-        <path class="fl fl--fine" pathLength="1" d="M174.8 74C223.8 43 313 109.2 343 175.2"/>
-        <path class="fl fl--fine" pathLength="1" d="M181.6 88C229.6 60 310 118.4 340 180.4"/>
-        <path class="fl fl--fine" pathLength="1" d="M188.4 102C235.4 77 307 127.6 337 185.6"/>
-        <path class="fl fl--fine" pathLength="1" d="M195.2 116C241.2 94 304 136.8 334 190.8"/>
-        <path class="fl fl--fine" pathLength="1" d="M202 130C247 111 301 146 331 196"/>
-        <path class="fl fl--fine" pathLength="1" d="M208.8 144C252.8 128 298 155.2 328 201.2"/>
-        <path class="fl fl--fine" pathLength="1" d="M215.6 158C258.6 145 295 164.4 325 206.4"/>
-        <path class="fl fl--fine" pathLength="1" d="M222.4 172C264.4 162 292 173.6 322 211.6"/>
-        <path class="fl fl--fine" pathLength="1" d="M229.2 186C270.2 179 289 182.8 319 216.8"/>
-        <path class="fl fl--fine" pathLength="1" d="M236 200C276 196 286 192 316 222"/>
-        <path class="fl fl--hatch" pathLength="1" d="M240 262Q202 282 160 296"/>
-        <path class="fl fl--hatch" pathLength="1" d="M237 271Q201 292 165 306"/>
-        <path class="fl fl--hatch" pathLength="1" d="M234 280Q200 302 170 316"/>
-        <path class="fl fl--hatch" pathLength="1" d="M231 289Q199 312 175 326"/>
-        <path class="fl fl--hatch" pathLength="1" d="M228 298Q198 322 180 336"/>
-        <path class="fl fl--hatch" pathLength="1" d="M225 307Q197 332 185 346"/>
-        <path class="fl fl--hatch" pathLength="1" d="M222 316Q196 342 190 356"/>
-        <path class="fg" pathLength="1" d="M60 165H392"/><text class="ft" x="392" y="159" text-anchor="end">Brow</text>
-        <path class="fg" pathLength="1" d="M60 272H392"/><text class="ft" x="392" y="266" text-anchor="end">Nose</text>
-        <path class="fg" pathLength="1" d="M60 394H392"/><text class="ft" x="392" y="388" text-anchor="end">Chin</text>
-        <g class="fp"><circle cx="146" cy="118" r="6.5"/><circle class="fp__dot" cx="146" cy="118" r="1.6"/></g>
-        <g class="fp"><circle cx="174" cy="104" r="6.5"/><circle class="fp__dot" cx="174" cy="104" r="1.6"/></g>
-        <g class="fp"><circle cx="202" cy="190" r="6.5"/><circle class="fp__dot" cx="202" cy="190" r="1.6"/></g>
-        <g class="fp"><circle cx="178" cy="246" r="6.5"/><circle class="fp__dot" cx="178" cy="246" r="1.6"/></g>
-        <g class="fp"><circle cx="132" cy="290" r="6.5"/><circle class="fp__dot" cx="132" cy="290" r="1.6"/></g>
-        <g class="fp"><circle cx="108" cy="303" r="6.5"/><circle class="fp__dot" cx="108" cy="303" r="1.6"/></g>
-        <g class="fp"><circle cx="118" cy="362" r="6.5"/><circle class="fp__dot" cx="118" cy="362" r="1.6"/></g>
-        <g class="fp"><circle cx="206" cy="370" r="6.5"/><circle class="fp__dot" cx="206" cy="370" r="1.6"/></g>
-        </svg>
-      </div>
-      <div class="marquee" aria-label="Clinics we work with">
-        <p class="marquee__label mono">Trusted by</p>
-        <div class="marquee__track">
-          <ul><li>Lumé</li><li aria-hidden="true" class="sep">&#10022;</li><li>Atelier Skin</li><li aria-hidden="true" class="sep">&#10022;</li><li>Golden Hour</li><li aria-hidden="true" class="sep">&#10022;</li><li>Halo Aesthetics</li><li aria-hidden="true" class="sep">&#10022;</li><li>Coastal Skin</li><li aria-hidden="true" class="sep">&#10022;</li><li>Maison Verre</li><li aria-hidden="true" class="sep">&#10022;</li><li>Kinfolk Clinic</li><li aria-hidden="true" class="sep">&#10022;</li><li>Arcline</li><li aria-hidden="true" class="sep">&#10022;</li><li>Nord Laser</li><li aria-hidden="true" class="sep">&#10022;</li><li>Oaktree Health</li><li aria-hidden="true" class="sep">&#10022;</li></ul>
-          <ul aria-hidden="true"><li>Lumé</li><li aria-hidden="true" class="sep">&#10022;</li><li>Atelier Skin</li><li aria-hidden="true" class="sep">&#10022;</li><li>Golden Hour</li><li aria-hidden="true" class="sep">&#10022;</li><li>Halo Aesthetics</li><li aria-hidden="true" class="sep">&#10022;</li><li>Coastal Skin</li><li aria-hidden="true" class="sep">&#10022;</li><li>Maison Verre</li><li aria-hidden="true" class="sep">&#10022;</li><li>Kinfolk Clinic</li><li aria-hidden="true" class="sep">&#10022;</li><li>Arcline</li><li aria-hidden="true" class="sep">&#10022;</li><li>Nord Laser</li><li aria-hidden="true" class="sep">&#10022;</li><li>Oaktree Health</li><li aria-hidden="true" class="sep">&#10022;</li></ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06 · CONTACT -->
-    <section class="contact" id="contact">
-      <div class="contact__inner">
-        <p class="kicker mono">05 &mdash; Start a project</p>
-        <h2 class="contact__title">Tell us about <em>your clinic.</em></h2>
-        <div class="contact__grid">
-          <div class="contact__side">
-            <p class="contact__lead">Where it is today and where you want it to be. We reply within one working day.</p>
-            <!-- PLACEHOLDER: real email, phone and city from the company -->
-            <dl class="contact__direct">
-              <div><dt class="mono">Email</dt><dd><a href="mailto:hello@aestheticedge.example">hello@aestheticedge.example</a></dd></div>
-              <div><dt class="mono">Studio</dt><dd>Tel Aviv &middot; working worldwide</dd></div>
-              <div><dt class="mono">Reply time</dt><dd>Within one working day</dd></div>
-            </dl>
-          </div>
-          <!-- PLACEHOLDER: no form endpoint yet. Connect one (e.g. Formspree) before going live. -->
-          <form class="brief" novalidate>
-            <div class="brief__row">
-              <label class="field"><span class="field__label mono">Your name</span><input name="name" autocomplete="name" required><i></i></label>
-              <label class="field"><span class="field__label mono">Email</span><input name="email" type="email" autocomplete="email" required><i></i></label>
-            </div>
-            <fieldset class="brief__set">
-              <legend class="field__label mono">Budget</legend>
-              <div class="chips"><label class="chip"><input type="radio" name="budget" value="Under $10k" required><span>Under $10k</span></label><label class="chip"><input type="radio" name="budget" value="$10–25k"><span>$10–25k</span></label><label class="chip"><input type="radio" name="budget" value="$25–50k"><span>$25–50k</span></label><label class="chip"><input type="radio" name="budget" value="$50k+"><span>$50k+</span></label></div>
-            </fieldset>
-            <label class="field"><span class="field__label mono">Anything else?</span><textarea name="message" rows="3"></textarea><i></i></label>
-            <div class="brief__foot">
-              <p class="brief__error mono" role="alert" aria-live="polite"></p>
-              <button class="btn" type="submit"><span>Send the brief</span></button>
-            </div>
+      <div data-rise style="--i:2">
+        <p class="lead">We run your ads, call every lead in 60 seconds, and book new patients straight into your calendar. Your team just treats them.</p>
+        <div class="hero__cta">
+          <form class="zip" id="zip-form" method="post" action="#city" novalidate>
+            <label class="sr" for="zip">Clinic ZIP code</label>
+            <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="ZIP code" required>
+            <button class="btn" type="submit">Check if your city is open <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <svg class="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l15 8.5-6.5 1.6L10.5 20z"/></svg>
           </form>
-          <div class="brief__done" role="status" aria-live="polite" hidden>
-            <p class="kicker mono">Brief received</p>
-            <p class="brief__thanks">Thank you. <em>We&rsquo;ll be in touch tomorrow.</em></p>
-          </div>
+          <p class="status" id="zip-status" role="status"></p>
+          <a class="link" href="#demo">Get a demo call in 60 seconds <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <p class="hero__note">30-day free trial · No credit card · One clinic per area</p>
         </div>
       </div>
-    </section>
-  </main>
 
-  <footer class="footer">
-    <div class="footer__top">
-      <nav class="footer__nav mono" aria-label="Footer">
-        <a href="#work">Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#numbers">Results</a><a href="#contact">Contact</a>
-      </nav>
-      <!-- PLACEHOLDER: real social links -->
-      <nav class="footer__nav mono" aria-label="Social">
-        <a href="#" rel="noopener">Instagram</a><a href="#" rel="noopener">TikTok</a><a href="#" rel="noopener">LinkedIn</a>
-      </nav>
-      <a href="#top" class="footer__up mono">Back to top &uarr;</a>
     </div>
-    <p class="footer__mark" aria-hidden="true">Aesthetic<b>Edge</b></p>
-    <div class="footer__bottom mono"><span>&copy; 2026 Aesthetic Edge Marketing</span><span>Marketing for aesthetic clinics</span></div>
-  </footer>
 
-  <!-- The reel: placeholder loops made in code (swap for real work later) -->
-  <div class="reel-src" aria-hidden="true">
-    <video src="media/tile0.mp4" poster="media/tile0.jpg" muted loop playsinline preload="auto"></video>
-    <video src="media/tile1.mp4" poster="media/tile1.jpg" muted loop playsinline preload="auto"></video>
-    <video src="media/tile2.mp4" poster="media/tile2.jpg" muted loop playsinline preload="auto"></video>
-    <video src="media/tile3.mp4" poster="media/tile3.jpg" muted loop playsinline preload="auto"></video>
-    <video src="media/tile4.mp4" poster="media/tile4.jpg" muted loop playsinline preload="auto"></video>
-    <video src="media/tile5.mp4" poster="media/tile5.jpg" muted loop playsinline preload="auto"></video>
-    <video src="media/tile6.mp4" poster="media/tile6.jpg" muted loop playsinline preload="auto"></video>
-    <video src="media/tile7.mp4" poster="media/tile7.jpg" muted loop playsinline preload="auto"></video>
-  </div>
+      <div class="dark feed" data-rise style="--i:3">
+        <p class="feed__head"><span class="feed__dot glow"></span>Live feed</p>
+        <ol class="feed__list">
+          <li style="--i:0"><span class="chip chip--soft">New lead · 9:41 pm</span></li>
+          <li style="--i:1"><span class="chip chip--soft">Called in 0:52</span></li>
+          <li style="--i:2"><span class="chip glow">Booked ✓ Thu 2:30</span></li>
+          <li style="--i:3"><span class="chip chip--soft">Deposit paid</span></li>
+        </ol>
+      </div>
+  </section>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
-  <script type="module" src="js/main.js"></script>
+  <!-- 4. AI first, people right behind -->
+  <section class="section wrap" id="team">
+    <div class="people__head">
+      <p class="tag" data-rise>AI + real people</p>
+      <h2 class="title" data-rise style="--i:1">
+        <span>AI answers first.</span>
+        <span class="hl glow">People make it personal.</span>
+      </h2>
+      <p class="lead" data-rise style="--i:2">Every lead gets an instant call from our AI booking assistant. When a patient wants a person, has a special question, or needs a little more care, our live team takes over.</p>
+    </div>
+
+    <ol class="dark tl" data-rise>
+      <li><span class="tl__t glow-text">0:00</span><span class="tl__d">Lead comes in from your ad</span></li>
+      <li><span class="tl__t glow-text">0:60</span><span class="tl__d">AI assistant calls, answers questions, offers two times</span></li>
+      <li><span class="tl__t glow-text">3:00</span><span class="tl__d">Patient picks a time and pays a small booking fee by text link</span></li>
+      <li><span class="tl__t glow-text">Same day</span><span class="tl__d">Our live team calls anyone who wants a person, or didn't finish booking</span></li>
+      <li><span class="tl__t glow-text">Days 1–3</span><span class="tl__d">No answer? Calls and texts at different times until she replies</span></li>
+      <li><span class="tl__t glow-text">Before the visit</span><span class="tl__d">Reminders by text, easy reschedule instead of a no-show</span></li>
+    </ol>
+
+    <ul class="trust" data-rise>
+      <li><span class="tick glow"><svg aria-hidden="true"><use href="#i-check"/></svg></span>We only contact people who asked to hear from your clinic.</li>
+      <li><span class="tick glow"><svg aria-hidden="true"><use href="#i-check"/></svg></span>The assistant is trained on your treatments, prices and booking rules before it goes live.</li>
+      <li><span class="tick glow"><svg aria-hidden="true"><use href="#i-check"/></svg></span>It never gives medical advice. Medical questions go to your clinic.</li>
+      <li><span class="tick glow"><svg aria-hidden="true"><use href="#i-check"/></svg></span>If someone says stop, we stop. Instantly.</li>
+    </ul>
+  </section>
+
+  <!-- 5. Try it yourself -->
+  <section class="section wrap" id="demo">
+    <div class="demo__row">
+      <div class="demo__copy">
+        <h3 class="title title--sm" data-rise>
+          <span>Don't take our word for it.</span>
+          <span class="hl glow">Take the call.</span>
+        </h3>
+        <p class="lead" data-rise style="--i:1">Enter your number as a patient would. Our assistant calls you in under a minute, books a fake visit and texts you a demo payment link.</p>
+      </div>
+
+      <form class="form" id="demo-form" method="post" action="#demo" novalidate data-rise style="--i:2">
+        <label class="field"><span>First name</span>
+          <input name="first_name" autocomplete="given-name" required>
+        </label>
+        <label class="field"><span>Mobile</span>
+          <input name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-0123" required>
+        </label>
+        <label class="field"><span>Treatment</span>
+          <select name="treatment" required>
+            <option value="" selected disabled>Choose one</option>
+            <option>Botox</option>
+            <option>Filler</option>
+            <option>Body</option>
+            <option>Laser</option>
+            <option>Skin</option>
+          </select>
+        </label>
+        <label class="consent">
+          <input type="checkbox" name="consent" required>
+          <span>I agree to receive a demo call and text from Aesthetic Edge Marketing, including an AI-generated voice. Calls may be recorded. Not a condition of purchase. Reply STOP to opt out.</span>
+        </label>
+        <button class="btn" type="submit">Call me now <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <p class="status" id="demo-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/main.js" defer></script>
 </body>
 </html>
