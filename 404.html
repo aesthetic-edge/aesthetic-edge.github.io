@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -11,153 +11,323 @@
 <!-- TODO: Open Graph image -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/style.css">
-<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 </svg>
 
-<header class="nav">
-  <div class="wrap nav__in">
-    <a class="logo" href="#top" aria-label="Aesthetic Edge Marketing, home">
-      <span class="logo__mark" aria-hidden="true">ae</span>
-      <span class="logo__word">Aesthetic Edge Marketing</span>
-    </a>
-    <nav class="nav__links" aria-label="Main">
-      <a href="#how">How it works</a>
-      <a href="#team">The team</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <a class="btn btn--sm" href="#city">Check my city</a>
-  </div>
+<div class="bg" aria-hidden="true"></div>
+<svg class="flow" viewBox="0 0 1000 3000" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="c-glow"/><stop offset=".35" class="c-lime"/><stop offset=".7" class="c-aqua"/><stop offset="1" class="c-glow"/></linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="c-aqua"/><stop offset=".5" class="c-glow"/><stop offset="1" class="c-lime"/></linearGradient>
+  </defs>
+  <path class="flow__a" stroke="url(#g1)" d="M-60 80C320 260 110 700 80 1000S900 1300 930 1700 110 2300 70 2600 600 2900 1060 2960"/>
+  <path class="flow__b" stroke="url(#g2)" d="M1060 0C800 220 960 600 900 900S50 1300 110 1600 960 2100 930 2500 400 2820-60 3000"/>
+  <path class="flow__c" d="M-60 380C260 520 240 760 180 1040S820 1360 860 1740 220 2260 170 2600 560 2860 1060 2800"/>
+</svg>
+
+<div class="floaters" aria-hidden="true"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></div>
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="island">
+  <a class="logo" href="#top" aria-label="Aesthetic Edge Marketing, home"><span class="logo__mark" aria-hidden="true">ae</span><span>Aesthetic Edge</span></a>
+  <nav aria-label="Main"><a href="#how">How it works</a><a href="#team">The team</a><a href="#faq">FAQ</a></nav>
+  <span class="island__status" id="nav-status" aria-hidden="true">New lead · 9:41 pm</span>
+  <a class="btn btn--sm" href="#city">Check my city</a>
 </header>
 
 <main id="top">
 
   <!-- 1. Hero -->
-  <section class="hero wrap">
-    <div>
-    <p class="tag" data-rise>Med spa growth · Florida &amp; Texas</p>
-    <h1 class="h1" data-rise style="--i:1">
-      <span>More booked patients.</span>
-      <span class="hl glow">Zero chasing.</span>
-    </h1>
+  <section class="poster poster--deep hero" data-status="New lead · 9:41 pm">
+    <div class="sun" aria-hidden="true"></div>
+    <h1 class="h1"><span>More booked patients.</span><span class="hl">Zero chasing.</span></h1>
 
-      <div data-rise style="--i:2">
-        <p class="lead">We run your ads, call every lead in 60 seconds, and book new patients straight into your calendar. Your team just treats them.</p>
-        <div class="hero__cta">
-          <form class="zip" id="zip-form" method="post" action="#city" novalidate>
-            <label class="sr" for="zip">Clinic ZIP code</label>
-            <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="ZIP code" required>
-            <button class="btn" type="submit">Check if your city is open <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-            <svg class="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l15 8.5-6.5 1.6L10.5 20z"/></svg>
-          </form>
-          <p class="status" id="zip-status" role="status"></p>
-          <a class="link" href="#demo">Get a demo call in 60 seconds <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <p class="hero__note">30-day free trial · No credit card · One clinic per area</p>
-        </div>
+    <ul class="hero__sticks" aria-label="What happens to one lead">
+      <li class="stick s1" style="--i:0"><i aria-hidden="true"></i>New lead · 9:41 pm</li>
+      <li class="stick stick--ink s2" style="--i:1">Called in 0:52</li>
+      <li class="stick s3" style="--i:2">Booked ✓ Thu 2:30</li>
+      <li class="stick stick--ink s4" style="--i:3">Deposit paid</li>
+    </ul>
+
+    <div class="hero__row">
+      <p class="hero__lead">We run your ads, call every lead in 60 seconds, and book new patients straight into your calendar. Your team just treats them.</p>
+      <div>
+        <form class="zip" id="zip-form" method="post" action="#city" novalidate>
+          <label class="sr" for="zip">Clinic ZIP code</label>
+          <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="ZIP code" required>
+          <button class="btn" type="submit">Check if your city is open <span class="btn__i" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
+        </form>
+        <p class="status" id="zip-status" role="status"></p>
       </div>
-
+      <a class="link" href="#demo">Get a demo call in 60 seconds <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <p class="hero__note">30-day free trial · No credit card · One clinic per area</p>
     </div>
 
-      <div class="dark feed" data-rise style="--i:3">
-        <p class="feed__head"><span class="feed__dot glow"></span>Live feed</p>
-        <ol class="feed__list">
-          <li style="--i:0"><span class="chip chip--soft">New lead · 9:41 pm</span></li>
-          <li style="--i:1"><span class="chip chip--soft">Called in 0:52</span></li>
-          <li style="--i:2"><span class="chip glow">Booked ✓ Thu 2:30</span></li>
-          <li style="--i:3"><span class="chip chip--soft">Deposit paid</span></li>
-        </ol>
-      </div>
+    <div class="tick" aria-hidden="true"><div>
+      <span>Med spa growth</span><span>Florida &amp; Texas</span><span>60 sec first call</span><span>24/7</span><span>1 clinic per area</span><span>30 days free</span>
+      <span>Med spa growth</span><span>Florida &amp; Texas</span><span>60 sec first call</span><span>24/7</span><span>1 clinic per area</span><span>30 days free</span>
+    </div></div>
   </section>
+
+  <!-- 3. The problem: black and white only -->
+  <section class="sec wrap problem" id="problem" data-tone="white" data-flow="0.22" data-status="New lead · 9:41 pm">
+    <div class="problem__grid">
+      <div class="problem__head">
+        <h2 class="h2 h2--sm" data-rise><span>Leads aren't the problem.</span><span class="hl hl--ink">Follow-up is.</span></h2>
+        <p class="sub" data-rise>Most clinics don't lose patients on Facebook. They lose them in the hours after someone asks.</p>
+        <p class="stick stick--line" data-pop aria-hidden="true"><i></i>Where patients get lost</p>
+      </div>
+      <ol class="moments">
+        <li data-rise><b>9:40 pm.</b><p>She fills your form after work. She also messaged two other clinics.</p></li>
+        <li data-rise><b>Next morning.</b><p>Your front desk calls back between patients. Voicemail.</p></li>
+        <li data-rise><b>By noon.</b><p>She booked with whoever answered first.</p></li>
+      </ol>
+    </div>
+  </section>
+  <p class="band band--ink"><span>Speed books the patient. Not the ad.</span><span aria-hidden="true">Speed books the patient. Not the ad.</span><span aria-hidden="true">Speed books the patient. Not the ad.</span><span aria-hidden="true">Speed books the patient. Not the ad.</span></p>
 
   <!-- 4. AI first, people right behind -->
-  <section class="section wrap" id="team">
-    <div class="people__head">
-      <p class="tag" data-rise>AI + real people</p>
-      <h2 class="title" data-rise style="--i:1">
-        <span>AI answers first.</span>
-        <span class="hl glow">People make it personal.</span>
-      </h2>
-      <p class="lead" data-rise style="--i:2">Every lead gets an instant call from our AI booking assistant. When a patient wants a person, has a special question, or needs a little more care, our live team takes over.</p>
+  <section class="poster poster--deep team" id="team" data-status="Called in 0:52">
+    <div class="in">
+      <div class="team__top">
+        <div>
+          <h2 class="h2" data-rise><span>AI answers first.</span><span class="hl">People make it personal.</span></h2>
+          <p class="sub" data-rise>Every lead gets an instant call from our AI booking assistant. When a patient wants a person, has a special question, or needs a little more care, our live team takes over.</p>
+        </div>
+        <div class="watch" aria-hidden="true">
+          <svg viewBox="0 0 36 36"><circle class="ring" cx="18" cy="18" r="15.915"/><circle class="go" cx="18" cy="18" r="15.915" pathLength="100"/></svg>
+          <b id="watch-time">0:60</b>
+        </div>
+      </div>
+      <ol class="tl">
+        <li><b>0:00</b><span>Lead comes in from your ad</span></li>
+        <li><b>0:60</b><span>AI assistant calls, answers questions, offers two times</span></li>
+        <li><b>3:00</b><span>Patient picks a time and pays a small booking fee by text link</span></li>
+        <li><b>Same day</b><span>Our live team calls anyone who wants a person, or didn't finish booking</span></li>
+        <li><b>Days 1–3</b><span>No answer? Calls and texts at different times until she replies</span></li>
+        <li><b>Before the visit</b><span>Reminders by text, easy reschedule instead of a no-show</span></li>
+      </ol>
     </div>
-
-    <ol class="dark tl" data-rise>
-      <li><span class="tl__t glow-text">0:00</span><span class="tl__d">Lead comes in from your ad</span></li>
-      <li><span class="tl__t glow-text">0:60</span><span class="tl__d">AI assistant calls, answers questions, offers two times</span></li>
-      <li><span class="tl__t glow-text">3:00</span><span class="tl__d">Patient picks a time and pays a small booking fee by text link</span></li>
-      <li><span class="tl__t glow-text">Same day</span><span class="tl__d">Our live team calls anyone who wants a person, or didn't finish booking</span></li>
-      <li><span class="tl__t glow-text">Days 1–3</span><span class="tl__d">No answer? Calls and texts at different times until she replies</span></li>
-      <li><span class="tl__t glow-text">Before the visit</span><span class="tl__d">Reminders by text, easy reschedule instead of a no-show</span></li>
-    </ol>
-
-    <ul class="trust" data-rise>
-      <li><span class="tick glow"><svg aria-hidden="true"><use href="#i-check"/></svg></span>We only contact people who asked to hear from your clinic.</li>
-      <li><span class="tick glow"><svg aria-hidden="true"><use href="#i-check"/></svg></span>The assistant is trained on your treatments, prices and booking rules before it goes live.</li>
-      <li><span class="tick glow"><svg aria-hidden="true"><use href="#i-check"/></svg></span>It never gives medical advice. Medical questions go to your clinic.</li>
-      <li><span class="tick glow"><svg aria-hidden="true"><use href="#i-check"/></svg></span>If someone says stop, we stop. Instantly.</li>
-    </ul>
   </section>
+  <div class="wrap">
+    <ul class="trust">
+      <li data-rise>We only contact people who asked to hear from your clinic.</li>
+      <li data-rise>The assistant is trained on your treatments, prices and booking rules before it goes live.</li>
+      <li data-rise>It never gives medical advice. Medical questions go to your clinic.</li>
+      <li data-rise>If someone says stop, we stop. Instantly.</li>
+    </ul>
+  </div>
 
   <!-- 5. Try it yourself -->
-  <section class="section wrap" id="demo">
-    <div class="demo__row">
-      <div class="demo__copy">
-        <h3 class="title title--sm" data-rise>
-          <span>Don't take our word for it.</span>
-          <span class="hl glow">Take the call.</span>
-        </h3>
-        <p class="lead" data-rise style="--i:1">Enter your number as a patient would. Our assistant calls you in under a minute, books a fake visit and texts you a demo payment link.</p>
+  <section class="sec wrap demo" id="demo" data-tone="mint">
+    <div class="demo__grid">
+      <div>
+        <h3 class="h2 h2--sm" data-rise><span>Don't take our word for it.</span><span class="hl">Take the call.</span></h3>
+        <p class="sub" data-rise>Enter your number as a patient would. Our assistant calls you in under a minute, books a fake visit and texts you a demo payment link.</p>
       </div>
-
-      <form class="form" id="demo-form" method="post" action="#demo" novalidate data-rise style="--i:2">
-        <label class="field"><span>First name</span>
-          <input name="first_name" autocomplete="given-name" required>
-        </label>
-        <label class="field"><span>Mobile</span>
-          <input name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-0123" required>
-        </label>
-        <label class="field"><span>Treatment</span>
-          <select name="treatment" required>
-            <option value="" selected disabled>Choose one</option>
-            <option>Botox</option>
-            <option>Filler</option>
-            <option>Body</option>
-            <option>Laser</option>
-            <option>Skin</option>
-          </select>
-        </label>
-        <label class="consent">
-          <input type="checkbox" name="consent" required>
-          <span>I agree to receive a demo call and text from Aesthetic Edge Marketing, including an AI-generated voice. Calls may be recorded. Not a condition of purchase. Reply STOP to opt out.</span>
-        </label>
-        <button class="btn" type="submit">Call me now <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <form class="form" id="demo-form" method="post" novalidate data-rise>
+        <div class="field"><label for="d-name">First name</label><input id="d-name" name="first_name" autocomplete="given-name" required></div>
+        <div class="field"><label for="d-mobile">Mobile</label><input id="d-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="(555) 555-0100" required></div>
+        <div class="field field--full"><label for="d-treat">Treatment</label>
+          <select id="d-treat" name="treatment" required><option value="">Choose one</option><option>Botox</option><option>Filler</option><option>Body</option><option>Laser</option><option>Skin</option></select></div>
+        <label class="consent"><input type="checkbox" name="consent" required><span>I agree to receive a demo call and text from Aesthetic Edge Marketing, including an AI-generated voice. Calls may be recorded. Not a condition of purchase. Reply STOP to opt out.</span></label>
+        <button class="btn" type="submit">Call me now <span class="btn__i" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
         <p class="status" id="demo-status" role="status"></p>
       </form>
     </div>
   </section>
 
+  <!-- Pinned scene: five panels move sideways while the page scrolls down -->
+  <div class="hscroll" data-status="Booked ✓ Thu 2:30">
+  <!-- 6. The offer -->
+  <section class="poster poster--glow offer" id="offer" data-status="Booked ✓ Thu 2:30">
+    <div class="in offer__grid">
+      <div>
+        <div class="zoom"><p class="zero" data-zero>$<span class="zero__o">0</span></p></div>
+        <p class="label">First 30 days</p>
+      </div>
+      <div>
+        <h2 class="h2 h2--sm" data-rise><span>Try it for 30 days.</span><span class="hl hl--ink">Free.</span></h2>
+        <p class="sub" data-rise>We build your campaign, your page and your booking line, and start sending patients. No card, no contract. If you don't want to continue after 30 days, you walk away.</p>
+        <ul class="offer__sticks">
+          <li class="stick stick--ink" style="--r:-4deg" data-pop>Ads built</li>
+          <li class="stick" style="--r:3deg" data-pop>Page built</li>
+          <li class="stick stick--ink" style="--r:-2deg" data-pop>AI line live</li>
+          <li class="stick" style="--r:5deg" data-pop>Patients booked</li>
+        </ul>
+        <p class="small">During the trial your only cost is your ad budget, paid directly to Meta from your own ad account.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="hscroll__track">
+  <!-- 7. Built for your clinic -->
+  <section class="sec wrap ads" id="ads" data-tone="lime">
+    <div class="ads__grid">
+      <div>
+        <h2 class="h2 h2--sm" data-rise><span>Ads that look like</span><span class="hl">your clinic.</span></h2>
+        <p class="sub" data-rise>Your photos, your injectors, your prices, your colors. Six proven ad styles, built around your most profitable treatment.</p>
+        <ul class="points">
+          <li data-rise>New-patient offer · Meet your injector · Real results · 5-star review · Local price menu · Limited-spots month</li>
+          <li data-rise>Written to Meta's health ad rules and to Florida and Texas advertising rules, so your ads stay live</li>
+          <li data-rise>Fresh creative every month, so ads don't burn out</li>
+        </ul>
+      </div>
+      <!-- Placeholder frames until real Ad Studio exports exist -->
+      <ul class="fan" aria-label="Three sample ad styles">
+        <li class="ad ad--deep"><span class="ad__tag">Sample</span><b>New-patient offer</b><small>Your photo · your price</small></li>
+        <li class="ad"><span class="ad__tag">Sample</span><b>Meet your injector</b><small>Your team · your clinic</small></li>
+        <li class="ad ad--glow"><span class="ad__tag">Sample</span><b>Limited-spots month</b><small>Your offer · your colors</small></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8. Treatments we fill -->
+  <section class="sec wrap treat" id="treatments" data-tone="white" data-flow="0.22">
+    <h2 class="h2" data-rise><span>The treatments that</span><span class="hl">grow your revenue.</span></h2>
+    <ul class="rows">
+      <li><b>Neuromodulators</b><span>First-time Botox® and Dysport® patients who come back every 3–4 months</span></li>
+      <li><b>Fillers</b><span>Lips, cheeks and jawline, booked with a consultation</span></li>
+      <li><b>Body contouring</b><span>High-ticket device treatments sold as packages</span></li>
+      <li><b>Laser &amp; skin</b><span>Hair removal, microneedling, facials and skin tightening</span></li>
+    </ul>
+    <p class="sub" data-rise>We start with the one treatment you most want to grow, then add more.</p>
+  </section>
+
+  <!-- 11. How it works -->
+  <section class="poster poster--deep how" id="how" data-tone="white">
+    <div class="in">
+      <h2 class="h2" data-rise><span>From first call</span><span class="hl">to full calendar.</span></h2>
+      <ol class="steps">
+        <span class="steps__line" aria-hidden="true"></span>
+        <li><i aria-hidden="true">1</i><div><b>Strategy call · 20 min.</b><p>We look at your city, your treatments and how many new patients you can take.</p></div></li>
+        <li><i aria-hidden="true">2</i><div><b>Onboarding · one form.</b><p>Logo, photos, prices and calendar access. About 15 minutes.</p></div></li>
+        <li><i aria-hidden="true">3</i><div><b>Launch · within [7] days.</b><p>Ads, landing page and the AI booking line go live.</p></div></li>
+        <li><i aria-hidden="true">4</i><div><b>Free month.</b><p>Patients start booking. We test offers and keep what books.</p></div></li>
+        <li><i aria-hidden="true">5</i><div><b>Grow.</b><p>Stay on a monthly plan, add treatments, scale your budget behind what works.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 13. Why us -->
+  <section class="sec wrap why" id="why" data-tone="mint" data-flow="0.22">
+    <h2 class="h2" data-rise><span>Not your</span><span class="hl">typical agency.</span></h2>
+    <table class="cmp">
+      <thead><tr><th scope="col"><span class="sr">Topic</span></th><th scope="col">Typical agency</th><th scope="col">Aesthetic Edge</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Start</th><td data-l="Typical agency">Setup fee + contract</td><td data-l="Aesthetic Edge">30 days free, no card</td></tr>
+        <tr><th scope="row">After a lead comes in</th><td data-l="Typical agency">Sits in an inbox</td><td data-l="Aesthetic Edge">AI call in 60 seconds, live team behind it</td></tr>
+        <tr><th scope="row">Nights &amp; weekends</th><td data-l="Typical agency">Waits until Monday</td><td data-l="Aesthetic Edge">Answered 24/7</td></tr>
+        <tr><th scope="row">No-shows</th><td data-l="Typical agency">Your problem</td><td data-l="Aesthetic Edge">Booking fee + reminders</td></tr>
+        <tr><th scope="row">Your ads</th><td data-l="Typical agency">Recycled templates</td><td data-l="Aesthetic Edge">Your photos, your brand</td></tr>
+        <tr><th scope="row">Your competitors</th><td data-l="Typical agency">Same agency, same city</td><td data-l="Aesthetic Edge">One clinic per area</td></tr>
+        <tr><th scope="row">Reporting</th><td data-l="Typical agency">Clicks and reach</td><td data-l="Aesthetic Edge">Bookings, arrivals, revenue</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 16. Is this for you? -->
+  <section class="fit" id="fit" aria-label="Is this for you?" data-tone="aqua">
+    <div class="fit__yes" data-rise>
+      <h2 class="h2 h2--sm">A fit if you:</h2>
+      <ul>
+        <li>run an independent med spa in Florida or Texas</li>
+        <li>offer at least two treatment types (injectables, body, laser, weight loss)</li>
+        <li>premium treatments</li>
+        <li>do roughly $30K+ a month</li>
+        <li>can take more new patients every week</li>
+      </ul>
+    </div>
+    <div class="fit__no" data-rise>
+      <h2 class="h2 h2--sm">Not a fit if you:</h2>
+      <ul>
+        <li>are a franchise or chain</li>
+        <li>work from home</li>
+        <li>are a salon, tattoo or permanent-makeup studio</li>
+        <li>can't open your calendar to new patients</li>
+      </ul>
+    </div>
+  </section>
+  </div>
+  <div class="hscroll__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <!-- 17. FAQ -->
+  <section class="sec wrap faq" id="faq" data-tone="mint" data-flow="0.22">
+    <div class="faq__grid">
+      <h2 class="h2 faq__head" data-rise><span class="hl">FAQ</span></h2>
+      <div class="faq__list">
+        <details><summary>What makes you different?</summary><p>Speed and follow-through. Every lead gets an AI call within 60 seconds, 24/7, with a live team behind it, and we stay with each patient until she's booked and reminded.</p></details>
+        <details><summary>Is the first call really AI?</summary><p>Yes. Our AI booking assistant makes the first call so no lead waits. It's trained on your clinic, books into your calendar, and hands off to our live team whenever a patient wants a person.</p></details>
+        <details><summary>How much does it cost?</summary><p>The first 30 days are free. After that, a fixed monthly plan based on your clinic's size, with no per-patient fees for your clinic. We walk you through exact pricing on the strategy call. Ads are paid by you directly to Meta.</p></details>
+        <details><summary>What is the booking fee and who pays it?</summary><p>The patient pays a small booking fee by text link to reserve her visit. It's never charged to your clinic.</p></details>
+        <details><summary>Do I get my own area?</summary><p>Yes. While you're a client, we don't work with a competing clinic in your area (a radius of about 10–15 miles, listed by ZIP code in your agreement).</p></details>
+        <details><summary>Will this replace my front desk?</summary><p>No. We handle new leads from our ads. Your team welcomes and treats them. Your existing phone line stays exactly as it is.</p></details>
+        <details><summary>Do I need to film content?</summary><p>No. Photos of your clinic and team are enough to start. Short videos help, and we send simple guides.</p></details>
+        <details><summary>How fast will I see bookings?</summary><p>We aim to launch within [7] days, and most campaigns start producing leads within the first days live. Results depend on your market, offer and availability.</p></details>
+        <details><summary>Do you guarantee a number of patients?</summary><p>No honest agency can promise an exact number. We do promise speed, follow-up on every lead and full transparency, and the free month lets you see the results before you pay.</p></details>
+        <details><summary>Who owns the ad account and the leads?</summary><p>You do. Your ad account, your patient list and your data stay yours if we ever part ways.</p></details>
+        <details><summary>Which booking systems do you work with?</summary><p>We book into your calendar or one we set up for you.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <p class="band" aria-hidden="true"><span>Ads built</span><span>Page built</span><span>AI line live</span><span>Patients booked</span><span>Ads built</span><span>Page built</span><span>AI line live</span><span>Patients booked</span><span>Ads built</span><span>Page built</span><span>AI line live</span><span>Patients booked</span></p>
+
+  <!-- 18. Final CTA -->
+  <section class="poster poster--glow city" id="city">
+    <div class="in city__grid">
+      <div>
+        <h2 class="h2 h2--sm" data-rise><span>Is your city</span><span class="hl hl--ink">still open?</span></h2>
+        <p class="sub" data-rise>We work with one clinic per area. Book a 20-minute call and we'll show you how many people near you are looking for your treatments, and what it would take to book them.</p>
+      </div>
+      <form class="form" id="lead-form" method="post" novalidate>
+        <div class="field field--full"><label for="l-clinic">Clinic name</label><input id="l-clinic" name="clinic" autocomplete="organization" required></div>
+        <div class="field"><label for="l-city">City</label><input id="l-city" name="city" autocomplete="address-level2" required></div>
+        <div class="field"><label for="l-zip">ZIP</label><input id="l-zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" required></div>
+        <div class="field"><label for="l-state">State</label><select id="l-state" name="state" required><option value="">Choose one</option><option>FL</option><option>TX</option><option>Other</option></select></div>
+        <div class="field"><label for="l-treat">Main treatment to grow</label><select id="l-treat" name="treatment" required><option value="">Choose one</option><option>Neuromodulators</option><option>Fillers</option><option>Body contouring</option><option>Laser &amp; skin</option></select></div>
+        <div class="field"><label for="l-rev">Monthly revenue</label><select id="l-rev" name="revenue" required><option value="">Choose one</option><option>Under $30K</option><option>$30–60K</option><option>$60–150K</option><option>$150K+</option></select></div>
+        <div class="field"><label for="l-block">Biggest bottleneck</label><select id="l-block" name="bottleneck" required><option value="">Choose one</option><option>Not enough leads</option><option>Leads don't book</option><option>Too many no-shows</option><option>Just opened</option></select></div>
+        <div class="field field--full"><label for="l-name">Name</label><input id="l-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="l-email">Email</label><input id="l-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="l-mobile">Mobile</label><input id="l-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" required></div>
+        <label class="consent"><input type="checkbox" name="consent" required><span>I agree to receive calls and texts from Aesthetic Edge Marketing, which may include an AI-generated voice. Not a condition of purchase. Reply STOP to opt out. See our <a href="privacy/">Privacy Policy</a> and <a href="terms/#sms">SMS Terms</a>.</span></label>
+        <button class="btn btn--lg" type="submit">Check my city <span class="btn__i" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
+        <p class="status" id="lead-status" role="status"></p>
+      </form>
+    </div>
+  </section>
 </main>
 
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer__top">
-      <a class="logo" href="#top" aria-label="Aesthetic Edge Marketing, back to top"><span class="logo__mark" aria-hidden="true">ae</span><span class="logo__word">Aesthetic Edge</span></a>
+<!-- 19. Footer -->
+<footer class="poster poster--deep footer">
+  <p class="footer__word" aria-hidden="true">Aesthetic Edge</p>
+  <div class="footer__grid">
+    <div>
       <p>Ads, instant follow-up and booked patients for med spas in Florida &amp; Texas.</p>
+      <p><a href="mailto:sales@aestheticedgemarketing.com">sales@aestheticedgemarketing.com</a> · [PHONE] · [BUSINESS ADDRESS]</p>
     </div>
-    <p class="footer__row"><a href="mailto:sales@aestheticedgemarketing.com">sales@aestheticedgemarketing.com</a> · [PHONE] · [BUSINESS ADDRESS]</p>
-    <nav class="footer__row" aria-label="Legal"><a href="privacy/">Privacy Policy</a> · <a href="terms/">Terms</a> · <a href="terms/#sms">SMS Terms</a></nav>
-    <p class="footer__row">© 2026 [LEGAL ENTITY NAME LLC] d/b/a Aesthetic Edge Marketing</p>
-    <p class="footer__small">Results vary by market, offer, pricing and clinic capacity. We don't guarantee a specific number of patients or revenue. We don't provide medical advice; all treatments are performed and priced by the clinic.</p>
+    <div>
+      <nav aria-label="Legal"><a href="privacy/">Privacy Policy</a> · <a href="terms/">Terms</a> · <a href="terms/#sms">SMS Terms</a></nav>
+      <p>© 2026 [LEGAL ENTITY NAME LLC] d/b/a Aesthetic Edge Marketing</p>
+    </div>
   </div>
+  <p class="small">Results vary by market, offer, pricing and clinic capacity. We don't guarantee a specific number of patients or revenue. We don't provide medical advice; all treatments are performed and priced by the clinic.</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
 <script src="js/main.js" defer></script>
+<script src="js/motion.js" defer></script>
 </body>
 </html>
