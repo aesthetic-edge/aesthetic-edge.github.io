@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aesthetic Edge Marketing | Booked Patients for Med Spas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#06301d; --deep2:#0a3d26; --glow:#2fe57f; --glow-soft:#d9f9e6;
+  --ink:#0d120f; --text:#2a312d; --muted:#5d6762; --line:#e3e8e5; --bg:#f6f8f6; --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--text);background:var(--white);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;color:var(--ink);letter-spacing:-0.02em;line-height:1.05}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--deep)}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--glow)}
+.hl{-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(transparent 58%, var(--glow) 58%, var(--glow) 92%, transparent 92%);padding:0 4px}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;font-weight:600;font-size:17px;padding:16px 26px;border-radius:999px;text-decoration:none;border:0}
+.btn .arr{width:30px;height:30px;border-radius:50%;background:var(--glow);color:var(--ink);display:grid;place-items:center;font-size:16px}
+.btn--glow{background:var(--glow);color:var(--ink)}
+.btn--glow .arr{background:var(--ink);color:var(--glow)}
+section{padding:112px 0}
+.sec-head{max-width:720px;margin-bottom:56px}
+.sec-head h2{font-size:56px;margin:18px 0 18px}
+.sec-head p{font-size:20px;color:var(--muted)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque";font-weight:700;font-size:20px;color:var(--ink)}
+.logo i{width:36px;height:36px;border-radius:50%;background:var(--deep);color:var(--glow);display:grid;place-items:center;font-style:normal;font-size:15px}
+.links{display:flex;gap:36px;font-size:15px;font-weight:500;color:var(--text)}
+nav .btn{padding:11px 20px;font-size:15px}
+
+/* hero */
+.hero{padding:40px 0 0}
+.hero-card{background:radial-gradient(120% 120% at 85% 10%, #0f5233 0%, var(--deep) 55%);border-radius:36px;padding:80px 72px;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:56px;align-items:center;color:#e6efe9}
+.hero .tag{color:var(--glow)}
+.hero h1{color:#fff;font-size:84px;margin:22px 0 26px}
+.hero h1 .hl{color:var(--ink);background:var(--glow);padding:0 14px 4px;border-radius:12px;display:inline-block;margin-top:10px}
+.hero p.sub{font-size:21px;max-width:540px;color:#cfe0d6}
+.zip{margin-top:36px;display:flex;background:#fff;border-radius:999px;padding:7px;max-width:580px}.zip .btn{white-space:nowrap}
+.zip input{flex:1;min-width:0;border:0;font:inherit;font-size:17px;padding:0 22px;outline:0;background:transparent}
+.zip .btn{padding:14px 20px}
+.promise{margin-top:22px;display:flex;align-items:center;gap:12px;font-family:'Bricolage Grotesque';font-weight:700;font-size:21px;color:#fff;white-space:nowrap}.promise span{width:30px;height:30px;border-radius:50%;background:var(--glow);color:var(--ink);display:grid;place-items:center;font-size:14px;flex:none}
+.trust{margin-top:22px;font-size:15px;color:#a9c4b5;display:flex;gap:18px;flex-wrap:wrap}
+.trust span::before{content:"✓ ";color:var(--glow)}
+.demo-link{display:inline-block;margin-top:22px;color:#fff;font-weight:600;font-size:16px;border-bottom:2px solid var(--glow);padding-bottom:2px}
+.feed{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:28px;padding:28px}
+.feed h4{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#9fbcad;margin-bottom:18px;font-weight:600}
+.ev{display:flex;align-items:center;gap:16px;background:#fff;border-radius:18px;padding:16px 18px;margin-bottom:12px;color:var(--ink)}
+.ev .ic{width:40px;height:40px;border-radius:12px;background:var(--glow-soft);display:grid;place-items:center;font-size:18px;flex:none}
+.ev b{display:block;font-size:16px;white-space:nowrap}
+.ev small{color:var(--muted);font-size:14px}
+.ev .t{white-space:nowrap;margin-left:auto;font-size:13px;color:var(--muted);font-weight:600}
+.ev.on{background:var(--glow)}
+.ev.on .ic{background:rgba(0,0,0,.1)}
+.ev.on small,.ev.on .t{color:#0b3a22}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:28px;border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.fact{padding:28px 30px;border-right:1px solid var(--line)}
+.fact:last-child{border-right:0}
+.fact b{font-family:"Bricolage Grotesque";font-size:36px;color:var(--ink);display:block;line-height:1.1}
+.fact span{font-size:15px;color:var(--muted)}
+
+/* problem */
+.problem .grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.story{border-top:1px solid var(--line)}
+.story div{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}
+.story b{font-family:"Bricolage Grotesque";font-size:26px;color:var(--ink)}
+.story p{color:var(--text)}
+.quote{margin-top:36px;font-family:"Bricolage Grotesque";font-size:30px;font-weight:700;color:var(--ink)}
+
+/* ai + people */
+.ai{background:var(--bg)}
+.ai-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.steps{background:var(--deep);border-radius:32px;padding:20px 40px;color:#dbe8e0}
+.step{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.step:last-child{border-bottom:0}
+.step b{color:var(--glow);font-family:"Bricolage Grotesque";font-size:22px}
+.step.person b::after{content:" · person";color:#9fbcad;font-size:14px;font-family:Inter;font-weight:500}
+.checks{margin-top:32px;display:grid;gap:14px}
+.checks div{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:16px}
+.checks div::before{content:"✓";color:var(--deep);font-weight:700;background:var(--glow-soft);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:14px}
+
+/* exclusivity */
+.excl-card{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;background:var(--ink);border-radius:36px;padding:72px;color:#cfd8d3}
+.excl-card h2{color:#fff;font-size:54px;margin:18px 0 20px}
+.excl-card .tag{color:var(--glow)}
+.excl-card p{font-size:19px}
+.lock{display:grid;gap:14px}.li{display:flex;align-items:center;gap:16px;background:#1a221e;border-radius:20px;padding:20px 22px;color:#8f9c95}.li span{width:42px;height:42px;border-radius:50%;background:#26302b;display:grid;place-items:center;flex:none}.li b{display:block;color:#cfd8d3;font-size:17px}.li small{font-size:14px}.li em{margin-left:auto;font-style:normal;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}.li.me{background:var(--glow);color:#0b3a22}.li.me b{color:var(--ink)}.li.me span{background:rgba(0,0,0,.12)}
+.mapx{position:relative;height:360px;border-radius:24px;background:
+  linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px) 0 0/36px 36px,
+  linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px) 0 0/36px 36px, #141b17;overflow:hidden}
+.ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--glow)}
+.r1{width:300px;height:300px;background:rgba(47,229,127,.08)}
+.r2{width:150px;height:150px;background:rgba(47,229,127,.12);border-style:dashed}
+.pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--glow);color:var(--ink);font-weight:700;font-size:14px;padding:10px 16px;border-radius:999px;white-space:nowrap}
+.other{position:absolute;font-size:12px;color:#7d8a83;background:#1f2823;padding:6px 10px;border-radius:999px}
+.badge{position:absolute;right:18px;bottom:18px;font-size:13px;color:#fff;background:rgba(255,255,255,.08);padding:8px 14px;border-radius:999px}
+
+/* handle + report */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{border:1px solid var(--line);border-radius:24px;padding:32px;background:#fff}
+.card .n{width:44px;height:44px;border-radius:14px;background:var(--glow-soft);color:var(--deep);display:grid;place-items:center;font-weight:700;margin-bottom:22px}
+.card h3{font-size:24px;margin-bottom:10px}
+.card p{font-size:16px;color:var(--muted)}
+.report{margin-top:24px;display:grid;grid-template-columns:1fr 1.2fr;gap:24px}
+.rep{background:var(--deep);border-radius:24px;padding:32px;color:#cfe0d6}
+.rep h3{color:#fff;font-size:24px;margin-bottom:20px}
+.rep .row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:16px}
+.rep .row b{color:#fff}
+.rep .row:last-child{border:0}
+.rep .row.g b{color:var(--glow)}
+
+/* compare */
+table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:24px;overflow:hidden;font-size:17px}
+th,td{padding:22px 28px;text-align:left;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--bg);font-weight:600}
+td:first-child{font-weight:600;color:var(--ink);width:26%}
+td:nth-child(2){color:var(--muted)}
+th:last-child,td:last-child{background:#f1fcf5}
+td:last-child{color:var(--ink);font-weight:500}
+td:last-child::before{content:"✓  ";color:#11a356;font-weight:700}
+
+/* founding */
+.found{background:var(--glow-soft);border-radius:36px;padding:64px 72px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.found h2{font-size:50px;margin:16px 0 16px}
+.spots{display:flex;gap:14px}
+.spot{flex:1;background:#fff;border-radius:20px;padding:22px;text-align:center}
+.spot b{font-family:"Bricolage Grotesque";font-size:34px;color:var(--ink);display:block}
+.spot span{font-size:14px;color:var(--muted)}
+.spot.open{outline:2px solid var(--deep)}
+
+/* faq */
+.faq{max-width:860px}
+.q{border-bottom:1px solid var(--line);padding:26px 0}
+.q h3{font-size:23px;display:flex;justify-content:space-between;gap:20px}
+.q h3::after{content:"+";color:var(--deep);font-family:Inter;font-weight:400}
+.q.open h3::after{content:"–"}
+.q p{margin-top:12px;color:var(--text);max-width:720px}
+
+/* final */
+.final{background:var(--deep);border-radius:36px;padding:80px 72px;display:grid;grid-template-columns:1fr 1fr;gap:56px;color:#cfe0d6}
+.final h2{color:#fff;font-size:60px;margin:18px 0 18px}
+.final .tag{color:var(--glow)}
+form.lead{background:#fff;border-radius:24px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form.lead label{font-size:13px;font-weight:600;color:var(--muted);display:grid;gap:6px}
+form.lead .f{border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:16px;color:var(--ink);background:#fff}
+form.lead .full{grid-column:1/-1}
+form.lead small{font-size:12px;color:var(--muted);line-height:1.5}
+footer{padding:56px 0 48px;border-top:1px solid var(--line);margin-top:112px}
+footer .wrap{display:flex;justify-content:space-between;gap:32px;font-size:15px;color:var(--muted)}
+
+/* mobile */
+@media (max-width:700px){
+  body{font-size:17px}
+  .wrap{padding:0 18px}
+  section{padding:72px 0}
+  .links{display:none}
+  nav .wrap{height:64px}
+  nav .btn{padding:10px 16px;font-size:14px}
+  .hero{padding:16px 0 0}
+  .hero-card{grid-template-columns:minmax(0,1fr);padding:44px 24px;border-radius:28px;gap:36px}
+  .hero h1{font-size:44px}
+  .promise{font-size:19px;align-items:flex-start;white-space:normal}
+  .hero h1 .hl{padding:0 10px 3px}
+  .feed{padding:14px}
+  .ev{padding:14px;gap:12px}
+  .ev .ic{width:34px;height:34px}
+  .ev small{font-size:13px}
+  .hero p.sub{font-size:18px}
+  .zip{flex-direction:column;border-radius:22px;gap:6px}
+  .zip input{padding:14px 16px}
+  .zip .btn{justify-content:center;white-space:normal}
+  .ev b{white-space:normal}
+  .feed{padding:18px}
+  .facts{grid-template-columns:1fr 1fr}
+  .fact{border-bottom:1px solid var(--line);padding:22px}
+  .fact:nth-child(2){border-right:0}
+  .fact b{font-size:28px}
+  .sec-head h2,.excl-card h2,.found h2{font-size:38px}
+  .final h2{font-size:42px}
+  .problem .grid,.ai-grid,.excl-card,.report,.found,.final{grid-template-columns:1fr;gap:36px}
+  .story div,.step{grid-template-columns:1fr;gap:4px}
+  .excl-card,.found,.final{padding:40px 22px;border-radius:28px}
+  .lock{display:grid;gap:14px}.li{display:flex;align-items:center;gap:16px;background:#1a221e;border-radius:20px;padding:20px 22px;color:#8f9c95}.li span{width:42px;height:42px;border-radius:50%;background:#26302b;display:grid;place-items:center;flex:none}.li b{display:block;color:#cfd8d3;font-size:17px}.li small{font-size:14px}.li em{margin-left:auto;font-style:normal;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}.li.me{background:var(--glow);color:#0b3a22}.li.me b{color:var(--ink)}.li.me span{background:rgba(0,0,0,.12)}
+.mapx{height:280px}
+  .r1{width:230px;height:230px}
+  .cards3{grid-template-columns:1fr}
+  .steps{padding:8px 24px}
+  table{font-size:15px}
+  th,td{padding:14px 12px}
+  form.lead{grid-template-columns:1fr;padding:22px}
+  footer .wrap{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="logo"><i>ae</i>Aesthetic Edge</div>
+  <div class="links"><span>How it works</span><span>The team</span><span>Exclusivity</span><span>FAQ</span></div>
+  <a class="btn" href="#">Check my area</a>
+</div></nav>
+
+<header class="hero" id="hero"><div class="wrap">
+  <div class="hero-card">
+    <div>
+      <span class="tag">Med spa growth · One clinic per area</span>
+      <h1>More booked patients.<br><span class="hl">Zero chasing.</span></h1>
+      <p class="sub">We run your ads, call every lead within minutes, and book new patients straight into your calendar. Your team just treats them.</p>
+      <div class="zip"><input placeholder="Your ZIP code"><a class="btn" href="#">Check if your area is open <span class="arr">→</span></a></div>
+      <p class="promise"><span>★</span>See patients walk in before you pay us a cent.</p>
+      <div class="trust"><span>30-day free trial</span><span>No credit card</span><span>One clinic per area</span></div>
+      <a class="demo-link" href="#">Get a live demo call →</a>
+    </div>
+    <div class="feed">
+      <h4>Tonight, at your clinic</h4>
+      <div class="ev"><div class="ic">✦</div><div><b>New lead</b><small>Botox · Instagram ad</small></div><span class="t">9:41 pm</span></div>
+      <div class="ev"><div class="ic">☎</div><div><b>Called in 3 min</b><small>AI answered her questions</small></div><span class="t">9:44 pm</span></div>
+      <div class="ev on"><div class="ic">✓</div><div><b>Booked · Thu 2:30</b><small>In your calendar</small></div><span class="t">9:47 pm</span></div>
+      <div class="ev"><div class="ic">$</div><div><b>Booking fee paid</b><small>Reminders set</small></div><span class="t">9:48 pm</span></div>
+    </div>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>Minutes</b><span>From new lead to first call</span></div>
+    <div class="fact"><b>24/7</b><span>Nights and weekends too</span></div>
+    <div class="fact"><b>1 clinic</b><span>Per area. Your competitors can't hire us</span></div>
+    <div class="fact"><b>30 days</b><span>Free trial, no card</span></div>
+  </div>
+</div></header>
+
+<section class="problem" id="problem"><div class="wrap grid">
+  <div class="sec-head" style="margin:0">
+    <span class="tag">The real problem</span>
+    <h2>Leads aren't the problem.<br><span class="hl">Follow-up is.</span></h2>
+    <p>Most clinics don't lose patients on Facebook. They lose them in the hours after someone asks.</p>
+    <div class="quote">Speed books the patient. Not the ad.</div>
+  </div>
+  <div class="story">
+    <div><b>9:40 pm</b><p>She fills your form after work. She also messaged two other clinics.</p></div>
+    <div><b>Next morning</b><p>Your front desk calls back between patients. Voicemail.</p></div>
+    <div><b>By noon</b><p>She booked with whoever answered first.</p></div>
+  </div>
+</div></section>
+
+<section class="ai" id="team"><div class="wrap ai-grid">
+  <div>
+    <span class="tag">AI + real people</span>
+    <h2 style="font-size:56px;margin:18px 0">AI answers first.<br><span class="hl">People make it personal.</span></h2>
+    <p style="font-size:20px;color:var(--muted)">Every lead gets a call from our AI booking assistant within minutes. When a patient wants a person, has a special question, or needs a little more care, our live team takes over.</p>
+    <div class="checks">
+      <div>We only contact people who asked to hear from your clinic.</div>
+      <div>Trained on your treatments, prices and booking rules before it goes live.</div>
+      <div>Never gives medical advice. Medical questions go to your clinic.</div>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step"><b>Right away</b><p>Lead comes in from your ad</p></div>
+    <div class="step"><b>Within minutes</b><p>AI assistant calls, answers questions, offers two times</p></div>
+    <div class="step"><b>Same call</b><p>Patient picks a time and pays a small booking fee by text link</p></div>
+    <div class="step person"><b>Same day</b><p>Our live team calls anyone who wants a person, or didn't finish booking</p></div>
+    <div class="step person"><b>Days 1–3</b><p>No answer? Calls and texts at different times until she replies</p></div>
+    <div class="step"><b>Before the visit</b><p>Reminders by text, easy reschedule instead of a no-show</p></div>
+  </div>
+</div></section>
+
+<section id="area"><div class="wrap">
+  <div class="excl-card">
+    <div>
+      <span class="tag">Territorial exclusivity</span>
+      <h2>One clinic per area. <span style="color:var(--glow)">Never the one down the street.</span></h2>
+      <p>Every clinic we work with gets exclusivity. While you're a client, your competitors can't hire us. Med spas anywhere in the US.</p>
+      <a class="btn btn--glow" href="#" style="margin-top:32px">Check if your area is open <span class="arr">→</span></a>
+    </div>
+    <div class="lock">
+      <div class="li me"><span>★</span><div><b>Your clinic</b><small>Working with Aesthetic Edge</small></div><em>Exclusive</em></div>
+      <div class="li"><span>✕</span><div><b>The clinic down the street</b><small>Can't hire us while you're a client</small></div><em>Closed</em></div>
+      <div class="li"><span>✕</span><div><b>The new med spa next door</b><small>Can't hire us while you're a client</small></div><em>Closed</em></div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0" id="handle"><div class="wrap">
+  <div class="sec-head">
+    <span class="tag">We handle everything</span>
+    <h2>Your team treats.<br><span class="hl">We do the rest.</span></h2>
+  </div>
+  <div class="cards3">
+    <div class="card"><div class="n">1</div><h3>Ads built for your clinic</h3><p>Your photos, your logo, your offers. Written to Meta's health ad rules and to your state's advertising rules, with fresh creative every month.</p></div>
+    <div class="card"><div class="n">2</div><h3>Every lead called, fast</h3><p>AI within minutes, a live team right behind it, follow-up for days until she replies.</p></div>
+    <div class="card"><div class="n">3</div><h3>Patients in your calendar</h3><p>Booked visits, a booking fee paid by the patient, and reminders so she shows up.</p></div>
+  </div>
+  <div class="report">
+    <div class="rep">
+      <h3>Your weekly report</h3>
+      <div class="row"><span>New leads</span><b>[ ]</b></div>
+      <div class="row"><span>Called within minutes</span><b>[ ]</b></div>
+      <div class="row"><span>Booked visits</span><b>[ ]</b></div>
+      <div class="row g"><span>Showed up</span><b>[ ]</b></div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;justify-content:center">
+      <span class="tag">Clear every Monday</span>
+      <h3 style="font-size:30px;margin:14px 0 10px">See every lead, every call and every booking.</h3>
+      <p>One short report, in plain numbers. No dashboards to log into, no guessing where your ad money went.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="ai" id="compare"><div class="wrap">
+  <div class="sec-head"><span class="tag">Why it's different</span><h2>A typical agency vs.<br><span class="hl">Aesthetic Edge</span></h2></div>
+  <table>
+    <tr><th></th><th>Typical agency</th><th>Aesthetic Edge</th></tr>
+    <tr><td>After a lead comes in</td><td>Sits in an inbox</td><td>AI call within minutes, live team behind it</td></tr>
+    <tr><td>Who books the visit</td><td>Your front desk</td><td>We do, straight into your calendar</td></tr>
+    <tr><td>No-shows</td><td>Your problem</td><td>Booking fee and reminders</td></tr>
+    <tr><td>Your competitors</td><td>Same agency, same city</td><td>One clinic per area: never the clinic down the street</td></tr>
+    <tr><td>Getting started</td><td>Long contract</td><td>30 days free, no card</td></tr>
+  </table>
+</div></section>
+
+<section id="founding"><div class="wrap">
+  <div class="found">
+    <div>
+      <span class="tag">Founding clinics</span>
+      <h2>Three founding spots.</h2>
+      <p style="font-size:19px">A full pilot at no cost, in return for letting us film your results. First come, first served.</p>
+    </div>
+    <div class="spots">
+      <div class="spot open"><b>1</b><span>Open</span></div>
+      <div class="spot open"><b>2</b><span>Open</span></div>
+      <div class="spot open"><b>3</b><span>Open</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0" id="faq"><div class="wrap">
+  <div class="sec-head"><span class="tag">FAQ</span><h2>Questions, <span class="hl">answered.</span></h2></div>
+  <div class="faq">
+    <div class="q open"><h3>What makes you different?</h3><p>Speed and follow-through. Every lead gets an AI call within minutes, 24/7, with a live team behind it, and we stay with each patient until she's booked and reminded.</p></div>
+    <div class="q open"><h3>Do I get exclusivity?</h3><p>Yes. While you're a client, we don't work with a competing clinic near you.</p></div>
+    <div class="q"><h3>Is the first call really AI?</h3></div>
+    <div class="q"><h3>How fast can we launch?</h3></div>
+    <div class="q"><h3>Do I need a long contract?</h3></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0" id="cta"><div class="wrap">
+  <div class="final">
+    <div>
+      <span class="tag">One clinic per area</span>
+      <h2>Is your area still open?</h2>
+      <p style="font-size:19px">Book a 20-minute call and we'll show you how many people near you are looking for your treatments, and what it would take to book them.</p>
+    </div>
+    <form class="lead">
+      <label>Clinic name<div class="f">Glow Med Spa</div></label>
+      <label>City<div class="f">Phoenix</div></label>
+      <label>ZIP<div class="f">85016</div></label>
+      <label>State<div class="f">Arizona ▾</div></label>
+      <label class="full">Main treatment<div class="f">Injectables ▾</div></label>
+      <label class="full">Biggest challenge right now<div class="f">We get leads but can't call them fast enough</div></label>
+      <small class="full">By submitting, you agree that Aesthetic Edge may call and text you, including by AI and automated means. Consent is not a condition of purchase.</small>
+      <a class="btn full" href="#" style="justify-content:center">Check my area <span class="arr">→</span></a>
+    </form>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><div class="logo" style="margin-bottom:10px"><i>ae</i>Aesthetic Edge</div>Ads, fast follow-up and booked patients for med spas across the US. One clinic per area.</div>
+  <div>Privacy · Terms · [LLC name] · [Phone]</div>
+</div></footer>
+</body>
+</html>

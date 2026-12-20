@@ -1,33 +1,28 @@
-/* Design tokens (DESIGN.md). The only file where colour values are written. */
+/* Design tokens. The only file where the palette is written. */
 :root {
-  --bg: #FFFFFF;
-  --ink: #0B0B0B;
-  --muted: #4A4A48;
-  --glow: #2DF07A;
-  --glow-rgb: 45, 240, 122;
-  --lime: #C6FF4A;   /* yellow-green, same family */
-  --aqua: #3DF2C4;   /* sea-green, same family */
-  --mint: #DDFFEA;   /* light page tone */
-  --lime-soft: #EEFFC9;
-  --aqua-soft: #D3FBF1;
-  --deep-1: #05401F;
-  --deep-2: #022411;
-  --line: rgba(11, 11, 11, 0.45);
-  --white-soft: rgba(255, 255, 255, 0.18);
+  --deep: #06301d;
+  --deep-2: #0a3d26;
+  --glow: #2fe57f;
+  --glow-soft: #d9f9e6;
+  --ink: #0d120f;
+  --text: #2a312d;
+  --muted: #5d6762;
+  --line: #e3e8e5;
+  --bg: #f6f8f6;
+  --white: #ffffff;
 
-  --on-deep: #FFFFFF;
-  --on-deep-2: rgba(255, 255, 255, 0.85);
-  --deep-line: rgba(255, 255, 255, 0.12);
-  --deep-grid: rgba(255, 255, 255, 0.06);
+  /* text on the dark cards */
+  --on-dark: #cfe0d6;
+  --on-dark-2: #a9c4b5;
+  --dark-line: rgba(255, 255, 255, 0.12);
 
-  --halo: 0 0 38px rgb(var(--glow-rgb));
-  --shadow-dark: 0 26px 60px rgba(11, 11, 11, 0.22);
-  --shadow-soft: 0 10px 30px rgba(11, 11, 11, 0.08);
-
-  --font: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --spring: cubic-bezier(0.34, 1.4, 0.5, 1);
-  --out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --pad: clamp(20px, 4vw, 40px);
-  --section: clamp(48px, 6.5vw, 96px);
+  --head: 'Bricolage Grotesque', system-ui, sans-serif;
+  --body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --nav: 76px;
+  --pad: 32px;
+  --section: 112px;
+}
+@media (max-width: 700px) {
+  :root { --nav: 64px; --pad: 18px; --section: 72px; }
 }

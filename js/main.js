@@ -1,24 +1,28 @@
-// Aesthetic Edge Marketing: forms and small behaviours. Scroll motion lives in motion.js.
+// Aesthetic Edge Marketing: forms, fade-in on scroll, nav shadow. No libraries.
 
-// Placeholders: replace with the real endpoints when they exist.
-const DEMO_WEBHOOK = '[DEMO WEBHOOK]';
-const LEAD_WEBHOOK = '[LEAD WEBHOOK]';
+// Endpoints: empty until the real ones exist. While empty, nothing is sent.
+const DEMO_WEBHOOK = ''; // TODO: demo webhook
+const LEAD_WEBHOOK = ''; // TODO: lead webhook
 
 const $ = (s, el = document) => el.querySelector(s);
-const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const usDigits = (v) => v.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
 
-let lenis = null;
-// hPos (set by motion.js) gives the scroll position of a panel inside the sideways scene
-const goTo = (el) => {
-  const y = window.hPos ? window.hPos(el) : null;
-  if (lenis) lenis.scrollTo(y ?? el, { offset: y == null ? -90 : 0 });
-  else window.scrollTo({ top: y ?? el.getBoundingClientRect().top + scrollY - 90, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-};
+// ---------- Motion ----------
+const fades = document.querySelectorAll('[data-fade], [data-stagger]');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }), { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+  // a block several screens tall can never be 15% visible: show it at once
+  fades.forEach((el) => (el.offsetHeight > innerHeight * 3 ? el.classList.add('is-in') : io.observe(el)));
+} else fades.forEach((el) => el.classList.add('is-in'));
 
-// ---------- Forms ----------
-async function send(url, placeholderMsg, data, statusEl, form, okMsg) {
-  if (url.startsWith('[')) { statusEl.textContent = placeholderMsg; return; }
+const nav = $('#nav');
+addEventListener('scroll', () => nav.classList.toggle('is-stuck', scrollY > 10), { passive: true });
+
+// ---------- Forms (index page only) ----------
+async function send(url, data, statusEl, form, okMsg) {
+  if (!url) { statusEl.textContent = okMsg; form.reset(); return; }
   const btn = $('button', form);
   btn.disabled = true;
   statusEl.textContent = 'Sending…';
@@ -34,25 +38,25 @@ async function send(url, placeholderMsg, data, statusEl, form, okMsg) {
   }
 }
 
-// Hero ZIP: check it, hand it to the booking form
+// Hero ZIP: check it, hand it to the final form
 const zipForm = $('#zip-form');
-const zipStatus = $('#zip-status');
-zipForm.addEventListener('submit', (e) => {
+const leadForm = $('#lead-form');
+zipForm?.addEventListener('submit', (e) => {
   e.preventDefault();
+  const zipStatus = $('#zip-status');
   const zip = zipForm.zip.value.trim();
   if (!/^\d{5}$/.test(zip)) { zipStatus.textContent = 'Enter a 5-digit ZIP code.'; zipForm.zip.focus(); return; }
   zipStatus.textContent = '';
-  const city = $('#city');
-  $('[name="zip"]', city).value = zip;
-  goTo(city);
-  $('[name="clinic"]', city).focus({ preventScroll: true });
+  leadForm.zip.value = zip;
+  $('#cta').scrollIntoView();
+  leadForm.clinic.focus({ preventScroll: true });
 });
 
 // Live demo
 const demoForm = $('#demo-form');
-const demoStatus = $('#demo-status');
-demoForm.addEventListener('submit', (e) => {
+demoForm?.addEventListener('submit', (e) => {
   e.preventDefault();
+  const demoStatus = $('#demo-status');
   const f = demoForm.elements;
   const digits = usDigits(f.mobile.value);
   let error = '';
@@ -61,40 +65,34 @@ demoForm.addEventListener('submit', (e) => {
   else if (!f.treatment.value) error = 'Choose a treatment.';
   else if (!f.consent.checked) error = 'Tick the box to agree to the demo call.';
   if (error) { demoStatus.textContent = error; return; }
-  send(DEMO_WEBHOOK, 'Demo line is not connected yet: [DEMO WEBHOOK]',
-    { first_name: f.first_name.value.trim(), mobile: '+1' + digits, treatment: f.treatment.value, consent: true },
-    demoStatus, demoForm, 'Keep your phone close. We are calling you now.');
+  send(DEMO_WEBHOOK, { first_name: f.first_name.value.trim(), mobile: '+1' + digits, treatment: f.treatment.value, consent: true },
+    demoStatus, demoForm, 'Keep your phone close. We’re calling you now.');
 });
 
-// Final form
-const leadForm = $('#lead-form');
-const leadStatus = $('#lead-status');
-leadForm.addEventListener('submit', (e) => {
+// Final form: checks run in the order of the fields
+leadForm?.addEventListener('submit', (e) => {
   e.preventDefault();
+  const leadStatus = $('#lead-status');
   const f = leadForm.elements;
   const digits = usDigits(f.mobile.value);
-  const need = [['clinic', 'Add your clinic name.'], ['city', 'Add your city.'], ['state', 'Choose a state.'], ['treatment', 'Choose a treatment.'], ['revenue', 'Choose a revenue range.'], ['bottleneck', 'Choose your biggest bottleneck.'], ['name', 'Add your name.']];
-  let error = '';
-  let bad = null;
-  for (const [name, msg] of need) if (!f[name].value.trim()) { error = msg; bad = f[name]; break; }
-  if (!error && !/^\d{5}$/.test(f.zip.value.trim())) { error = 'Enter a 5-digit ZIP code.'; bad = f.zip; }
-  if (!error && !/^\S+@\S+\.\S+$/.test(f.email.value.trim())) { error = 'Enter a valid email.'; bad = f.email; }
-  if (!error && digits.length !== 10) { error = 'Enter a 10-digit US mobile number.'; bad = f.mobile; }
-  if (!error && !f.consent.checked) { error = 'Tick the box to agree to calls and texts.'; bad = f.consent; }
-  if (error) { leadStatus.textContent = error; bad.focus(); return; }
+  const filled = (v) => v.trim() !== '';
+  const checks = [
+    ['clinic', filled, 'Add your clinic name.'],
+    ['city', filled, 'Add your city.'],
+    ['zip', (v) => /^\d{5}$/.test(v.trim()), 'Enter a 5-digit ZIP code.'],
+    ['state', filled, 'Choose a state.'],
+    ['treatment', filled, 'Choose a treatment.'],
+    ['revenue', filled, 'Choose a revenue range.'],
+    ['bottleneck', filled, 'Choose your biggest challenge.'],
+    ['name', filled, 'Add your name.'],
+    ['email', (v) => /^\S+@\S+\.\S+$/.test(v.trim()), 'Enter a valid email.'],
+    ['mobile', () => digits.length === 10, 'Enter a 10-digit US mobile number.'],
+  ];
+  const bad = checks.find(([name, ok]) => !ok(f[name].value));
+  if (bad) { leadStatus.textContent = bad[2]; f[bad[0]].focus(); return; }
   const data = Object.fromEntries(new FormData(leadForm));
   data.mobile = '+1' + digits;
-  data.consent = true;
-  send(LEAD_WEBHOOK, 'Your area is being checked. Form not connected yet: [LEAD WEBHOOK]. Calendar: [BOOKING LINK]',
-    data, leadStatus, leadForm, 'Your area is being checked. Pick a time: [BOOKING LINK]');
+  data.consent = true; // given by submitting: see the text above the button
+  // TODO: booking link (open the calendar after this message)
+  send(LEAD_WEBHOOK, data, leadStatus, leadForm, 'Thanks. We’re checking your area.');
 });
-
-// ---------- Small things that need no library ----------
-// Treatments: the row in the middle of the screen fills with glow (hover does it too)
-const rowIO = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-on', e.isIntersecting)), { rootMargin: '-45% 0px -45% 0px' });
-$$('.rows li').forEach((li) => rowIO.observe(li));
-
-// Nav status sticker follows the lead through the page
-const navStatus = $('#nav-status');
-const statusIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) navStatus.textContent = e.target.dataset.status; }), { rootMargin: '-50% 0px -50% 0px' });
-$$('[data-status]').forEach((s) => statusIO.observe(s));
