@@ -1,28 +1,32 @@
 /* Design tokens. The only file where the palette is written. */
 :root {
-  --deep: #06301d;
-  --deep-2: #0a3d26;
-  --glow: #2fe57f;
-  --glow-soft: #d9f9e6;
-  --ink: #0d120f;
-  --text: #2a312d;
-  --muted: #5d6762;
-  --line: #e3e8e5;
-  --bg: #f6f8f6;
+  --ink: #14122b;
+  --text: #2c2a45;
+  --muted: #5a5873;
+  --line: #e4e3f1;
+  --bg: #fbfaff;
+  --tint: #eef2ff;
   --white: #ffffff;
 
-  /* text on the dark cards */
-  --on-dark: #cfe0d6;
-  --on-dark-2: #a9c4b5;
-  --dark-line: rgba(255, 255, 255, 0.12);
+  --blue: #2f5bff;
+  --sky: #49c6ff;
+  --pink: #ff3d9a;
+  --violet: #8a5cff;
+  --grad: linear-gradient(100deg, var(--blue), var(--violet) 55%, var(--pink));
+  --soft: linear-gradient(135deg, #e4ebff, #ffe1f0);
+  --lift: 0 24px 50px -30px rgba(47, 91, 255, .5);
+
+  /* text on the dark and coloured panels */
+  --on-dark: #d9d7f2;
+  --on-dark-2: #a9a7c9;
 
   --head: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
   --nav: 76px;
-  --pad: 32px;
-  --section: 88px;
+  --pad: max(32px, 3vw);
+  --section: 96px;
 }
 @media (max-width: 700px) {
-  :root { --nav: 64px; --pad: 18px; --section: 56px; }
+  :root { --nav: 64px; --pad: 18px; --section: 60px; }
 }

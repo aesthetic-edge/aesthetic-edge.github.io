@@ -38,7 +38,7 @@ async function send(url, data, statusEl, form, okMsg) {
   }
 }
 
-// Hero ZIP: check it, hand it to the final form
+// ZIP check: check it, hand it to the lead form
 const zipForm = $('#zip-form');
 const leadForm = $('#lead-form');
 zipForm?.addEventListener('submit', (e) => {
@@ -48,7 +48,7 @@ zipForm?.addEventListener('submit', (e) => {
   if (!/^\d{5}$/.test(zip)) { zipStatus.textContent = 'Enter a 5-digit ZIP code.'; zipForm.zip.focus(); return; }
   zipStatus.textContent = '';
   leadForm.zip.value = zip;
-  $('#cta').scrollIntoView();
+  $('#book').scrollIntoView();
   leadForm.clinic.focus({ preventScroll: true });
 });
 
@@ -78,10 +78,10 @@ leadForm?.addEventListener('submit', (e) => {
   const filled = (v) => v.trim() !== '';
   const checks = [
     ['clinic', filled, 'Add your clinic name.'],
-    ['zip', (v) => /^\d{5}$/.test(v.trim()), 'Enter a 5-digit ZIP code.'],
     ['name', filled, 'Add your name.'],
     ['email', (v) => /^\S+@\S+\.\S+$/.test(v.trim()), 'Enter a valid email.'],
     ['mobile', () => digits.length === 10, 'Enter a 10-digit US mobile number.'],
+    ['zip', (v) => /^\d{5}$/.test(v.trim()), 'Enter a 5-digit ZIP code.'],
   ];
   const bad = checks.find(([name, ok]) => !ok(f[name].value));
   if (bad) { leadStatus.textContent = bad[2]; f[bad[0]].focus(); return; }
@@ -89,5 +89,5 @@ leadForm?.addEventListener('submit', (e) => {
   data.mobile = '+1' + digits;
   data.consent = true; // given by submitting: see the text above the button
   // TODO: booking link (open the calendar after this message)
-  send(LEAD_WEBHOOK, data, leadStatus, leadForm, 'Thanks. We’re checking your area.');
+  send(LEAD_WEBHOOK, data, leadStatus, leadForm, 'Thanks. We’ll be in touch shortly to set up your call.');
 });
