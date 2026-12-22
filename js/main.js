@@ -31,6 +31,7 @@ async function send(url, data, statusEl, form, okMsg) {
     if (!res.ok) throw new Error(res.status);
     statusEl.textContent = okMsg;
     form.reset();
+    form.dispatchEvent(new CustomEvent('fx:sent')); // really sent: the effects may show it (js/fx.js)
   } catch {
     statusEl.textContent = 'That did not go through. Try again in a moment.';
   } finally {

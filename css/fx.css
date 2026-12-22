@@ -1,0 +1,194 @@
+/* Aesthetic Edge Marketing: the scroll and load effects.
+   Every rule here starts with a class that js/fx.js puts on <html> (fx-burst, fx-flood, fx-board-on, fx-trip, fx-call-on, fx-phone-on, fx-map-on, fx-aurora-on, fx-you-on, fx-drop-on, fx-day1-on, fx-slot-on).
+   Without the script, with reduced motion, or with an effect switched off there, none of it applies and the page is the plain page. */
+
+/* ---------- 1. "leads." bursts into light that lands on "patients." ---------- */
+.fx-burst .hero > div:first-child { position: relative; }
+.fx-burst__c { position: absolute; z-index: 2; pointer-events: none; }
+.fx-burst .fx-from { transition: opacity .5s var(--ease); }
+.fx-burst .fx-from.is-out { opacity: .2; }
+.fx-burst .hero h1 .flow { display: inline-block; }
+.fx-burst .hero h1 .flow.is-hit { animation: flow 4s linear infinite, fx-hit .9s var(--ease); }
+@keyframes fx-hit { 35% { transform: scale(1.09) rotate(-1.5deg); } }
+
+/* ---------- 2. The dot of the exclusivity tag grows until it floods the screen; the dark part opens inside it ---------- */
+.fx-flood #exclusivity { position: relative; z-index: 1; padding: 0; background: var(--ink); }
+.fx-flood #exclusivity > .wrap { padding: 0; }
+/* a full-width dark band with square corners, and the panel does not clip its own glows (the section's clip does):
+   a rounded clip over the moving glows held the scroll for 0.14s on a slower graphics card */
+.fx-flood .excl { overflow: visible; border-radius: 0; background: none; min-height: 100vh; min-height: 100svh; padding: clamp(96px, 15vh, 160px) var(--pad); }
+.fx-flood #offer { padding-top: var(--section); }
+/* the same dark, over the part of the screen above the section: the section's own clip cuts both to one circle */
+.fx-flood__disc { display: none; }
+.fx-flood .fx-flood__disc { display: block; position: fixed; inset: 0; z-index: -1; background: var(--ink); pointer-events: none; }
+/* the header turns light-on-dark while the dark is behind it */
+.fx-flood .nav.is-dark { --ink: #fff; background: rgba(20, 18, 43, .72); box-shadow: none; }
+.fx-flood .nav.is-dark .nav__links { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .2); }
+.fx-flood .nav.is-dark .nav__links a:hover { color: var(--sky); }
+.fx-flood .nav.is-dark .btn--sm { background: #fff; color: #14122b; }
+
+/* ---------- 3. Thirty day tiles flip over one after another ---------- */
+.fx-board { display: none; }
+.fx-board-on .fx-board { display: grid; grid-template-columns: repeat(15, 1fr); gap: 6px; max-width: 640px; margin-top: 34px; perspective: 900px; }
+.fx-board i { position: relative; aspect-ratio: 1; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.3, 1.3, .5, 1) calc(var(--i) * 45ms); }
+.fx-board b { position: absolute; inset: 0; border-radius: 24%; display: grid; place-items: center; -webkit-backface-visibility: hidden; backface-visibility: hidden; font: 700 clamp(10px, 1.05vw, 15px)/1 var(--head); color: #fff; }
+.fx-board b:first-child { background: #e6eaff; border: 1px solid #fff; }
+.fx-board b:last-child { transform: rotateX(180deg); }
+.fx-board.is-in i { transform: rotateX(-180deg); }
+.fx-board.is-in i:last-child { animation: fx-pop 1.6s ease-in-out 2.2s infinite; }
+@keyframes fx-pop { 50% { scale: 1.16; } }
+.fx-board-on .offer .faq { margin-top: 30px; }
+
+/* ---------- 4. The six steps: a point of light travels a rail, the cards turn to the front one by one ---------- */
+.fx-rail { display: none; }
+.fx-trip .fx-trip__pin { position: sticky; top: var(--nav); padding-top: 6px; }
+.fx-trip .fx-trip__pin .head { margin-bottom: 30px; }
+.fx-trip .fx-rail { display: block; position: relative; height: 44px; margin: 0 22px 30px; max-width: 900px; }
+.fx-rail::before { content: ""; position: absolute; left: 0; right: 0; top: 21px; height: 2px; border-radius: 2px; background: var(--line); }
+.fx-rail__fill { position: absolute; left: 0; right: 0; top: 20px; height: 4px; border-radius: 4px; background: var(--grad); transform-origin: 0 50%; transform: scaleX(0); }
+.fx-rail__n { position: absolute; top: 0; left: calc(var(--i) * 20%); width: 44px; height: 44px; margin-left: -22px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 2px solid var(--line); font: 800 16px/1 var(--head); color: var(--muted); }
+.fx-rail__n.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.fx-rail__n.is-now { background: linear-gradient(135deg, var(--blue), var(--pink)); border-color: transparent; transform: scale(1.2); }
+.fx-rail__dot { position: absolute; left: 0; top: 22px; width: 0; height: 0; }
+/* the glow is two plain see-through circles: a gradient glow here held the scroll for 0.3s on a slower graphics card */
+.fx-rail__dot::before, .fx-rail__dot::after { content: ""; position: absolute; border-radius: 50%; }
+.fx-rail__dot::before { width: 80px; height: 80px; margin: -40px; background: rgba(255, 61, 154, .13); }
+.fx-rail__dot::after { width: 56px; height: 56px; margin: -28px; background: rgba(138, 92, 255, .2); }
+.fx-trip .cards { grid-template-columns: minmax(0, 1fr); gap: 0; perspective: 1500px; perspective-origin: 25% 50%; }
+.fx-trip .cards > .card { grid-area: 1 / 1; align-self: start; width: min(540px, 84vw); min-height: 100%; background: #fff; transform-origin: 50% 50%; will-change: transform, opacity; transition: none; }
+@media (min-width: 901px) {
+  .fx-trip .fx-rail { max-width: 1040px; margin-bottom: 40px; }
+  .fx-trip .cards > .card { width: 620px; padding: 38px; }
+  .fx-trip .card h3 { font-size: 27px; }
+  .fx-trip .card p { font-size: 19px; margin-top: 20px; }
+}
+.fx-trip .demo { margin-top: 56px; }
+
+/* ---------- 5. The demo call: a voice line that answers the typing, and rings when the call really goes out ---------- */
+.fx-call { display: none; }
+.fx-call-on .fx-call { display: flex; align-items: center; gap: 14px; max-width: 520px; margin-top: 30px; padding: 14px 16px; border-radius: 22px; isolation: isolate; background: rgba(255, 255, 255, .86); border: 1px solid #fff; box-shadow: var(--lift); }
+.fx-call__av { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--blue), var(--pink)); }
+.fx-call__who { flex: none; line-height: 1.25; }
+.fx-call__who b { display: block; font: 700 15px/1.25 var(--head); color: var(--ink); }
+.fx-call__who small { font-size: 13px; color: var(--muted); }
+.fx-call__wave { flex: 1; min-width: 0; height: 40px; display: flex; align-items: center; justify-content: flex-end; gap: 3px; overflow: hidden; }
+.fx-call__wave i { flex: none; width: 3px; height: 100%; border-radius: 3px; background: var(--violet); transform: scaleY(.12); animation: fx-idle 1.4s ease-in-out calc(var(--i) * -90ms) infinite alternate; }
+@keyframes fx-idle { to { transform: scaleY(.36); } }
+.fx-call.is-live .fx-call__wave i { animation: none; background: var(--pink); }
+.fx-call__btn { flex: none; position: relative; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #fff; transition: background-color .3s; }
+.fx-call__btn::before, .fx-call__btn::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: rgba(255, 61, 154, .5); opacity: 0; }
+.fx-call.is-ring { animation: fx-shake .5s linear 12; }
+.fx-call.is-ring .fx-call__btn { background: var(--pink); }
+.fx-call.is-ring .fx-call__btn::before { animation: fx-ring 1.2s ease-out infinite; }
+.fx-call.is-ring .fx-call__btn::after { animation: fx-ring 1.2s ease-out .6s infinite; }
+@keyframes fx-shake { 10%, 50%, 90% { transform: translateX(-3px) rotate(-.6deg); } 30%, 70% { transform: translateX(3px) rotate(.6deg); } }
+@keyframes fx-ring { from { transform: none; opacity: .9; } to { transform: scale(2.5); opacity: 0; } }
+
+/* ---------- 6. The hero's four cards as a 3D phone film ---------- */
+.fx-phone { display: none; }
+.fx-phone-on .pings { display: none; }
+/* the film is wider than its column: its cards fly out to the sides. How far it may reach towards the text depends on the room there */
+.fx-phone-on .fx-phone { display: block; position: relative; aspect-ratio: 1; width: 140%; max-width: 720px; margin: -16% -22% -16% -18%; pointer-events: none; }
+@media (min-width: 1360px) {
+  .fx-phone-on .fx-phone { width: 172%; margin: -24% -10% -24% -62%; }
+}
+.fx-phone img, .fx-phone canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fx-phone canvas { opacity: 0; }
+.fx-phone.is-live canvas { opacity: 1; }
+.fx-phone.is-live img { visibility: hidden; }
+/* ---------- 7. The exclusivity film ---------- */
+.fx-map { display: none; }
+.fx-map-on .fx-side { min-width: 0; }
+.fx-map-on .fx-map { display: block; position: relative; aspect-ratio: 4 / 3; margin: -9% -6% 0 -14%; pointer-events: none; }
+.fx-map img, .fx-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fx-map canvas { opacity: 0; }
+.fx-map.is-live canvas { opacity: 1; }
+.fx-map.is-live img { visibility: hidden; }
+
+/* ---------- 8. The living aurora ---------- */
+.fx-aurora { display: none; }
+.fx-aurora-on .fx-aurora { display: block; position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+/* it takes the place of the hero's four blurred clouds and of the first part's tinted background */
+.fx-aurora-on .blob, .fx-aurora-on .stage::after { display: none; }
+.fx-aurora-on .sec--tint { background: none; }
+
+/* ---------- 9. The visitor as one point of light, at the corner of the header's button ---------- */
+/* the points of light in 9 and 10 are plain filled circles. A small circle with a gradient and a border held the scroll
+   for 0.17s the first time it came on screen, on a slower graphics card. */
+.fx-you { display: none; }
+.fx-you-on .fx-you { display: block; position: fixed; z-index: 11; width: 14px; height: 14px; border-radius: 50%; background: #fff; opacity: 0; pointer-events: none; transition: opacity .3s; will-change: transform, opacity; }
+.fx-you.is-here { opacity: 1; }
+.fx-you.is-here.is-away, .fx-you.is-here.is-gone { opacity: 0; }
+.fx-you::before, .fx-you::after { content: ""; position: absolute; border-radius: 50%; }
+.fx-you::before { inset: 0; background: rgba(255, 61, 154, .5); opacity: 0; will-change: transform, opacity; }
+.fx-you::after { inset: 2px; background: var(--sky); }
+.fx-you.is-here::before { animation: fx-ping 2.8s ease-out 1.4s infinite; }
+@keyframes fx-ping { from { transform: none; opacity: .8; } 60%, to { transform: scale(3); opacity: 0; } }
+
+/* ---------- 10. The light leaves the rail and lands in the demo form's phone field ---------- */
+/* it waits off screen until it is used (see js/fx.js); its parts have their layers from the start, so nothing new is made in the middle of a scroll */
+.fx-drop { display: none; }
+.fx-drop-on .fx-drop { display: block; position: fixed; left: 0; top: 0; z-index: 9; width: 0; height: 0; transform: translate3d(-200px, -200px, 0); pointer-events: none; will-change: transform, opacity; }
+.fx-drop::before, .fx-drop::after, .fx-drop b, .fx-drop s { content: ""; position: absolute; border-radius: 50%; }
+.fx-drop::before { width: 44px; height: 44px; margin: -22px; background: rgba(138, 92, 255, .2); }
+.fx-drop s { width: 16px; height: 16px; margin: -8px; background: #fff; }
+.fx-drop::after { width: 10px; height: 10px; margin: -5px; background: var(--sky); }
+.fx-drop b { width: 44px; height: 44px; margin: -22px; border: 2px solid var(--pink); opacity: 0; will-change: transform, opacity; }
+/* landed: three rings go out, then the light is gone into the field, so it is never in the way of the number */
+.fx-drop.is-hit { animation: fx-leave .5s ease 1.5s forwards; }
+@keyframes fx-leave { to { opacity: 0; } }
+.fx-drop.is-hit b { animation: fx-ringout 1.1s ease-out; }
+.fx-drop.is-hit b:nth-child(2) { animation-delay: .18s; }
+.fx-drop.is-hit b:nth-child(3) { animation-delay: .36s; }
+@keyframes fx-ringout { from { transform: scale(.3); opacity: .9; } to { transform: scale(2.8); opacity: 0; } }
+
+/* ---------- 11. Day 1 leaves the board and lands on the booking form's top edge ---------- */
+.fx-tab, .fx-fly { display: none; }
+.fx-day1-on .final .form, .fx-slot-on .final .form { position: relative; }
+.fx-day1-on .fx-tab, .fx-day1-on .fx-fly { display: grid; place-items: center; position: absolute; border-radius: 24%; background: var(--blue); border: 2px solid #fff; color: #fff; font: 700 17px/1 var(--head); pointer-events: none; }
+.fx-day1-on .fx-tab { z-index: 3; top: -20px; right: 26px; width: 42px; height: 42px; transform: rotate(8deg); opacity: 0; }
+.fx-tab.is-in { opacity: 1; animation: fx-land .5s var(--ease); }
+@keyframes fx-land { from { transform: rotate(8deg) scale(1.3); } }
+.fx-day1-on .fx-fly { z-index: 8; }
+.fx-board i.is-gone b { visibility: hidden; }
+.fx-board i.is-gone::after { content: ""; position: absolute; inset: 0; border-radius: 24%; border: 1.5px dashed #b4bcf0; }
+
+/* ---------- 12. The booking form folds into one slot in a week ---------- */
+.fx-slot { display: none; }
+.fx-slot-on .form.is-booked > .fx-fold { transform-origin: 50% 0; animation: fx-fold .34s var(--ease) calc(var(--i) * 55ms) forwards; }
+@keyframes fx-fold { to { transform: perspective(700px) rotateX(-84deg) translateY(-14px); opacity: 0; visibility: hidden; } }
+.fx-slot-on .form.is-booked > .status { position: relative; z-index: 2; }
+.fx-slot-on .fx-slot { display: block; position: absolute; inset: 0; z-index: 1; padding: 32px; pointer-events: none; }
+.fx-slot__grid { position: relative; height: 100%; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(var(--rows), 1fr); border: solid rgba(20, 18, 43, .16); border-width: 1px 0 0 1px; opacity: 0; animation: fx-show .5s ease .4s forwards; }
+.fx-slot__grid i { border: solid rgba(20, 18, 43, .16); border-width: 0 1px 1px 0; }
+@keyframes fx-show { to { opacity: 1; } }
+.fx-slot__pill { position: absolute; left: 20%; width: 60%; top: calc(100% / var(--rows) * var(--at)); height: calc(100% / var(--rows)); padding: 6px; opacity: 0; animation: fx-book 1s cubic-bezier(.4, 0, .3, 1) .8s forwards; }
+/* the slot's box, the colour that sweeps over it, and the name on top */
+.fx-slot__pill::before, .fx-slot__pill::after { content: ""; position: absolute; inset: 6px; border-radius: 14px; }
+.fx-slot__pill::before { border: 1.5px solid var(--ink); background: #fff; }
+.fx-slot__pill::after { background: var(--grad); clip-path: inset(0 100% 0 0); animation: fx-sweep .6s var(--ease) 1.8s forwards; }
+.fx-slot__pill span { position: absolute; z-index: 1; left: 20px; right: 20px; top: 50%; margin-top: -.6em; color: var(--ink); font: 700 16px/1.2 var(--head); text-align: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; animation: fx-ink .4s ease 1.95s forwards; }
+@keyframes fx-book { 0% { transform: translateY(-170%) scale(.7); opacity: 0; } 25% { transform: translateY(-170%) scale(1); opacity: 1; } 68% { transform: translateY(7%); opacity: 1; } 84% { transform: translateY(-3%); opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes fx-sweep { to { clip-path: inset(0); } }
+@keyframes fx-ink { to { color: #fff; } }
+
+@media (max-width: 900px) {
+  .fx-phone-on .fx-phone { width: min(112%, 520px); margin: -10% 0 -8%; left: 50%; translate: -50% 0; }
+  .fx-map-on .fx-map { margin: -4% -6% 0; }
+}
+
+@media (max-width: 700px) {
+  .fx-flood .excl { padding: 84px var(--pad) 72px; }
+  .fx-board-on .fx-board { grid-template-columns: repeat(10, 1fr); gap: 4px; margin-top: 26px; }
+  .fx-trip .fx-trip__pin .head { margin-bottom: 20px; }
+  .fx-trip .fx-rail { height: 34px; margin: 0 17px 22px; }
+  .fx-rail::before { top: 16px; }
+  .fx-rail__fill { top: 15px; }
+  .fx-rail__n { width: 34px; height: 34px; margin-left: -17px; font-size: 13px; }
+  .fx-rail__dot { top: 17px; }
+  .fx-call-on .fx-call { margin-top: 24px; gap: 10px; padding: 12px; }
+  .fx-call__av { width: 40px; height: 40px; }
+  .fx-day1-on .fx-tab { right: 18px; width: 38px; height: 38px; font-size: 15px; }
+  .fx-slot-on .fx-slot { padding: 22px; }
+  .fx-slot__pill { left: 10%; width: 80%; }
+}
