@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Style 3 · Editorial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Design sample only. Pastel blue and pink, fine serif, slow orbiting motion. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --ink: #16152e; --muted: #5f5e78; --blue: #2f6bff; --sky: #cfe6ff; --pink: #ff5aa5; --rose: #ffd3e6; --lilac: #e3d8ff; --line: rgba(22, 21, 46, .16); }
+body { font-family: Inter, system-ui, sans-serif; color: var(--ink); background: #fffaf7; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+
+.stage { min-height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 2.6vh 3vw; border-bottom: 1px solid var(--line); }
+.mark { font: 400 clamp(20px, 1.9vw, 28px) 'Instrument Serif', serif; letter-spacing: -0.01em; }
+.links { display: flex; gap: 2.6vw; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; }
+.cta { border: 1px solid var(--ink); font-size: 14px; font-weight: 500; padding: 11px 20px; border-radius: 999px; }
+
+.hero { flex: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 3vw; align-items: center; padding: 3vh 3vw; }
+.tag { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 400 clamp(48px, 8.2vw, 130px)/.94 'Instrument Serif', serif; letter-spacing: -0.03em; margin-top: 2.2vh; }
+.em { position: relative; font-style: italic; color: var(--pink); white-space: nowrap; }
+.em svg { position: absolute; left: -2%; bottom: -.12em; width: 104%; height: .28em; overflow: visible; }
+.em path { fill: none; stroke: var(--blue); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 420; animation: draw 4s ease-in-out infinite; }
+@keyframes draw { 0% { stroke-dashoffset: 420; } 45%, 80% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -420; } }
+.offer { margin-top: 3vh; font: 400 clamp(24px, 2.9vw, 44px)/1.1 'Instrument Serif', serif; }
+.offer i { background: var(--sky); padding: 0 .22em; border-radius: .2em; }
+.row { margin-top: 3vh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3vw; align-items: end; border-top: 1px solid var(--line); padding-top: 2.6vh; }
+.sub { font-size: clamp(15px, 1.2vw, 18px); line-height: 1.6; color: var(--muted); }
+.zip { display: flex; align-items: center; border-bottom: 1.5px solid var(--ink); padding-bottom: 10px; }
+.zip span { flex: 1; font: 400 clamp(20px, 1.9vw, 28px) 'Instrument Serif', serif; color: var(--muted); }
+.go { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: var(--blue); color: #fff; font-size: 22px; animation: nudge 2s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateX(8px) scale(1.06); background: var(--pink); } }
+
+.panel { position: relative; aspect-ratio: 4 / 5; max-height: 72vh; justify-self: end; width: 100%; border-radius: 40px; overflow: hidden; background: linear-gradient(135deg, var(--sky), var(--lilac), var(--rose), var(--sky)) 0 0 / 300% 300%; animation: wash 8s ease-in-out infinite alternate; display: grid; place-items: center; }
+@keyframes wash { to { background-position: 100% 100%; } }
+.orbit { position: absolute; border-radius: 50%; border: 1.5px dashed rgba(22, 21, 46, .35); animation: turn 16s linear infinite; }
+.orbit--a { width: 46%; aspect-ratio: 1; }
+.orbit--b { width: 74%; aspect-ratio: 1; animation-duration: 8s; animation-direction: reverse; }
+.orbit--c { width: 104%; aspect-ratio: 1; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.pill { position: absolute; left: 50%; top: 0; translate: -50% -50%; background: #fff; border-radius: 999px; padding: 9px 18px; font-size: 14px; font-weight: 500; white-space: nowrap; box-shadow: 0 10px 24px -12px rgba(22, 21, 46, .5); animation: turn 16s linear infinite reverse; }
+.orbit--b .pill { animation-duration: 8s; animation-direction: normal; }
+.pill--low { top: 100%; }
+.pill--pink { background: var(--pink); color: #fff; }
+.pill--blue { background: var(--blue); color: #fff; }
+.core { position: relative; width: 30%; aspect-ratio: 1; border-radius: 50%; background: #fff; display: grid; place-items: center; text-align: center; font: 400 clamp(18px, 1.8vw, 28px)/1 'Instrument Serif', serif; animation: breathe 4s ease-in-out infinite; }
+.core i { color: var(--pink); }
+@keyframes breathe { 50% { transform: scale(1.1); box-shadow: 0 0 0 18px rgba(255, 255, 255, .35); } }
+.spark { position: absolute; color: #fff; font-size: 30px; animation: twinkle 2s ease-in-out infinite; }
+.spark:nth-of-type(1) { left: 12%; top: 10%; }
+.spark:nth-of-type(2) { right: 12%; top: 22%; animation-delay: -.7s; font-size: 20px; }
+.spark:nth-of-type(3) { left: 18%; bottom: 12%; animation-delay: -1.3s; font-size: 24px; }
+@keyframes twinkle { 50% { transform: scale(.3) rotate(90deg); opacity: .3; } }
+
+.marq { overflow: hidden; border-block: 1px solid var(--line); }
+.marq div { display: flex; width: max-content; animation: run 16s linear infinite; }
+.marq span { font: 400 clamp(26px, 3vw, 46px)/1 'Instrument Serif', serif; padding: 2vh 1.6vw; white-space: nowrap; }
+.marq span:nth-child(4n+1) { font-style: italic; }
+.marq span:nth-child(even) { color: var(--pink); font-size: clamp(16px, 1.6vw, 24px); align-self: center; }
+@keyframes run { to { transform: translateX(-50%); } }
+
+.notes { display: grid; grid-template-columns: repeat(3, 1fr); padding: 70px 3vw 90px; }
+.note { padding: 0 34px; border-left: 1px solid var(--line); }
+.note:first-child { padding-left: 0; border: 0; }
+.note em { font: italic 400 64px/1 'Instrument Serif', serif; color: var(--blue); }
+.note:nth-child(2) em { color: var(--pink); }
+.note h3 { font: 400 34px/1.05 'Instrument Serif', serif; margin: 16px 0 10px; }
+.note p { color: var(--muted); line-height: 1.6; font-size: 16px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <header class="nav">
+    <a class="mark" href="#">Aesthetic Edge Marketing</a>
+    <nav class="links"><a href="#">How it works</a><a href="#">Live demo</a><a href="#">Exclusivity</a><a href="#">FAQ</a></nav>
+    <a class="cta" href="#">Check my area</a>
+  </header>
+  <section class="hero">
+    <div>
+      <p class="tag">Med spa growth · One clinic per area</p>
+      <h1>We’re here to <span class="em">double<svg viewBox="0 0 400 30" preserveAspectRatio="none"><path d="M4 20 C 80 2, 150 30, 210 14 S 340 4, 396 18"/></svg></span><br>your revenue.</h1>
+      <p class="offer">Full service. <i>First 30&nbsp;days free.</i></p>
+      <div class="row">
+        <p class="sub">We run your ads, call every lead within minutes, and book patients straight into your calendar.</p>
+        <div class="zip"><span>Your ZIP code</span><a class="go" href="#">→</a></div>
+      </div>
+    </div>
+    <div class="panel">
+      <b class="spark">✦</b><b class="spark">✦</b><b class="spark">✦</b>
+      <div class="orbit orbit--c"><span class="pill">Ads built for you</span><span class="pill pill--low pill--blue">Booked patients</span></div>
+      <div class="orbit orbit--b"><span class="pill pill--pink">AI call in minutes</span><span class="pill pill--low">Live team</span></div>
+      <div class="orbit orbit--a"></div>
+      <div class="core"><span>30 days<br><i>free</i></span></div>
+    </div>
+  </section>
+  <div class="marq"><div>
+    <span>Ads built for your clinic</span><span>✦</span><span>Every lead called in minutes</span><span>✦</span><span>Patients in your calendar</span><span>✦</span><span>One clinic per area</span><span>✦</span>
+    <span>Ads built for your clinic</span><span>✦</span><span>Every lead called in minutes</span><span>✦</span><span>Patients in your calendar</span><span>✦</span><span>One clinic per area</span><span>✦</span>
+  </div></div>
+</div>
+<section class="notes">
+  <div class="note"><em>01</em><h3>Ads built for your clinic</h3><p>Your photos, your brand, your offers. Fresh creative every month.</p></div>
+  <div class="note"><em>02</em><h3>Every lead called, fast</h3><p>AI calls within minutes, 24/7. A live team takes over when she wants a person.</p></div>
+  <div class="note"><em>03</em><h3>Patients in your calendar</h3><p>Booked, with a small fee paid by the patient and reminders so she shows up.</p></div>
+</section>
+</body>
+</html>

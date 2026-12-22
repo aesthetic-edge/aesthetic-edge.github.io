@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Style 4 · Neon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Design sample only. Dark stage, neon pink and electric blue, big type that runs. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #080920; --pink: #ff3ea5; --blue: #3a7bff; --cyan: #3ad6ff; --text: #eef0ff; --muted: #a9acd6; }
+body { font-family: Inter, system-ui, sans-serif; color: var(--text); background: var(--bg); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+
+.stage { position: relative; min-height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+.glow { position: absolute; border-radius: 50%; filter: blur(90px); animation: pulse 4s ease-in-out infinite alternate; }
+.glow--a { width: 44vw; height: 44vw; background: var(--pink); right: -12vw; top: -18vw; opacity: .5; }
+.glow--b { width: 40vw; height: 40vw; background: var(--blue); left: -14vw; bottom: -14vw; opacity: .55; animation-delay: -2s; }
+@keyframes pulse { to { transform: scale(1.25); opacity: .32; } }
+.floor { position: absolute; left: -50%; right: -50%; bottom: -8vh; height: 36vh; transform: perspective(60vh) rotateX(64deg); transform-origin: 50% 0; background: linear-gradient(rgba(58, 214, 255, .5) 2px, transparent 2px) 0 0 / 100% 8vh, linear-gradient(90deg, rgba(255, 62, 165, .45) 2px, transparent 2px) 0 0 / 8vh 100%; -webkit-mask-image: linear-gradient(transparent, #000 55%); mask-image: linear-gradient(transparent, #000 55%); animation: floor 2s linear infinite; }
+@keyframes floor { to { background-position: 0 8vh, 0 0; } }
+
+.ghost { position: absolute; left: 0; right: 0; overflow: hidden; pointer-events: none; }
+.ghost div { display: flex; width: max-content; }
+.ghost span { font: 800 clamp(70px, 13vw, 200px)/1 Sora, sans-serif; letter-spacing: -0.04em; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1.5px rgba(238, 240, 255, .13); padding-right: 4vw; white-space: nowrap; }
+.ghost--a { top: 11vh; }
+.ghost--a div { animation: run 16s linear infinite; }
+.ghost--b { top: 39vh; }
+.ghost--b div { animation: run 16s linear infinite reverse; }
+.ghost--b span { -webkit-text-stroke-color: rgba(255, 62, 165, .28); }
+@keyframes run { to { transform: translateX(-50%); } }
+
+.nav { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 2.6vh 3vw; }
+.mark { font: 800 clamp(16px, 1.5vw, 22px) Sora, sans-serif; letter-spacing: -0.01em; background: linear-gradient(100deg, #fff 0 42%, var(--cyan) 47%, var(--pink) 53%, #fff 58% 100%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: holo 4s linear infinite; }
+@keyframes holo { to { background-position: 100% 0; } }
+.links { display: flex; gap: 2.4vw; font-size: 15px; color: var(--muted); }
+.cta { border: 1.5px solid var(--pink); color: #fff; font-weight: 600; font-size: 15px; padding: 11px 20px; border-radius: 999px; box-shadow: 0 0 22px -4px var(--pink), inset 0 0 14px -6px var(--pink); }
+
+.hero { position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 3vw; align-items: center; padding: 1vh 3vw 6vh; }
+.tag { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); }
+.tag::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); animation: blink 1s steps(2, jump-none) infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+h1 { font: 800 clamp(44px, 6.5vw, 104px)/1 Sora, sans-serif; letter-spacing: -0.045em; margin-top: 2.4vh; }
+.neon { color: var(--pink); text-shadow: 0 0 18px rgba(255, 62, 165, .9), 0 0 60px rgba(255, 62, 165, .6); animation: flick 4s linear infinite; }
+@keyframes flick { 0%, 6%, 9%, 52%, 55%, 100% { opacity: 1; } 7%, 53% { opacity: .35; } }
+.grad { background: linear-gradient(90deg, var(--cyan), var(--blue), var(--pink), var(--cyan)) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: flow 4s linear infinite; }
+@keyframes flow { to { background-position: 200% 0; } }
+.offer { margin-top: 3vh; font: 700 clamp(20px, 2.3vw, 36px)/1.15 Sora, sans-serif; letter-spacing: -0.02em; }
+.offer b { color: var(--bg); background: var(--cyan); padding: 0 .3em; border-radius: .22em; box-shadow: 0 0 26px -2px var(--cyan); }
+.sub { margin-top: 2.2vh; font-size: clamp(16px, 1.3vw, 20px); line-height: 1.55; color: var(--muted); max-width: 33em; }
+.zip { position: relative; margin-top: 3.4vh; display: flex; max-width: 570px; border-radius: 999px; padding: 2px; background: linear-gradient(90deg, var(--cyan), var(--pink), var(--blue), var(--cyan)) 0 0 / 200% 100%; animation: flow 2s linear infinite; box-shadow: 0 0 34px -8px var(--pink); }
+.zip div { flex: 1; display: flex; align-items: center; background: #0d0f2e; border-radius: 999px; padding: 6px; }
+.zip span { flex: 1; padding: 0 20px; color: var(--muted); }
+.btn { background: var(--pink); color: #fff; font-weight: 600; padding: 15px 24px; border-radius: 999px; white-space: nowrap; animation: beat 1s ease-in-out infinite; }
+@keyframes beat { 50% { box-shadow: 0 0 0 10px rgba(255, 62, 165, .18), 0 0 30px var(--pink); } }
+
+.radar { position: relative; justify-self: center; width: min(100%, 52vh); aspect-ratio: 1; border-radius: 50%; border: 1.5px solid rgba(58, 214, 255, .5); background: radial-gradient(circle, rgba(58, 123, 255, .28), transparent 68%), repeating-radial-gradient(circle, transparent 0 15.5%, rgba(58, 214, 255, .28) 15.5% 16%); box-shadow: 0 0 60px -14px var(--cyan); display: grid; place-items: center; }
+.sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 74%, rgba(255, 62, 165, .75) 100%); animation: spin 4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.you { position: relative; display: grid; place-items: center; text-align: center; width: 36%; aspect-ratio: 1; border-radius: 50%; background: var(--pink); font: 800 clamp(13px, 1.3vw, 19px)/1.1 Sora, sans-serif; box-shadow: 0 0 40px var(--pink); animation: beat 2s ease-in-out infinite; }
+.blip { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 14px var(--cyan); animation: ping 2s ease-out infinite; }
+.blip:nth-of-type(1) { left: 20%; top: 26%; }
+.blip:nth-of-type(2) { right: 16%; top: 40%; animation-delay: -.7s; }
+.blip:nth-of-type(3) { left: 32%; bottom: 14%; animation-delay: -1.3s; }
+@keyframes ping { 0% { transform: scale(.4); opacity: 1; } 100% { transform: scale(2.6); opacity: 0; } }
+.radar small { position: absolute; bottom: -9%; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); white-space: nowrap; }
+
+.facts { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 64px 3vw 84px; background: #060716; }
+.fact { border: 1px solid rgba(238, 240, 255, .14); border-radius: 24px; padding: 28px; background: linear-gradient(160deg, rgba(58, 123, 255, .16), rgba(255, 62, 165, .08)); }
+.fact b { display: block; font: 800 42px/1.1 Sora, sans-serif; letter-spacing: -0.03em; }
+.fact:nth-child(odd) b { color: var(--cyan); }
+.fact:nth-child(even) b { color: var(--pink); }
+.fact span { display: block; margin-top: 8px; color: var(--muted); font-size: 15px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <i class="glow glow--a"></i><i class="glow glow--b"></i><i class="floor"></i>
+  <div class="ghost ghost--a"><div><span>Ads · Calls · Bookings ·</span><span>Ads · Calls · Bookings ·</span><span>Ads · Calls · Bookings ·</span><span>Ads · Calls · Bookings ·</span></div></div>
+  <div class="ghost ghost--b"><div><span>Booked patients · 24/7 ·</span><span>Booked patients · 24/7 ·</span><span>Booked patients · 24/7 ·</span><span>Booked patients · 24/7 ·</span></div></div>
+  <header class="nav">
+    <a class="mark" href="#">Aesthetic Edge Marketing</a>
+    <nav class="links"><a href="#">How it works</a><a href="#">Live demo</a><a href="#">Exclusivity</a><a href="#">FAQ</a></nav>
+    <a class="cta" href="#">Check my area</a>
+  </header>
+  <section class="hero">
+    <div>
+      <p class="tag">Med spa growth · One clinic per area</p>
+      <h1>We’re here to<br><span class="neon">double</span> your<br><span class="grad">revenue.</span></h1>
+      <p class="offer">Full service. <b>First 30&nbsp;days free.</b></p>
+      <p class="sub">We run your ads, call every lead within minutes, and book patients straight into your calendar.</p>
+      <div class="zip"><div><span>Your ZIP code</span><a class="btn" href="#">Check if your area is open →</a></div></div>
+    </div>
+    <div class="radar">
+      <i class="sweep"></i><i class="blip"></i><i class="blip"></i><i class="blip"></i>
+      <div class="you">Your<br>clinic</div>
+      <small>One clinic per area</small>
+    </div>
+  </section>
+</div>
+<section class="facts">
+  <div class="fact"><b>Minutes</b><span>From lead to first call</span></div>
+  <div class="fact"><b>24/7</b><span>Nights and weekends too</span></div>
+  <div class="fact"><b>1 clinic</b><span>Per area</span></div>
+  <div class="fact"><b>30 days</b><span>Free, no card</span></div>
+</section>
+</body>
+</html>

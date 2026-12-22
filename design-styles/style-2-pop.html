@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Style 2 · Pop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500..900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Design sample only. Flat bright colour, thick outlines, stickers and running strips. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --ink: #0d0d12; --blue: #2a3cff; --sky: #9fd4ff; --pink: #ff3d9a; --rose: #ffd0e6; --sun: #ffe14d; --line: 3px solid var(--ink); }
+body { font-family: 'DM Sans', system-ui, sans-serif; color: var(--ink); background: #fff; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+
+.stage { position: relative; min-height: 100vh; overflow: hidden; display: flex; flex-direction: column; background: var(--blue); }
+.nav { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; padding: 2vh 3vw; background: #fff; border-bottom: var(--line); }
+.mark { font: 800 clamp(14px, 1.25vw, 19px) Unbounded, sans-serif; letter-spacing: -0.02em; }
+.links { display: flex; gap: 2.2vw; font-weight: 700; font-size: 15px; }
+.cta { background: var(--pink); border: var(--line); box-shadow: 4px 4px 0 var(--ink); font-weight: 700; font-size: 15px; padding: 11px 20px; border-radius: 999px; }
+
+.hero { position: relative; z-index: 2; flex: 1; padding: 4vh 3vw 19vh; color: #fff; }
+.tag { display: inline-block; background: #fff; color: var(--ink); border: var(--line); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; padding: 7px 14px; border-radius: 999px; transform: rotate(-2deg); }
+h1 { font: 800 clamp(40px, 6.4vw, 100px)/1.02 Unbounded, sans-serif; letter-spacing: -0.045em; text-transform: uppercase; margin-top: 3vh; }
+.box { display: inline-block; background: var(--pink); color: var(--ink); border: var(--line); box-shadow: 8px 8px 0 var(--ink); padding: 0 .16em .04em; border-radius: .14em; transform-origin: 50% 60%; animation: wig 2s ease-in-out infinite; }
+@keyframes wig { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(2.5deg) scale(1.04); } }
+.offer { display: inline-block; margin-top: 3.4vh; background: #fff; color: var(--ink); border: var(--line); box-shadow: 6px 6px 0 var(--ink); font: 700 clamp(18px, 2vw, 30px) Unbounded, sans-serif; letter-spacing: -0.03em; padding: 12px 20px; border-radius: 16px; }
+.offer b { background: var(--sun); padding: 0 6px; }
+.sub { margin-top: 2.6vh; font-size: clamp(16px, 1.4vw, 22px); line-height: 1.45; font-weight: 500; max-width: 31em; }
+.zip { margin-top: 3vh; display: flex; max-width: 580px; background: #fff; border: var(--line); box-shadow: 8px 8px 0 var(--ink); border-radius: 18px; padding: 6px; color: var(--ink); }
+.zip span { flex: 1; align-self: center; padding: 0 18px; font-weight: 500; color: #6b6b78; }
+.btn { background: var(--sun); border: var(--line); border-radius: 12px; font-weight: 700; padding: 14px 20px; white-space: nowrap; animation: push 1s steps(2, jump-none) infinite; }
+@keyframes push { 50% { transform: translate(2px, 2px); } }
+
+/* things that move */
+.burst { position: absolute; z-index: 2; right: 5vw; top: 15vh; width: 17vw; aspect-ratio: 1; display: grid; place-items: center; }
+.burst i { position: absolute; inset: 0; background: var(--sun); clip-path: polygon(50% 0, 59% 12%, 72% 4%, 76% 18%, 91% 15%, 88% 30%, 100% 36%, 91% 48%, 100% 60%, 87% 66%, 90% 82%, 75% 81%, 70% 96%, 58% 87%, 48% 100%, 40% 87%, 27% 95%, 24% 80%, 9% 81%, 13% 66%, 0 58%, 10% 47%, 0 35%, 13% 30%, 10% 14%, 25% 18%, 30% 4%, 42% 12%); animation: spin 8s linear infinite; }
+.burst p { position: relative; color: var(--ink); font: 800 clamp(14px, 1.75vw, 28px)/1.05 Unbounded, sans-serif; text-align: center; text-transform: uppercase; letter-spacing: -0.04em; transform: rotate(-10deg); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.dot { position: absolute; z-index: 1; border-radius: 50%; border: var(--line); }
+.dot--a { width: 9vw; height: 9vw; background: var(--pink); right: 25vw; bottom: 21vh; animation: hop 1s cubic-bezier(.3, 0, .7, 1) infinite alternate; }
+.dot--b { width: 4.6vw; height: 4.6vw; background: var(--sky); right: 9vw; bottom: 25vh; animation: hop 1s cubic-bezier(.3, 0, .7, 1) -.5s infinite alternate; }
+@keyframes hop { to { transform: translateY(-9vh); } }
+.star { position: absolute; z-index: 1; right: 4vw; top: 53vh; width: 5vw; aspect-ratio: 1; background: #fff; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: spin 4s linear infinite; }
+.zig { position: absolute; z-index: 1; right: 14vw; bottom: 43vh; width: 16vw; animation: slide 2s ease-in-out infinite alternate; }
+.zig path { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes slide { to { transform: translateX(-4vw) rotate(-6deg); } }
+
+.strip { position: absolute; z-index: 3; left: -4vw; right: -4vw; overflow: hidden; border-block: var(--line); }
+.strip div { display: flex; width: max-content; }
+.strip span { font: 800 clamp(16px, 1.7vw, 26px) Unbounded, sans-serif; text-transform: uppercase; letter-spacing: -0.02em; padding: 1.5vh 1.2vw; white-space: nowrap; }
+.strip--a { bottom: 8.5vh; background: var(--pink); transform: rotate(-2.4deg); }
+.strip--a div { animation: run 8s linear infinite; }
+.strip--b { bottom: .6vh; background: var(--sky); transform: rotate(1.2deg); z-index: 2; }
+.strip--b div { animation: run 8s linear infinite reverse; }
+@keyframes run { to { transform: translateX(-50%); } }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; padding: 80px 3vw 90px; background: #fff; }
+.card { border: var(--line); border-radius: 24px; padding: 30px; box-shadow: 9px 9px 0 var(--ink); }
+.card:nth-child(1) { background: var(--rose); transform: rotate(-1.4deg); }
+.card:nth-child(2) { background: var(--sky); transform: rotate(1deg); }
+.card:nth-child(3) { background: #fff; transform: rotate(-.6deg); }
+.card i { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: #fff; font: 800 20px Unbounded, sans-serif; font-style: normal; }
+.card h3 { font: 800 24px/1.15 Unbounded, sans-serif; letter-spacing: -0.035em; margin: 20px 0 10px; }
+.card p { font-size: 17px; line-height: 1.45; font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <header class="nav">
+    <a class="mark" href="#">AESTHETIC EDGE MARKETING</a>
+    <nav class="links"><a href="#">How it works</a><a href="#">Live demo</a><a href="#">Exclusivity</a><a href="#">FAQ</a></nav>
+    <a class="cta" href="#">Check my area</a>
+  </header>
+  <section class="hero">
+    <p class="tag">Med spa growth · One clinic per area</p>
+    <h1>We’re here to<br><span class="box">double</span> your<br>revenue.</h1>
+    <p class="offer">Full service. <b>First 30&nbsp;days free.</b></p>
+    <p class="sub">We run your ads, call every lead within minutes, and book patients straight into your calendar.</p>
+    <div class="zip"><span>Your ZIP code</span><a class="btn" href="#">Check if your area is open →</a></div>
+  </section>
+  <div class="burst"><i></i><p>30 days<br>free</p></div>
+  <i class="dot dot--a"></i><i class="dot dot--b"></i><i class="star"></i>
+  <svg class="zig" viewBox="0 0 220 50"><path d="M5 40 L35 10 L65 40 L95 10 L125 40 L155 10 L185 40 L215 10"/></svg>
+  <div class="strip strip--a"><div>
+    <span>Ads built for you</span><span>★</span><span>Called in minutes</span><span>★</span><span>Booked patients</span><span>★</span><span>One clinic per area</span><span>★</span><span>Ads built for you</span><span>★</span><span>Called in minutes</span><span>★</span><span>Booked patients</span><span>★</span><span>One clinic per area</span><span>★</span>
+    <span>Ads built for you</span><span>★</span><span>Called in minutes</span><span>★</span><span>Booked patients</span><span>★</span><span>One clinic per area</span><span>★</span><span>Ads built for you</span><span>★</span><span>Called in minutes</span><span>★</span><span>Booked patients</span><span>★</span><span>One clinic per area</span><span>★</span>
+  </div></div>
+  <div class="strip strip--b"><div>
+    <span>30 days free</span><span>●</span><span>No card</span><span>●</span><span>No contract</span><span>●</span><span>24/7</span><span>●</span><span>30 days free</span><span>●</span><span>No card</span><span>●</span><span>No contract</span><span>●</span><span>24/7</span><span>●</span><span>30 days free</span><span>●</span><span>No card</span><span>●</span><span>No contract</span><span>●</span><span>24/7</span><span>●</span>
+    <span>30 days free</span><span>●</span><span>No card</span><span>●</span><span>No contract</span><span>●</span><span>24/7</span><span>●</span><span>30 days free</span><span>●</span><span>No card</span><span>●</span><span>No contract</span><span>●</span><span>24/7</span><span>●</span><span>30 days free</span><span>●</span><span>No card</span><span>●</span><span>No contract</span><span>●</span><span>24/7</span><span>●</span>
+  </div></div>
+</div>
+<section class="cards">
+  <div class="card"><i>1</i><h3>Ads built for your clinic</h3><p>Your photos, your brand, your offers. Fresh creative every month.</p></div>
+  <div class="card"><i>2</i><h3>Every lead called, fast</h3><p>AI calls within minutes, 24/7. A live team takes over when she wants a person.</p></div>
+  <div class="card"><i>3</i><h3>Patients in your calendar</h3><p>Booked, with a small fee paid by the patient and reminders so she shows up.</p></div>
+</section>
+</body>
+</html>
