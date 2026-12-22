@@ -16,7 +16,7 @@
   --on-dark-2: #a9c4b5;
   --dark-line: rgba(255, 255, 255, 0.12);
 
-  --head: 'Bricolage Grotesque', system-ui, sans-serif;
+  --head: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
   --nav: 76px;

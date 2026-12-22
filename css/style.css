@@ -1,11 +1,11 @@
 /* Aesthetic Edge Marketing. Look follows reference/mockup.html. */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-padding-top: calc(var(--nav) + 16px); interpolate-size: allow-keywords; -webkit-text-size-adjust: 100%; }
-body { font-family: var(--body); color: var(--text); background: var(--white); font-size: 18px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-h1, h2, h3 { font-family: var(--head); color: var(--ink); letter-spacing: -0.02em; line-height: 1.05; text-wrap: balance; }
+body { font-family: var(--body); color: var(--text); background: var(--white); font-size: 18px; line-height: 1.6; -webkit-font-smoothing: antialiased; font-variant-numeric: lining-nums; }
+h1, h2, h3 { font-family: var(--head); color: var(--ink); letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance; }
 h1 { font-size: clamp(44px, 5.8vw, 84px); font-weight: 800; }
-h2 { font-size: clamp(38px, 4.6vw, 56px); font-weight: 700; margin: 18px 0; }
-h3 { font-size: 24px; font-weight: 700; line-height: 1.2; }
+h2 { font-size: clamp(36px, 4.4vw, 56px); font-weight: 600; margin: 18px 0; }
+h3 { font-size: 24px; font-weight: 600; line-height: 1.2; letter-spacing: -0.005em; }
 p, li, dd, td { text-wrap: pretty; }
 .card p, .consent span, .consent-note { text-wrap: balance; }
 ul, ol { list-style: none; }
@@ -58,18 +58,22 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 /* ---------- Nav ---------- */
 .nav { position: sticky; top: 0; z-index: 10; background: rgba(255, 255, 255, .92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); transition: box-shadow .15s; }
 .nav.is-stuck { box-shadow: 0 6px 24px rgba(0, 0, 0, .05); }
-.nav__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--nav); }
-.logo { display: flex; align-items: center; gap: 10px; font-family: var(--head); font-weight: 700; font-size: 20px; color: var(--ink); text-decoration: none; white-space: nowrap; }
-.logo__mark { width: 36px; height: 36px; border-radius: 50%; background: var(--deep); color: var(--glow); display: grid; place-items: center; font-size: 15px; }
+.nav__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--nav); max-width: none; padding: 0 28px; }
+.logo { display: block; font-family: var(--head); font-weight: 700; font-size: 22px; letter-spacing: -0.005em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+/* the name is black; a band of light crosses it from right to left */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .logo--holo { background: linear-gradient(100deg, var(--ink) 0 43%, #18b9ff 47%, #9b6bff 50%, #2fe57f 53%, var(--ink) 57% 100%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: holo 4s linear infinite; }
+}
+@keyframes holo { to { background-position: 100% 0; } }
 .nav__links { display: flex; gap: 36px; font-size: 15px; font-weight: 500; }
 .nav__links a { text-decoration: none; padding: 8px 0; }
 .nav__links a:hover { text-decoration: underline; text-underline-offset: 5px; }
 
 /* ---------- Hero: type only on white. Headline across, then the offer and form on the left, the green lines on the right ---------- */
 .hero { padding: 72px 0 0; }
-.hero h1 { font-size: clamp(40px, 9.3vw, 132px); letter-spacing: -0.045em; line-height: .96; margin-top: 24px; text-wrap: wrap; }
+.hero h1 { font-size: clamp(38px, 8.6vw, 122px); font-weight: 700; letter-spacing: -0.03em; line-height: 1; margin-top: 24px; text-wrap: wrap; }
 .hero__row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); grid-template-areas: "offer sub" "form sub"; column-gap: 72px; margin-top: 40px; }
-.hero__offer { grid-area: offer; font: 700 clamp(26px, 3.4vw, 46px)/1.15 var(--head); letter-spacing: -0.02em; color: var(--ink); }
+.hero__offer { grid-area: offer; font: 600 clamp(25px, 3.2vw, 44px)/1.15 var(--head); font-variant-numeric: lining-nums; letter-spacing: -0.015em; color: var(--ink); }
 .hero__offer .hl { white-space: nowrap; }
 .hero__form { grid-area: form; }
 .hero__ask { margin-top: 30px; max-width: 580px; font-size: 19px; font-weight: 600; line-height: 1.4; color: var(--ink); text-wrap: balance; }
@@ -124,14 +128,14 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .lock__me svg { fill: currentColor; stroke: none; }
 
 .trial { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 48px 32px; text-align: center; }
-.trial__big { font-family: var(--head); font-weight: 800; font-size: clamp(64px, 9vw, 120px); line-height: 1; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 14px; }
+.trial__big { font-family: var(--head); font-weight: 700; font-size: clamp(64px, 9vw, 120px); line-height: 1; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 14px; }
 .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 28px; }
 .chips li { background: var(--glow-soft); color: var(--deep); font-size: 15px; font-weight: 600; padding: 8px 16px; border-radius: 999px; }
 
 /* ---------- FAQ ---------- */
 .faq { max-width: 860px; border-top: 1px solid var(--line); }
 .faq details { border-bottom: 1px solid var(--line); }
-.faq summary { display: flex; justify-content: space-between; gap: 20px; padding: 26px 0; cursor: pointer; list-style: none; font: 700 23px/1.2 var(--head); letter-spacing: -0.02em; color: var(--ink); }
+.faq summary { display: flex; justify-content: space-between; gap: 20px; padding: 26px 0; cursor: pointer; list-style: none; font: 700 23px/1.2 var(--head); font-variant-numeric: lining-nums; letter-spacing: -0.02em; color: var(--ink); }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--glow-soft); display: grid; place-items: center; color: var(--deep); font: 400 22px/1 var(--body); transition: background-color .15s; }
 .faq summary:hover::after { background: var(--glow); }
@@ -204,6 +208,8 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
   .head { margin-bottom: 36px; }
   .nav__links { display: none; }
   .btn--sm { padding: 10px 16px; font-size: 14px; }
+  .nav__in { padding: 0 var(--pad); }
+  .logo { font-size: 18px; }
   .hero { padding: 44px 0 0; }
   .hero h1 { margin-top: 18px; }
   .facts { margin-top: 52px; }
