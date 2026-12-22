@@ -78,12 +78,7 @@ leadForm?.addEventListener('submit', (e) => {
   const filled = (v) => v.trim() !== '';
   const checks = [
     ['clinic', filled, 'Add your clinic name.'],
-    ['city', filled, 'Add your city.'],
     ['zip', (v) => /^\d{5}$/.test(v.trim()), 'Enter a 5-digit ZIP code.'],
-    ['state', filled, 'Choose a state.'],
-    ['treatment', filled, 'Choose a treatment.'],
-    ['revenue', filled, 'Choose a revenue range.'],
-    ['bottleneck', filled, 'Choose your biggest challenge.'],
     ['name', filled, 'Add your name.'],
     ['email', (v) => /^\S+@\S+\.\S+$/.test(v.trim()), 'Enter a valid email.'],
     ['mobile', () => digits.length === 10, 'Enter a 10-digit US mobile number.'],

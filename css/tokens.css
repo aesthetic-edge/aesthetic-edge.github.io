@@ -21,8 +21,8 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
   --nav: 76px;
   --pad: 32px;
-  --section: 112px;
+  --section: 88px;
 }
 @media (max-width: 700px) {
-  :root { --nav: 64px; --pad: 18px; --section: 72px; }
+  :root { --nav: 64px; --pad: 18px; --section: 56px; }
 }
