@@ -17,6 +17,12 @@ const FX = {
   drop: true,  // after the sixth station the light leaves the rail and lands in the demo form's phone field (needs trip)
   day1: true,  // tile 1 leaves the board and lands on the booking form (needs board)
   slot: true,  // a booking request that really went out: the form folds into one slot with the visitor's name
+  // small things
+  buzz: true,  // a button rings twice, like an incoming call, when the pointer or the keyboard reaches it
+  nums: true,  // the "30" rolls in like a date strip; each step's number snaps in as its card comes to the front
+  line: true,  // a line under the header fills as the page goes by, with a mark where each part starts
+  aim: true,   // a small sight follows the mouse and closes on the buttons (mouse only)
+  file: true,  // "Your visit so far" in the footer: what this visitor really did on the page, with the time
 };
 
 (() => {
@@ -547,7 +553,135 @@ const FX = {
     if (ask === 'booked') setTimeout(() => { $('#book').scrollIntoView({ block: 'center' }); play('Your name'); }, 1200);
   }
 
-  const all = { burst: [burst, 'fx-burst'], flood: [flood, 'fx-flood'], board: [board, 'fx-board-on'], trip: [trip, 'fx-trip'], call: [call, 'fx-call-on'], phone: [phone, 'fx-phone-on'], map: [map, 'fx-map-on'], aurora: [aurora, 'fx-aurora-on'], you: [you, 'fx-you-on'], drop: [drop, 'fx-drop-on'], day1: [day1, 'fx-day1-on'], slot: [slot, 'fx-slot-on'] };
+  // ---------- 13. Buttons ring like an incoming call ----------
+  // One ring for the whole page, made once. It is not part of the button: a button cuts off whatever leaves it.
+  function buzz() {
+    const el = make('i', 'fx-buzz', '<b></b><b></b>');
+    el.setAttribute('aria-hidden', 'true');
+    document.body.append(el);
+    const of = (t) => (t && t.closest ? t.closest('.btn') : null);
+    let last = null, at = 0;
+    const play = (btn) => {
+      const now = performance.now();
+      if (!btn || btn.disabled || (btn === last && now - at < 1500)) return;
+      last = btn; at = now;
+      const r = btn.getBoundingClientRect(), g = 13; // the rings end 13px outside the button, the same on every side
+      el.style.cssText = `width:${r.width}px;height:${r.height}px;transform:translate3d(${r.left}px,${r.top}px,0)`;
+      [...el.children].forEach((b, i) => b.animate(
+        [{ transform: 'none', opacity: 0.9 }, { transform: `scale(${(r.width + g * 2) / r.width},${(r.height + g * 2) / r.height})`, opacity: 0 }],
+        { duration: 520, delay: i * 190, easing: 'cubic-bezier(.2,.7,.3,1)' }));
+    };
+    addEventListener('pointerover', (e) => { const b = of(e.target); if (b && e.pointerType === 'mouse' && !b.contains(e.relatedTarget)) play(b); });
+    addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') play(of(e.target)); });
+    addEventListener('focusin', (e) => { const b = of(e.target); if (b && b.matches(':focus-visible')) play(b); });
+  }
+
+  // ---------- 14. Numbers ----------
+  // The "30" of the offer stays real text. For one second a copy of it rolls in its place, two columns of digits, and then the text is back.
+  function nums() {
+    const lead = $('#offer .lead');
+    const node = lead && [...lead.childNodes].find((n) => n.nodeType === 3 && /\b30\b/.test(n.data));
+    if (!node) return false;
+    const tail = node.splitText(node.data.search(/\b30\b/));
+    tail.splitText(2);
+    const roll = make('span', 'fx-roll'), real = make('span', 'fx-roll__t');
+    tail.replaceWith(roll);
+    real.append(tail);
+    roll.append(real);
+    new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      // the rolling digits are in the page only while they roll, so the sentence never reads as anything but "30"
+      const col = (ds) => '<i>' + ds.map((d) => `<b>${d}</b>`).join('') + '</i>';
+      const cols = make('span', 'fx-roll__c', col([0, 1, 2, 3]) + col([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0]));
+      cols.setAttribute('aria-hidden', 'true');
+      roll.style.setProperty('--h', roll.getBoundingClientRect().height + 'px');
+      roll.append(cols);
+      roll.classList.add('is-rolling');
+      setTimeout(() => { roll.classList.remove('is-rolling'); cols.remove(); }, 1500);
+    }, { threshold: 1, rootMargin: '0px 0px -12% 0px' }).observe(roll);
+    // the step numbers: only the digit moves, not its coloured box
+    document.querySelectorAll('.card__n').forEach((n) => { const d = make('span'); d.textContent = n.textContent; n.replaceChildren(d); });
+  }
+
+  // ---------- 15. A line under the header fills as the page goes by ----------
+  // It lies over the header as its own layer (see 9). The marks are where the parts of the page really start.
+  function line() {
+    if (!nav) return false;
+    const parts = ['#service', '#demo', '#exclusivity', '#offer'].map((p) => $(p)).filter(Boolean);
+    const el = make('div', 'fx-line', '<i></i>' + '<b></b>'.repeat(parts.length));
+    el.setAttribute('aria-hidden', 'true');
+    document.body.append(el);
+    const fill = el.firstChild, marks = [...el.querySelectorAll('b')];
+    let max = 1;
+    const measure = () => {
+      max = Math.max(1, root.scrollHeight - innerHeight);
+      el.style.top = navH() - 2 + 'px';
+      parts.forEach((p, i) => { marks[i].style.left = (clamp((p.getBoundingClientRect().top + scrollY - navH()) / max) * 100).toFixed(2) + '%'; });
+      queue();
+    };
+    measure();
+    addEventListener('resize', measure);
+    addEventListener('load', measure);
+    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.body); // the page gets longer and shorter: fonts, an open answer, the rail scene
+    // where the browser can tie an animation to the scroll itself, it fills the line and no code runs here while the page moves;
+    // elsewhere the length is written once a frame (measured on a slowed phone-size page: the same cost or a little more)
+    if (window.CSS && CSS.supports('animation-timeline: scroll()')) el.classList.add('is-css');
+    else ticks.push(() => { fill.style.transform = `scaleX(${clamp(scrollY / max).toFixed(4)})`; });
+  }
+
+  // ---------- 16. A sight follows the mouse and closes on the buttons ----------
+  // The real cursor stays. Over a field the sight steps aside, so it is never in the way of the text cursor.
+  function aim() {
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return false;
+    const el = make('i', 'fx-aim', '<b></b><b></b><b></b><b></b>');
+    el.setAttribute('aria-hidden', 'true');
+    document.body.append(el);
+    let x = 0, y = 0, tx = 0, ty = 0, here = false, run = false;
+    const loop = () => {
+      x += (tx - x) * 0.3; y += (ty - y) * 0.3;
+      el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+      if (Math.abs(tx - x) + Math.abs(ty - y) > 0.2) requestAnimationFrame(loop); else run = false;
+    };
+    addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      tx = e.clientX; ty = e.clientY;
+      if (!here) { here = true; x = tx; y = ty; el.classList.add('is-here'); }
+      const t = e.target.closest ? e.target : null;
+      el.classList.toggle('is-on', !!(t && t.closest('.btn')));
+      el.classList.toggle('is-off', !!(t && t.closest('input, select, textarea')));
+      if (!run) { run = true; requestAnimationFrame(loop); }
+    }, { passive: true });
+    root.addEventListener('pointerleave', () => { here = false; el.classList.remove('is-here'); });
+  }
+
+  // ---------- 17. The visitor's own file, in the footer ----------
+  // Every line is something this visitor really did on this page, with the time on their own clock. Nothing is stored or sent.
+  // "requested" and "booked" follow "fx:sent" (js/main.js), so they come on only when a form really went out.
+  function file() {
+    const small = $('.footer .footer__small'), at = small && small.parentElement;
+    if (!at) return false;
+    const rows = [['Arrived'], ['Reached the six steps', '', 1], ['Demo call requested', '#demo'], ['ZIP entered', '#exclusivity'], ['Reached the offer', '', 1], ['Consultation requested', '#book']]; // 1: left out on a phone, to keep the footer short
+    const box = make('section', 'wrap fx-file', '<p class="fx-file__t">Your visit so far</p><ol>' + rows.map(([t, to, wide]) => `<li${wide ? ' class="fx-file__w"' : ''}>${to ? `<a href="${to}">${t}</a>` : `<span>${t}</span>`}<small>not yet</small></li>`).join('') + '</ol>');
+    box.setAttribute('aria-label', 'Your visit so far');
+    at.before(box);
+    const items = [...box.querySelectorAll('li')];
+    const done = (i) => {
+      if (items[i].classList.contains('is-done')) return;
+      items[i].classList.add('is-done');
+      items[i].lastChild.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    };
+    const seen = (el, i) => { if (el) new IntersectionObserver(([e], io) => { if (e.isIntersecting) { done(i); io.disconnect(); } }).observe(el); };
+    done(0);
+    seen($('#service .cards'), 1);
+    seen($('#offer'), 4);
+    $('#demo-form')?.addEventListener('fx:sent', () => done(2));
+    $('#lead-form')?.addEventListener('fx:sent', () => done(5));
+    // read before the page's own code moves the ZIP on to the booking form
+    document.addEventListener('submit', (e) => { if (e.target.id === 'zip-form' && /^\d{5}$/.test(($('#zip')?.value || '').trim())) done(3); }, true);
+  }
+
+  const all = { burst: [burst, 'fx-burst'], flood: [flood, 'fx-flood'], board: [board, 'fx-board-on'], trip: [trip, 'fx-trip'], call: [call, 'fx-call-on'], phone: [phone, 'fx-phone-on'], map: [map, 'fx-map-on'], aurora: [aurora, 'fx-aurora-on'], you: [you, 'fx-you-on'], drop: [drop, 'fx-drop-on'], day1: [day1, 'fx-day1-on'], slot: [slot, 'fx-slot-on'], buzz: [buzz, 'fx-buzz-on'], nums: [nums, 'fx-nums-on'], line: [line, 'fx-line-on'], aim: [aim, 'fx-aim-on'], file: [file, 'fx-file-on'] };
   for (const [name, [build, cls]] of Object.entries(all)) {
     if (!FX[name] || (only && !only.includes(name))) continue;
     root.classList.add(cls);
