@@ -15,7 +15,8 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 :root { --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235d6762' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); }
 ::selection { background: var(--glow); color: var(--ink); }
-.wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--pad); }
+/* content starts at the left edge of the screen, in line with the name in the header */
+.wrap { max-width: 1920px; margin: 0; padding: 0 var(--pad); }
 
 /* ---------- Shared pieces ---------- */
 .tag { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--deep); line-height: 1.4; }
@@ -58,7 +59,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 /* ---------- Nav ---------- */
 .nav { position: sticky; top: 0; z-index: 10; background: rgba(255, 255, 255, .92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); transition: box-shadow .15s; }
 .nav.is-stuck { box-shadow: 0 6px 24px rgba(0, 0, 0, .05); }
-.nav__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--nav); max-width: none; padding: 0 28px; }
+.nav__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--nav); max-width: none; }
 .logo { display: block; font-family: var(--head); font-weight: 700; font-size: 22px; letter-spacing: -0.005em; color: var(--ink); text-decoration: none; white-space: nowrap; }
 /* the name is black; a band of light crosses it from right to left */
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
@@ -164,7 +165,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .footer__small { margin-top: 28px; font-size: 14px; max-width: 80ch; }
 
 /* ---------- Legal pages ---------- */
-.legal { max-width: 780px; margin: 0 auto; padding: 72px var(--pad) var(--section); }
+.legal { max-width: 780px; margin: 0; padding: 72px var(--pad) var(--section); }
 .legal h1 { font-size: clamp(38px, 4.6vw, 56px); margin: 18px 0 12px; }
 .legal h2 { font-size: 26px; line-height: 1.2; margin: 44px 0 12px; }
 .legal h3 { font-size: 20px; margin: 28px 0 8px; }
@@ -208,7 +209,6 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
   .head { margin-bottom: 36px; }
   .nav__links { display: none; }
   .btn--sm { padding: 10px 16px; font-size: 14px; }
-  .nav__in { padding: 0 var(--pad); }
   .logo { font-size: 18px; }
   .hero { padding: 44px 0 0; }
   .hero h1 { margin-top: 18px; }
