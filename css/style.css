@@ -65,14 +65,18 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .nav__links a { text-decoration: none; padding: 8px 0; }
 .nav__links a:hover { text-decoration: underline; text-underline-offset: 5px; }
 
-/* ---------- Hero: type only, centred on white ---------- */
-.hero { padding: 96px 0 0; text-align: center; }
-.hero h1 { font-size: clamp(40px, 7.6vw, 108px); letter-spacing: -0.04em; line-height: .98; margin-top: 28px; }
-.hero__offer { font: 700 clamp(26px, 3.6vw, 48px)/1.15 var(--head); letter-spacing: -0.02em; color: var(--ink); margin-top: 28px; }
-.hero__sub { font-size: 21px; color: var(--muted); max-width: 600px; margin: 28px auto 0; }
+/* ---------- Hero: type only on white. Headline across, then the offer and form on the left, the green lines on the right ---------- */
+.hero { padding: 72px 0 0; }
+.hero h1 { font-size: clamp(40px, 9.3vw, 132px); letter-spacing: -0.045em; line-height: .96; margin-top: 24px; text-wrap: wrap; }
+.hero__row { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); grid-template-areas: "offer sub" "form sub"; column-gap: 72px; margin-top: 40px; }
+.hero__offer { grid-area: offer; font: 700 clamp(26px, 3.4vw, 46px)/1.15 var(--head); letter-spacing: -0.02em; color: var(--ink); }
+.hero__offer .hl { white-space: nowrap; }
+.hero__form { grid-area: form; }
+.hero__sub { grid-area: sub; align-self: center; font-size: clamp(20px, 1.9vw, 25px); font-weight: 500; line-height: 1.62; color: var(--ink); text-wrap: balance; }
+.hero__sub span { background: var(--glow); padding: 3px 10px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .excl .tag, .final .tag { color: var(--glow); }
 .final .hl { color: var(--ink); background: var(--glow); padding: 0 14px 4px; border-radius: 12px; display: inline-block; margin-top: 10px; white-space: nowrap; }
-.zip { margin: 40px auto 0; display: flex; background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 6px; max-width: 580px; }
+.zip { margin-top: 32px; display: flex; background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 6px; max-width: 580px; }
 .zip input { flex: 1; min-width: 0; border: 0; font: inherit; font-size: 17px; padding: 0 22px; background: transparent; color: var(--ink); border-radius: 999px; }
 .zip input::placeholder { color: var(--muted); }
 .zip .btn { white-space: nowrap; padding-left: 20px; }
@@ -81,7 +85,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .hero .status { margin-top: 12px; }
 .promise { margin-top: 18px; font-size: 15px; font-weight: 500; color: var(--muted); }
 
-.facts { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 80px; text-align: left; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 72px; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; }
 .facts li { padding: 28px 30px; border-right: 1px solid var(--line); }
 .facts li:last-child { border-right: 0; }
 .facts b { font-family: var(--head); font-size: 40px; letter-spacing: -0.02em; color: var(--ink); display: block; line-height: 1.1; }
@@ -185,6 +189,8 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 }
 @media (max-width: 900px) {
   .two, .excl, .final { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .hero__row { grid-template-columns: minmax(0, 1fr); grid-template-areas: "offer" "sub" "form"; margin-top: 28px; }
+  .hero__sub { margin-top: 24px; max-width: 560px; }
   .cards--3 { grid-template-columns: 1fr; }
   .split { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .split .head { position: static; margin-bottom: 36px; }
@@ -197,13 +203,11 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
   .head { margin-bottom: 36px; }
   .nav__links { display: none; }
   .btn--sm { padding: 10px 16px; font-size: 14px; }
-  .hero { padding: 56px 0 0; }
-  .hero h1 { margin-top: 20px; }
-  .hero__offer { margin-top: 20px; }
-  .facts { margin-top: 56px; }
+  .hero { padding: 44px 0 0; }
+  .hero h1 { margin-top: 18px; }
+  .facts { margin-top: 52px; }
   .final .hl { padding: 0 10px 3px; }
-  .hero__sub { font-size: 18px; }
-  .zip { flex-direction: column; border-radius: 24px; gap: 6px; margin-top: 32px; }
+  .zip { flex-direction: column; border-radius: 24px; gap: 6px; margin-top: 28px; }
   .zip input { padding: 14px 16px; }
   .zip .btn { white-space: normal; }
   .facts { grid-template-columns: 1fr 1fr; }

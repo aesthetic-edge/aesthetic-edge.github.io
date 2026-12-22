@@ -45,15 +45,19 @@
     <div class="wrap">
       <p class="tag">Med spa growth · One clinic per area</p>
       <h1>We’re here to<br>double your revenue.</h1>
-      <p class="hero__offer">Full service. <span class="hl">First 30&nbsp;days free.</span></p>
-      <p class="hero__sub">We run your ads, call every lead within minutes, and book patients straight into your calendar.</p>
-      <form class="zip" id="zip-form" method="post" action="#cta" novalidate>
-        <label class="sr" for="zip">Your ZIP code</label>
-        <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="Your ZIP code" required>
-        <button class="btn" type="submit">Check if your area is open <span class="btn__i" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
-      </form>
-      <p class="status" id="zip-status" role="status"></p>
-      <p class="promise">No card. No contract. See patients walk in before you pay us a cent.</p>
+      <div class="hero__row">
+        <p class="hero__offer">Full service. <span class="hl">First 30&nbsp;days free.</span></p>
+        <p class="hero__sub"><span>We run your ads, call every lead within minutes, and book patients straight into your calendar.</span></p>
+        <div class="hero__form">
+          <form class="zip" id="zip-form" method="post" action="#cta" novalidate>
+            <label class="sr" for="zip">Your ZIP code</label>
+            <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="Your ZIP code" required>
+            <button class="btn" type="submit">Check if your area is open <span class="btn__i" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
+          </form>
+          <p class="status" id="zip-status" role="status"></p>
+          <p class="promise">No card. No contract. See patients walk in before you pay us a cent.</p>
+        </div>
+      </div>
 
       <ul class="facts" data-fade>
         <li><b>Minutes</b><span>From lead to first call</span></li>
