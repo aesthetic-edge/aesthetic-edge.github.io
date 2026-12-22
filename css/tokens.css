@@ -10,19 +10,21 @@
   --line: #e3e8e5;
   --bg: #f6f8f6;
   --white: #ffffff;
+  --warm: #fde9d6; /* the second colour: the dive floods the screen with it (same hex in _3d/flow.py) */
 
   /* text on the dark cards */
   --on-dark: #cfe0d6;
   --on-dark-2: #a9c4b5;
   --dark-line: rgba(255, 255, 255, 0.12);
 
-  --head: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --head: 'Bricolage Grotesque', system-ui, sans-serif;
+  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
   --nav: 76px;
   --pad: 32px;
-  --section: 88px;
+  --section: 112px;
 }
 @media (max-width: 700px) {
-  :root { --nav: 64px; --pad: 18px; --section: 56px; }
+  :root { --nav: 64px; --pad: 18px; --section: 72px; }
 }
