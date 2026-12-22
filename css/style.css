@@ -72,11 +72,12 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .hero__offer { grid-area: offer; font: 700 clamp(26px, 3.4vw, 46px)/1.15 var(--head); letter-spacing: -0.02em; color: var(--ink); }
 .hero__offer .hl { white-space: nowrap; }
 .hero__form { grid-area: form; }
+.hero__ask { margin-top: 30px; max-width: 580px; font-size: 19px; font-weight: 600; line-height: 1.4; color: var(--ink); text-wrap: balance; }
 .hero__sub { grid-area: sub; align-self: center; font-size: clamp(20px, 1.9vw, 25px); font-weight: 500; line-height: 1.62; color: var(--ink); text-wrap: balance; }
 .hero__sub span { background: var(--glow); padding: 3px 10px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .excl .tag, .final .tag { color: var(--glow); }
 .final .hl { color: var(--ink); background: var(--glow); padding: 0 14px 4px; border-radius: 12px; display: inline-block; margin-top: 10px; white-space: nowrap; }
-.zip { margin-top: 32px; display: flex; background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 6px; max-width: 580px; }
+.zip { margin-top: 16px; display: flex; background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 6px; max-width: 580px; }
 .zip input { flex: 1; min-width: 0; border: 0; font: inherit; font-size: 17px; padding: 0 22px; background: transparent; color: var(--ink); border-radius: 999px; }
 .zip input::placeholder { color: var(--muted); }
 .zip .btn { white-space: nowrap; padding-left: 20px; }
@@ -207,7 +208,8 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
   .hero h1 { margin-top: 18px; }
   .facts { margin-top: 52px; }
   .final .hl { padding: 0 10px 3px; }
-  .zip { flex-direction: column; border-radius: 24px; gap: 6px; margin-top: 28px; }
+  .zip { flex-direction: column; border-radius: 24px; gap: 6px; margin-top: 14px; }
+  .hero__ask { margin-top: 26px; font-size: 18px; }
   .zip input { padding: 14px 16px; }
   .zip .btn { white-space: normal; }
   .facts { grid-template-columns: 1fr 1fr; }
