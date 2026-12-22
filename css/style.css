@@ -2,10 +2,10 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-padding-top: calc(var(--nav) + 16px); interpolate-size: allow-keywords; -webkit-text-size-adjust: 100%; }
 body { font-family: var(--body); color: var(--text); background: var(--bg); font-size: 18px; line-height: 1.6; -webkit-font-smoothing: antialiased; font-variant-numeric: lining-nums; overflow-x: clip; }
-h1, h2, h3 { font-family: var(--head); color: var(--ink); letter-spacing: -0.02em; line-height: 1.08; text-wrap: balance; }
-h1 { font-size: clamp(44px, 5.8vw, 84px); font-weight: 700; }
-h2 { font-size: clamp(36px, 4.4vw, 60px); font-weight: 700; margin: 18px 0; }
-h3 { font-size: 24px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+h1, h2, h3 { font-family: var(--head); color: var(--ink); letter-spacing: -0.025em; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(40px, 4.6vw, 72px); font-weight: 800; }
+h2 { font-size: clamp(30px, 3.7vw, 54px); font-weight: 800; margin: 18px 0; }
+h3 { font-size: 21px; font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; }
 p, li, dd, td { text-wrap: pretty; }
 .consent span, .consent-note { text-wrap: balance; }
 main { overflow-x: clip; }
@@ -52,7 +52,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 
 .card { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: center; align-content: start; border: 1px solid #fff; border-radius: 26px; padding: 28px; background: rgba(255, 255, 255, .86); box-shadow: var(--lift); }
 .card p { grid-column: 1 / -1; margin-top: 16px; font-size: 16px; color: var(--muted); }
-.card__n { width: 44px; height: 44px; border-radius: 15px; background: linear-gradient(135deg, var(--blue), var(--violet)); color: #fff; display: grid; place-items: center; font: 700 21px/1 var(--head); font-variant-numeric: lining-nums; box-shadow: 0 12px 24px -12px rgba(47, 91, 255, .8); }
+.card__n { width: 44px; height: 44px; border-radius: 15px; background: linear-gradient(135deg, var(--blue), var(--violet)); color: #fff; display: grid; place-items: center; font: 800 19px/1 var(--head); box-shadow: 0 12px 24px -12px rgba(47, 91, 255, .8); }
 /* the six numbers walk from blue to pink */
 .card:nth-child(2) .card__n { background: linear-gradient(135deg, #4a5cff, #9a5cff); }
 .card:nth-child(3) .card__n { background: linear-gradient(135deg, var(--violet), #b556f0); box-shadow: 0 12px 24px -12px rgba(138, 92, 255, .8); }
@@ -74,7 +74,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .nav { position: sticky; top: 0; z-index: 10; background: rgba(251, 250, 255, .8); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 10px 30px -20px rgba(47, 91, 255, .55); transition: background-color .2s, box-shadow .2s; }
 .js .nav:not(.is-stuck) { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 .nav__in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: var(--nav); max-width: none; }
-.logo { display: block; font-family: var(--head); font-weight: 700; font-size: clamp(18px, 1.6vw, 24px); letter-spacing: -0.005em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.logo { display: block; font-family: var(--logo); font-weight: 700; font-size: clamp(18px, 1.6vw, 24px); letter-spacing: -0.005em; color: var(--ink); text-decoration: none; white-space: nowrap; }
 /* the name is black; a band of light crosses it from right to left */
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   .logo--holo { background: linear-gradient(100deg, var(--ink) 0 43%, var(--sky) 47%, var(--violet) 50%, var(--pink) 53%, var(--ink) 57% 100%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: holo 4s linear infinite; }
@@ -98,7 +98,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 @keyframes d3 { to { transform: translate(-16vw, -12vh) scale(.8); } }
 
 .hero { position: relative; z-index: 1; width: 100%; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, .55fr); gap: clamp(28px, 4vw, 80px); align-items: center; }
-.hero h1 { font-size: clamp(38px, 5.5vw, 100px); letter-spacing: -0.03em; line-height: 1.02; margin-top: 22px; text-wrap: wrap; }
+.hero h1 { font-size: clamp(34px, 4.25vw, 82px); letter-spacing: -0.03em; line-height: 1.06; margin-top: 22px; text-wrap: wrap; }
 .hero__sub { margin-top: 28px; font-size: clamp(17px, 1.45vw, 22px); line-height: 1.55; color: var(--muted); max-width: 36em; }
 .hero .btn { margin-top: 34px; }
 .btn--lg { font-size: 18px; padding: 17px 16px 17px 30px; }
@@ -129,7 +129,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 /* ---------- Page 2: the demo call, under the six steps ---------- */
 .demo { margin-top: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
 .demo > * { min-width: 0; }
-.demo h3 { font-size: clamp(30px, 3.4vw, 48px); line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 18px; }
+.demo h3 { font-size: clamp(26px, 2.9vw, 42px); font-weight: 800; line-height: 1.1; letter-spacing: -0.025em; margin-bottom: 18px; }
 
 /* ---------- Forms ---------- */
 .form { background: rgba(255, 255, 255, .9); border: 1px solid #fff; border-radius: 26px; padding: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; box-shadow: 0 30px 60px -34px rgba(20, 18, 43, .55); }
@@ -182,14 +182,14 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .final { background: linear-gradient(120deg, #2447e6, #6a3df0 62%, #a83ad6); padding: 44px; }
 .final::before { opacity: .75; }
 .final::after { background: var(--sky); opacity: .5; }
-.final h3 { font-size: clamp(28px, 2.8vw, 40px); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 26px; }
+.final h3 { font-size: clamp(24px, 2.3vw, 34px); font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; margin-bottom: 26px; }
 .final .form { border: 0; background: #fff; }
 .final .form .status { font-size: 15px; }
 
 /* ---------- FAQ ---------- */
 .faq { max-width: 860px; border-top: 1px solid var(--line); }
 .faq details { border-bottom: 1px solid var(--line); }
-.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; cursor: pointer; list-style: none; font: 700 23px/1.2 var(--head); font-variant-numeric: lining-nums; letter-spacing: -0.02em; color: var(--ink); transition: color .15s; }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; cursor: pointer; list-style: none; font: 700 20px/1.25 var(--head); letter-spacing: -0.015em; color: var(--ink); transition: color .15s; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; color: var(--blue); font: 400 22px/1 var(--body); transition: transform .25s var(--ease); }
 .faq summary:hover::after { transform: rotate(90deg); }
@@ -211,8 +211,8 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 
 /* ---------- Legal pages ---------- */
 .legal { max-width: 780px; margin: 0; padding: 72px var(--pad) var(--section); }
-.legal h1 { font-size: clamp(38px, 4.6vw, 56px); margin: 18px 0 12px; }
-.legal h2 { font-size: 26px; line-height: 1.2; margin: 44px 0 12px; }
+.legal h1 { font-size: clamp(34px, 4vw, 50px); margin: 18px 0 12px; }
+.legal h2 { font-size: 24px; line-height: 1.2; margin: 44px 0 12px; }
 .legal h3 { font-size: 20px; margin: 28px 0 8px; }
 .legal p, .legal ul, .legal ol { margin-bottom: 14px; max-width: 65ch; }
 .legal ul { list-style: disc; padding-left: 22px; }
@@ -246,7 +246,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
   .excl, .offer, .demo { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .stage { min-height: 0; padding-bottom: 64px; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: 52px; }
-  .hero h1 { font-size: clamp(36px, 9.4vw, 76px); }
+  .hero h1 { font-size: clamp(30px, 7.4vw, 64px); }
   .hero__sub { font-size: 18px; }
   .pings { max-width: 440px; }
   .b1 { width: 80vw; height: 80vw; right: -30vw; top: -20vw; }
@@ -258,14 +258,14 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 }
 @media (max-width: 700px) {
   body { font-size: 17px; }
-  h3 { font-size: 22px; }
+  h3 { font-size: 20px; }
   .lead { font-size: 18px; }
   .head { margin-bottom: 32px; }
   .nav__links { display: none; }
   .nav__in { gap: 10px; }
   .btn--sm { padding: 10px 14px; font-size: 13px; white-space: nowrap; }
   .logo { font-size: clamp(14px, 4.3vw, 18px); }
-  .hero h1 { font-size: clamp(32px, 9.4vw, 76px); }
+  .hero h1 { font-size: clamp(27px, 8vw, 50px); }
   .blob { filter: blur(48px); }
   .stage { padding-top: calc(var(--nav) + 20px); }
   .hero h1 { margin-top: 18px; }
@@ -291,7 +291,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
   .lock li { padding: 16px; gap: 12px; flex-wrap: wrap; }
   .lock li > div { flex: 1; min-width: 0; }
   .form { grid-template-columns: 1fr; padding: 22px; }
-  .faq summary { font-size: 20px; padding: 20px 0; }
+  .faq summary { font-size: 18px; padding: 20px 0; }
   .footer__in { flex-direction: column; }
   .footer__right { text-align: left; }
 }

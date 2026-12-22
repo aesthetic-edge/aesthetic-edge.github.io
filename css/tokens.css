@@ -20,7 +20,8 @@
   --on-dark: #d9d7f2;
   --on-dark-2: #a9a7c9;
 
-  --head: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --head: Montserrat, 'Segoe UI', system-ui, sans-serif;
+  --logo: 'Playfair Display', Georgia, 'Times New Roman', serif;
   --body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
   --nav: 76px;
