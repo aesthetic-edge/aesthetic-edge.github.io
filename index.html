@@ -21,12 +21,8 @@
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8-5 2.8 1.1-5.5L4 9.700l5.600-.7z"/></symbol>
-  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 4h3l1.500 4-2 1.500a11 11 0 0 0 6 6l1.500-2 4 1.500v3a2 2 0 0 1-2 2A15 15 0 0 1 4 6a2 2 0 0 1 2-2z"/></symbol>
-  <symbol id="i-card" viewBox="0 0 24 24"><path d="M3 7h18v11H3zM3 11h18M7 15h4"/></symbol>
 </svg>
 
 <header class="nav" id="nav">
@@ -47,29 +43,17 @@
   <!-- 1. Hero -->
   <section class="hero">
     <div class="wrap">
-      <div class="hero__card">
-        <div>
-          <p class="tag">Med spa growth · One clinic per area</p>
-          <h1>More booked patients.<br><span class="hl">Zero chasing.</span></h1>
-          <p class="hero__sub">We run your ads, call every lead within minutes, and book patients straight into your calendar.</p>
-          <form class="zip" id="zip-form" method="post" action="#cta" novalidate>
-            <label class="sr" for="zip">Your ZIP code</label>
-            <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="Your ZIP code" required>
-            <button class="btn" type="submit">Check if your area is open <span class="btn__i" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
-          </form>
-          <p class="status status--dark" id="zip-status" role="status"></p>
-          <p class="promise"><span aria-hidden="true"><svg><use href="#i-star"/></svg></span>See patients walk in before you pay us a cent.</p>
-        </div>
-        <div class="feed">
-          <p class="feed__label">Tonight, at your clinic</p>
-          <ol class="feed__list">
-            <li class="ev"><span class="ev__ic" aria-hidden="true"><svg><use href="#i-spark"/></svg></span><span class="ev__body"><b>New lead</b><small>Botox® · Instagram ad</small></span><span class="ev__t">9:41&nbsp;pm</span></li>
-            <li class="ev"><span class="ev__ic" aria-hidden="true"><svg><use href="#i-phone"/></svg></span><span class="ev__body"><b>Called in 3&nbsp;min</b><small>AI answered her questions</small></span><span class="ev__t">9:44&nbsp;pm</span></li>
-            <li class="ev ev--on"><span class="ev__ic" aria-hidden="true"><svg><use href="#i-check"/></svg></span><span class="ev__body"><b>Booked · Thu&nbsp;2:30</b><small>In your calendar</small></span><span class="ev__t">9:47&nbsp;pm</span></li>
-            <li class="ev"><span class="ev__ic" aria-hidden="true"><svg><use href="#i-card"/></svg></span><span class="ev__body"><b>Booking fee paid</b><small>Reminders set</small></span><span class="ev__t">9:48&nbsp;pm</span></li>
-          </ol>
-        </div>
-      </div>
+      <p class="tag">Med spa growth · One clinic per area</p>
+      <h1>We’re here to<br>double your revenue.</h1>
+      <p class="hero__offer">Full service. <span class="hl">First 30&nbsp;days free.</span></p>
+      <p class="hero__sub">We run your ads, call every lead within minutes, and book patients straight into your calendar.</p>
+      <form class="zip" id="zip-form" method="post" action="#cta" novalidate>
+        <label class="sr" for="zip">Your ZIP code</label>
+        <input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="Your ZIP code" required>
+        <button class="btn" type="submit">Check if your area is open <span class="btn__i" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></button>
+      </form>
+      <p class="status" id="zip-status" role="status"></p>
+      <p class="promise">No card. No contract. See patients walk in before you pay us a cent.</p>
 
       <ul class="facts" data-fade>
         <li><b>Minutes</b><span>From lead to first call</span></li>
