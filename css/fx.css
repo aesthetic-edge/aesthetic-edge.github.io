@@ -1,5 +1,5 @@
 /* Aesthetic Edge Marketing: the scroll and load effects.
-   Every rule here starts with a class that js/fx.js puts on <html> (fx-burst, fx-flood, fx-board-on, fx-trip, fx-call-on, fx-phone-on, fx-map-on, fx-aurora-on, fx-you-on, fx-drop-on, fx-day1-on, fx-slot-on, fx-buzz-on, fx-nums-on, fx-line-on, fx-aim-on, fx-file-on).
+   Every rule here starts with a class that js/fx.js puts on <html> (fx-burst, fx-flood, fx-board-on, fx-trip, fx-call-on, fx-phone-on, fx-map-on, fx-aurora-on, fx-you-on, fx-drop-on, fx-day1-on, fx-slot-on, fx-buzz-on, fx-nums-on, fx-file-on).
    Without the script, with reduced motion, or with an effect switched off there, none of it applies and the page is the plain page. */
 
 /* ---------- 1. "leads." bursts into light that lands on "patients." ---------- */
@@ -189,31 +189,7 @@
 .fx-nums-on.fx-trip .card.is-on .card__n span { display: block; animation: fx-snap .28s var(--ease); }
 @keyframes fx-snap { from { transform: translateY(12px); opacity: 0; } }
 
-/* ---------- 15. A line under the header fills as the page goes by; the marks are where the parts start ---------- */
-.fx-line { display: none; }
-.fx-line-on .fx-line { display: block; position: fixed; left: 0; right: 0; z-index: 11; height: 2px; pointer-events: none; }
-.fx-line i { position: absolute; inset: 0; background: var(--grad); transform: scaleX(0); transform-origin: 0 50%; will-change: transform; }
-.fx-line.is-css i { animation: fx-fill linear both; animation-timeline: scroll(root block); }
-@keyframes fx-fill { to { transform: none; } }
-.fx-line b { position: absolute; top: -4px; width: 2px; height: 6px; margin-left: -1px; background: var(--violet); opacity: .6; }
-
-/* ---------- 16. A sight follows the mouse and closes on the buttons ---------- */
-.fx-aim { display: none; }
-.fx-aim-on .fx-aim { display: block; position: fixed; left: 0; top: 0; z-index: 13; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity .25s; will-change: transform, opacity; }
-.fx-aim.is-here { opacity: 1; }
-.fx-aim.is-here.is-off { opacity: 0; }
-.fx-aim::before { content: ""; position: absolute; width: 24px; height: 24px; margin: -12px; border-radius: 50%; border: 1.5px solid var(--violet); transition: transform .25s var(--ease), border-color .25s; will-change: transform; }
-.fx-aim.is-on::before { transform: scale(1.4); border-color: var(--pink); }
-.fx-aim b { position: absolute; background: var(--pink); transform: scale(0); transition: transform .25s var(--ease); will-change: transform; }
-.fx-aim b:nth-child(-n+2) { left: -.75px; width: 1.5px; height: 7px; }
-.fx-aim b:nth-child(n+3) { top: -.75px; width: 7px; height: 1.5px; }
-.fx-aim b:nth-child(1) { top: -26px; }
-.fx-aim b:nth-child(2) { top: 19px; }
-.fx-aim b:nth-child(3) { left: -26px; }
-.fx-aim b:nth-child(4) { left: 19px; }
-.fx-aim.is-on b { transform: none; }
-
-/* ---------- 17. "Your visit so far": the visitor's own file, in the footer ---------- */
+/* ---------- 15. "Your visit so far": the visitor's own file, in the footer ---------- */
 .fx-file { display: none; }
 .fx-file-on .fx-file { display: block; margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--line); }
 .fx-file__t { margin-bottom: 14px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }

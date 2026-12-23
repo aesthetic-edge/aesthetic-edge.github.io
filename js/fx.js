@@ -9,7 +9,7 @@ const FX = {
   board: true, // thirty day tiles flip over
   trip: true,  // the six steps on a rail, one card at a time
   call: true,  // the voice line next to the demo form
-  phone: true, // the hero's four cards as a 3D phone film (media/phone.mp4, still: media/phone.webp)
+  phone: true, // the hero's four cards as a 3D phone film (media/phone.mp4 and phone-hd.mp4, stills: media/phone.webp and phone-hd.webp)
   map: true,   // the dome-of-light film in the exclusivity panel (media/map.mp4, still: media/map.webp)
   aurora: true, // the colour clouds of the page as one slow moving aurora that leans towards the pointer
   // the visitor as the lead: one point of light that goes through the page and ends as a slot in a calendar
@@ -20,8 +20,6 @@ const FX = {
   // small things
   buzz: true,  // a button rings twice, like an incoming call, when the pointer or the keyboard reaches it
   nums: true,  // the "30" rolls in like a date strip; each step's number snaps in as its card comes to the front
-  line: true,  // a line under the header fills as the page goes by, with a mark where each part starts
-  aim: true,   // a small sight follows the mouse and closes on the buttons (mouse only)
   file: true,  // "Your visit so far" in the footer: what this visitor really did on the page, with the time
 };
 
@@ -274,23 +272,34 @@ const FX = {
 
   // ---------- Films on a see-through background (used by 6 and 7) ----------
   // A video cannot carry a see-through background in every browser, so a two-line shader makes one while it plays.
-  // 'matte': the file holds the picture in its top half and its matte in the bottom half.
+  // 'matte': the file holds the picture in its top half and its matte in the bottom half. The matte's faint part is the
+  // shadow the things in the film throw; as rendered it is grey and patchy, so it is drawn softened, lighter and violet.
   // 'light': the picture is light on black; the darker a point, the more of the page shows through it.
-  // Until a film plays, and if it cannot, the still next to the canvas shows. Returns the video, or null without WebGL.
+  // Both are drawn a little crisper than the file is (S): a film is compressed and rarely shown at exactly its own size.
+  // Until a film plays, and if it cannot, the still next to the canvas shows. Returns the video, or null without WebGL on a graphics card.
+  const PICTURE = { matte: 'texture2D(t, vec2(q.x, q.y * .5)).rgb', light: 'texture2D(t, q).rgb' }; // where the picture is in the file
   const SHADE = {
-    matte: 'vec4 c = vec4(texture2D(t, vec2(uv.x, uv.y * .5)).rgb, texture2D(t, vec2(uv.x, .5 + uv.y * .5)).g);',
-    light: 'vec3 p = texture2D(t, uv).rgb; float m = max(p.r, max(p.g, p.b)); vec4 c = vec4(p, max(m, smoothstep(0., .22, m)));',
+    // s: the shadow around this point, averaged over 16 points near it; the solid things do not count, or each would get a halo.
+    // z turns the 16 points differently at every pixel: with the same 16 everywhere, each edge would show 16 faint echoes
+    matte: 'float a = M(uv), s = 0., w = 0., z = 6.283 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))); for (int i = 0; i < 16; i++) { float n = float(i), m = M(uv + (.012 + .04 * fract(n * .618)) * vec2(cos(n * 2.4 + z), sin(n * 2.4 + z))), q = 1. - smoothstep(.3, .75, m); s += m * q; w += q; } s *= 1.15 / max(w, .001);'
+      + ' float k = smoothstep(.3, .75, a); vec4 c = vec4(S(uv) + vec3(.16, .1, .42) * s * (1. - k), mix(s, a, k));',
+    light: 'vec3 p = S(uv); float m = max(p.r, max(p.g, p.b)); vec4 c = vec4(p, max(m, smoothstep(0., .22, m)));',
   };
   function film(box, src, kind, loop) {
-    const gl = $('canvas', box).getContext('webgl');
+    // not where WebGL would run on the processor instead of a graphics card: the still is the better picture there
+    const gl = $('canvas', box).getContext('webgl', { failIfMajorPerformanceCaveat: true });
     if (!gl) return null;
     const v = Object.assign(document.createElement('video'), { muted: true, loop, playsInline: true, preload: 'none', src });
     const prog = gl.createProgram();
     [[gl.VERTEX_SHADER, 'attribute vec2 p; varying vec2 uv; void main() { uv = vec2(p.x, -p.y) * .5 + .5; gl_Position = vec4(p, 0., 1.); }'],
      // the picture fades out before the edge of its frame, so no edge shows on the page
-     [gl.FRAGMENT_SHADER, 'precision mediump float; uniform sampler2D t; varying vec2 uv; void main() { ' + SHADE[kind] + ' vec2 e = min(uv, 1. - uv); gl_FragColor = c * smoothstep(0., .07, min(e.x, e.y)); }'],
+     [gl.FRAGMENT_SHADER, '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nuniform sampler2D t; uniform vec2 px; varying vec2 uv; float M(vec2 q) { return texture2D(t, vec2(q.x, .5 + clamp(q.y, .003, .997) * .5)).g; }'
+       + ' vec3 P(vec2 q) { return ' + PICTURE[kind] + '; }'
+       // S: the picture at a point, pushed away from the average of the four points around it
+       + ' vec3 S(vec2 q) { vec3 p = P(q); return clamp(p + .6 * (p - .25 * (P(q + vec2(px.x, 0.)) + P(q - vec2(px.x, 0.)) + P(q + vec2(0., px.y)) + P(q - vec2(0., px.y)))), 0., 1.); } void main() { ' + SHADE[kind] + ' vec2 e = min(uv, 1. - uv); gl_FragColor = c * smoothstep(0., .07, min(e.x, e.y)); }'],
     ].forEach(([type, code]) => { const sh = gl.createShader(type); gl.shaderSource(sh, code); gl.compileShader(sh); gl.attachShader(prog, sh); });
     gl.linkProgram(prog); gl.useProgram(prog);
+    gl.uniform2f(gl.getUniformLocation(prog, 'px'), 1 / gl.canvas.width, 1 / gl.canvas.height); // one pixel of the film
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); // one triangle that covers the canvas
     const at = gl.getAttribLocation(prog, 'p');
@@ -319,14 +328,31 @@ const FX = {
   function phone() {
     const pings = $('.pings');
     if (!pings) return false;
-    const box = make('div', 'fx-phone', '<img src="media/phone.webp" alt="" width="800" height="800" decoding="async"><canvas width="800" height="800"></canvas>');
+    const box = make('div', 'fx-phone');
     box.setAttribute('aria-hidden', 'true');
     pings.after(box);
+    // The film comes in two sizes: 800 px for an ordinary screen and 1200 px for a dense one (phones, high-resolution laptops),
+    // where 800 would be stretched and soft. The large one is not sent to a visitor who asked to save data or to a weak
+    // device. The still follows the same width, through srcset.
+    const wide = box.offsetWidth || 720; // the box is in the page and its class is on already, so this is its real width
+    const big = wide * (devicePixelRatio || 1) > 900 && !navigator.connection?.saveData && !(navigator.deviceMemory < 4) && !(navigator.hardwareConcurrency < 4);
+    const px = big ? 1200 : 800;
+    box.innerHTML = '<img src="media/phone.webp" srcset="media/phone.webp 800w, media/phone-hd.webp 1200w" sizes="' + wide + 'px" alt="" width="800" height="800" decoding="async">'
+      + '<canvas width="' + px + '" height="' + px + '"></canvas>';
     $('img', box).addEventListener('error', () => { root.classList.remove('fx-phone-on'); box.remove(); }); // no still: the four cards come back
-    const v = film(box, 'media/phone.mp4', 'matte', true);
+    const v = film(box, big ? 'media/phone-hd.mp4' : 'media/phone.mp4', 'matte', true);
     if (!v) return;
+    let seen = false;
+    if (big) {
+      // A phone that cannot play the large film gets the ordinary one, on the same canvas: when it says so beforehand, or when the film fails.
+      const small = () => { if (/-hd/.test(v.src)) { v.src = 'media/phone.mp4'; if (seen) v.play().catch(() => {}); } };
+      v.addEventListener('error', small);
+      navigator.mediaCapabilities?.decodingInfo({ type: 'file', video: { contentType: 'video/mp4; codecs="avc1.640032"', width: 1200, height: 2400, bitrate: 400000, framerate: 24 } })
+        .then((r) => { if (!r.supported || !r.smooth) small(); }, () => {});
+    }
     new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) v.play().catch(() => {}); // refused, e.g. a phone saving power: the still stays
+      seen = e.isIntersecting;
+      if (seen) v.play().catch(() => {}); // refused, e.g. a phone saving power: the still stays
       else v.pause();
     }).observe(box);
   }
@@ -337,7 +363,7 @@ const FX = {
   function map() {
     const lock = $('.excl .lock');
     if (!lock) return false;
-    const side = make('div', 'fx-side'), box = make('div', 'fx-map', '<img src="media/map.webp" alt="" width="800" height="600" decoding="async" loading="lazy"><canvas width="800" height="600"></canvas>');
+    const side = make('div', 'fx-side'), box = make('div', 'fx-map', '<img src="media/map.webp" alt="" width="1280" height="960" decoding="async" loading="lazy"><canvas width="1280" height="960"></canvas>');
     box.setAttribute('aria-hidden', 'true');
     lock.before(side);
     side.append(box, lock);
@@ -355,32 +381,79 @@ const FX = {
   }
 
   // ---------- 8. The living aurora ----------
-  // The page's colour clouds as one picture, drawn 160 pixels wide and stretched over the screen (that is what makes it soft,
-  // and why it costs next to nothing). It drifts by itself, leans towards the pointer or finger, and changes its colours per part.
+  // The page's colour clouds as one picture behind everything. It drifts by itself, leans towards the pointer or finger,
+  // and changes its colours per part. The graphics card works out every point of it (five soft ovals laid over the page's
+  // background colour), so the colour runs smooth on a screen of any size, and a little noise, too fine to see, keeps it
+  // from settling into steps. It is drawn at half the screen's size, about 30 times a second.
+  // Without WebGL, or where WebGL would run on the processor instead of a graphics card (slow, and it would cost the
+  // scroll), this returns false and the page keeps its own still colour clouds.
   function aurora() {
-    const cv = make('canvas', 'fx-aurora'), g = cv.getContext('2d', { alpha: false });
-    if (!g || !$('.stage')) return false;
+    if (!$('.stage')) return false;
+    const cv = make('canvas', 'fx-aurora');
+    const gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: true });
+    if (!gl) return false;
     cv.setAttribute('aria-hidden', 'true');
-    document.body.prepend(cv);
-    const W = 160;
-    let H = 100;
-    // the clouds are painted onto the page's own background colour, so the picture has no see-through part:
-    // soft colour through a see-through canvas shows as a grid of steps when it is stretched
-    const BG = getComputedStyle(root).getPropertyValue('--bg').trim() || '#fbfaff';
-    let blank = false;
-    const wipe = () => { g.fillStyle = BG; g.fillRect(0, 0, W, H); };
-    const size = () => { H = Math.max(60, Math.min(360, Math.round(W * innerHeight / innerWidth))); cv.width = W; cv.height = H; wipe(); blank = false; };
-    size();
-    addEventListener('resize', size);
+    const prog = gl.createProgram();
+    [[gl.VERTEX_SHADER, 'attribute vec2 p; varying vec2 uv; void main() { uv = vec2(p.x, -p.y) * .5 + .5; gl_Position = vec4(p, 0., 1.); }'],
+     // c: a cloud's middle, its turn and its size; k: its colour and strength; s: how it is stretched; asp: the screen's height over its width
+     [gl.FRAGMENT_SHADER, `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec4 c[5]; uniform vec4 k[5]; uniform vec2 s[5]; uniform vec3 bg; uniform float asp; varying vec2 uv;
+void main() {
+  vec2 p = vec2(uv.x, uv.y * asp); vec3 o = bg;
+  for (int i = 0; i < 5; i++) {
+    vec2 d = p - c[i].xy; float cs = cos(c[i].z), sn = sin(c[i].z);
+    d = vec2(cs * d.x + sn * d.y, cs * d.y - sn * d.x) * s[i];
+    float t = length(d) / c[i].w;
+    o = mix(o, k[i].rgb, k[i].a * (t < .45 ? 1. - t / .9 : max(0., (1. - t) / 1.1)));
+  }
+  gl_FragColor = vec4(o + (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) - .5) / 255., 1.);
+}`],
+    ].forEach(([type, code]) => { const sh = gl.createShader(type); gl.shaderSource(sh, code); gl.compileShader(sh); gl.attachShader(prog, sh); });
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); // one triangle that covers the canvas
+    const at = gl.getAttribLocation(prog, 'p');
+    gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+    const U = (name) => gl.getUniformLocation(prog, name);
+    const uC = U('c'), uK = U('k'), uAsp = U('asp');
+    // the clouds are laid over the page's own background colour, so the picture has no see-through part
+    const hex = /^#([0-9a-f]{6})$/i.exec(getComputedStyle(root).getPropertyValue('--bg').trim());
+    gl.uniform3fv(U('bg'), hex ? [0, 2, 4].map((n) => parseInt(hex[1].slice(n, n + 2), 16) / 255) : [251 / 255, 250 / 255, 1]);
     const PINK = [255, 61, 154], SKY = [73, 198, 255], BLUE = [47, 91, 255], VIO = [138, 92, 255];
     // per part: its element, the colours of the five clouds, how strong
     const parts = [[$('.stage'), [PINK, SKY, BLUE, VIO, PINK], 1], [$('#service'), [VIO, SKY, BLUE, SKY, VIO], 0.5], [$('#offer'), [PINK, VIO, BLUE, PINK, SKY], 0.5]].filter((p) => p[0]);
-    // the clouds: where each rests (share of the screen), its size, how stretched, its own pace
+    // the clouds: where each rests (share of the screen), its size (share of the width), how stretched, its own pace
     const clouds = [[0.88, 0.08, 0.4, 1.3, 0.11], [0.52, 0.58, 0.22, 1.5, 0.17], [0.06, 0.98, 0.38, 1.3, 0.13], [0.72, 1.02, 0.26, 1.6, 0.09], [0.5, 0.5, 0.16, 1.1, 0.2]];
+    gl.uniform2fv(U('s'), clouds.flatMap((c) => [1 / c[3], Math.sqrt(c[3])]));
+    let asp = 1, blank = false, dead = false, last = 0;
+    const size = () => {
+      const w = Math.ceil(innerWidth / 2), h = Math.ceil(innerHeight / 2);
+      // a phone's address bar comes and goes while the page scrolls and changes the height a little each time:
+      // the picture keeps its size through that (it is stretched to fit anyway), or the clouds would jump
+      if (w === cv.width && Math.abs(h - cv.height) < h * 0.25) return;
+      cv.width = w; cv.height = h;
+      gl.viewport(0, 0, w, h);
+      asp = Math.max(0.375, Math.min(2.25, h / w)); // a very wide or very tall screen stretches the clouds rather than losing them
+      gl.uniform1f(uAsp, asp);
+      blank = false; last = 0; // a new size empties the picture: draw it again before the screen shows it
+    };
+    size();
+    addEventListener('resize', size);
+    document.body.prepend(cv);
+    // the graphics card took the picture away (it can, on a busy phone): the page's own still clouds come back
+    cv.addEventListener('webglcontextlost', () => { dead = true; root.classList.remove('fx-aurora-on'); cv.remove(); });
     const col = parts[0][1].map((c) => c.slice());
-    let strength = 1, px = 0.7, py = 0.3, tx = 0.7, ty = 0.3, last = 0;
+    const C = new Float32Array(20), K = new Float32Array(20);
+    let strength = 1, px = 0.7, py = 0.3, tx = 0.7, ty = 0.3;
     addEventListener('pointermove', (e) => { tx = e.clientX / innerWidth; ty = e.clientY / innerHeight; }, { passive: true });
     const draw = (now) => {
+      if (dead) return;
       requestAnimationFrame(draw);
       if (document.hidden || now - last < 31) return; // about 30 pictures a second is plenty for something this slow
       last = now;
@@ -389,27 +462,18 @@ const FX = {
       strength += ((here ? here[2] : 0) - strength) * 0.06;
       if (here) col.forEach((c, i) => c.forEach((v, k) => (c[k] = v + (here[1][i][k] - v) * 0.05)));
       px += (tx - px) * 0.05; py += (ty - py) * 0.05;
-      if (strength < 0.01) { if (!blank) wipe(); blank = true; return; } // nothing to show (the dark part, the end of the page): the picture rests
-      blank = false;
-      wipe();
+      const off = strength < 0.01; // nothing to show (the dark part, the end of the page): one plain picture, then it rests
+      if (off && blank) return;
+      blank = off;
       const t = now / 1000;
-      clouds.forEach(([bx, by, r, stretch, pace], i) => {
+      clouds.forEach(([bx, by, r, , pace], i) => {
         const lean = i === 4 ? 1 : 0.14; // the last cloud goes all the way to the pointer, the others lean a little
-        const x = (bx + (px - bx) * lean + 0.1 * Math.sin(t * pace * 2 + i * 1.9)) * W, y = (by + (py - by) * lean + 0.09 * Math.cos(t * pace * 1.6 + i * 2.7)) * H;
-        const rad = r * W * (1 + 0.1 * Math.sin(t * pace * 3 + i));
-        g.save();
-        g.translate(x, y);
-        g.rotate(0.5 * Math.sin(t * pace + i * 1.3) - 0.25);
-        g.scale(stretch, 1 / Math.sqrt(stretch));
-        const c = col[i].map(Math.round).join(','), a = (i === 4 ? 0.2 : 0.5) * strength;
-        const grad = g.createRadialGradient(0, 0, 0, 0, 0, rad);
-        grad.addColorStop(0, `rgba(${c},${a.toFixed(3)})`);
-        grad.addColorStop(0.45, `rgba(${c},${(a * 0.5).toFixed(3)})`);
-        grad.addColorStop(1, `rgba(${c},0)`);
-        g.fillStyle = grad;
-        g.fillRect(-rad, -rad, rad * 2, rad * 2);
-        g.restore();
+        C.set([bx + (px - bx) * lean + 0.1 * Math.sin(t * pace * 2 + i * 1.9), (by + (py - by) * lean + 0.09 * Math.cos(t * pace * 1.6 + i * 2.7)) * asp,
+          0.5 * Math.sin(t * pace + i * 1.3) - 0.25, r * (1 + 0.1 * Math.sin(t * pace * 3 + i))], i * 4);
+        K.set([col[i][0] / 255, col[i][1] / 255, col[i][2] / 255, off ? 0 : (i === 4 ? 0.2 : 0.5) * strength], i * 4);
       });
+      gl.uniform4fv(uC, C); gl.uniform4fv(uK, K);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
     requestAnimationFrame(draw);
   }
@@ -604,58 +668,7 @@ const FX = {
     document.querySelectorAll('.card__n').forEach((n) => { const d = make('span'); d.textContent = n.textContent; n.replaceChildren(d); });
   }
 
-  // ---------- 15. A line under the header fills as the page goes by ----------
-  // It lies over the header as its own layer (see 9). The marks are where the parts of the page really start.
-  function line() {
-    if (!nav) return false;
-    const parts = ['#service', '#demo', '#exclusivity', '#offer'].map((p) => $(p)).filter(Boolean);
-    const el = make('div', 'fx-line', '<i></i>' + '<b></b>'.repeat(parts.length));
-    el.setAttribute('aria-hidden', 'true');
-    document.body.append(el);
-    const fill = el.firstChild, marks = [...el.querySelectorAll('b')];
-    let max = 1;
-    const measure = () => {
-      max = Math.max(1, root.scrollHeight - innerHeight);
-      el.style.top = navH() - 2 + 'px';
-      parts.forEach((p, i) => { marks[i].style.left = (clamp((p.getBoundingClientRect().top + scrollY - navH()) / max) * 100).toFixed(2) + '%'; });
-      queue();
-    };
-    measure();
-    addEventListener('resize', measure);
-    addEventListener('load', measure);
-    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.body); // the page gets longer and shorter: fonts, an open answer, the rail scene
-    // where the browser can tie an animation to the scroll itself, it fills the line and no code runs here while the page moves;
-    // elsewhere the length is written once a frame (measured on a slowed phone-size page: the same cost or a little more)
-    if (window.CSS && CSS.supports('animation-timeline: scroll()')) el.classList.add('is-css');
-    else ticks.push(() => { fill.style.transform = `scaleX(${clamp(scrollY / max).toFixed(4)})`; });
-  }
-
-  // ---------- 16. A sight follows the mouse and closes on the buttons ----------
-  // The real cursor stays. Over a field the sight steps aside, so it is never in the way of the text cursor.
-  function aim() {
-    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return false;
-    const el = make('i', 'fx-aim', '<b></b><b></b><b></b><b></b>');
-    el.setAttribute('aria-hidden', 'true');
-    document.body.append(el);
-    let x = 0, y = 0, tx = 0, ty = 0, here = false, run = false;
-    const loop = () => {
-      x += (tx - x) * 0.3; y += (ty - y) * 0.3;
-      el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
-      if (Math.abs(tx - x) + Math.abs(ty - y) > 0.2) requestAnimationFrame(loop); else run = false;
-    };
-    addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') return;
-      tx = e.clientX; ty = e.clientY;
-      if (!here) { here = true; x = tx; y = ty; el.classList.add('is-here'); }
-      const t = e.target.closest ? e.target : null;
-      el.classList.toggle('is-on', !!(t && t.closest('.btn')));
-      el.classList.toggle('is-off', !!(t && t.closest('input, select, textarea')));
-      if (!run) { run = true; requestAnimationFrame(loop); }
-    }, { passive: true });
-    root.addEventListener('pointerleave', () => { here = false; el.classList.remove('is-here'); });
-  }
-
-  // ---------- 17. The visitor's own file, in the footer ----------
+  // ---------- 15. The visitor's own file, in the footer ----------
   // Every line is something this visitor really did on this page, with the time on their own clock. Nothing is stored or sent.
   // "requested" and "booked" follow "fx:sent" (js/main.js), so they come on only when a form really went out.
   function file() {
@@ -681,7 +694,7 @@ const FX = {
     document.addEventListener('submit', (e) => { if (e.target.id === 'zip-form' && /^\d{5}$/.test(($('#zip')?.value || '').trim())) done(3); }, true);
   }
 
-  const all = { burst: [burst, 'fx-burst'], flood: [flood, 'fx-flood'], board: [board, 'fx-board-on'], trip: [trip, 'fx-trip'], call: [call, 'fx-call-on'], phone: [phone, 'fx-phone-on'], map: [map, 'fx-map-on'], aurora: [aurora, 'fx-aurora-on'], you: [you, 'fx-you-on'], drop: [drop, 'fx-drop-on'], day1: [day1, 'fx-day1-on'], slot: [slot, 'fx-slot-on'], buzz: [buzz, 'fx-buzz-on'], nums: [nums, 'fx-nums-on'], line: [line, 'fx-line-on'], aim: [aim, 'fx-aim-on'], file: [file, 'fx-file-on'] };
+  const all = { burst: [burst, 'fx-burst'], flood: [flood, 'fx-flood'], board: [board, 'fx-board-on'], trip: [trip, 'fx-trip'], call: [call, 'fx-call-on'], phone: [phone, 'fx-phone-on'], map: [map, 'fx-map-on'], aurora: [aurora, 'fx-aurora-on'], you: [you, 'fx-you-on'], drop: [drop, 'fx-drop-on'], day1: [day1, 'fx-day1-on'], slot: [slot, 'fx-slot-on'], buzz: [buzz, 'fx-buzz-on'], nums: [nums, 'fx-nums-on'], file: [file, 'fx-file-on'] };
   for (const [name, [build, cls]] of Object.entries(all)) {
     if (!FX[name] || (only && !only.includes(name))) continue;
     root.classList.add(cls);
