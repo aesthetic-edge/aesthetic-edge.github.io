@@ -22,4 +22,16 @@ html.intro-on body::before { content: ""; position: fixed; inset: 0; z-index: 99
 .intro__play { grid-area: 1 / 1; z-index: 1; min-height: 56px; padding: 16px 32px; border: 0; border-radius: 999px; background: var(--grad); color: #fff; font: 600 18px/1.2 var(--body); text-shadow: 0 1px 2px rgba(20, 18, 43, .22); cursor: pointer; box-shadow: var(--lift); }
 .intro__btn:focus-visible, .intro__play:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 .intro.is-held .intro__sound { visibility: hidden; }
-@media (prefers-reduced-motion: reduce) { .intro { transition: none; } }
+/* The scroll cue: the same pill as the two buttons, so it reads on the white scenes and on the coloured one. It waits for the
+   first headline, and steps aside while the jelly is up. It sits beside Skip, in the corner: in the middle it would cover the film's labels. */
+.intro__cue { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; padding: 11px 16px; pointer-events: none; cursor: default; box-shadow: none; opacity: 0; transform: translateY(6px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+.intro__cue svg { flex: none; animation: intro-cue 1.9s ease-in-out infinite; }
+.intro__cue.is-up svg { animation-name: intro-cue-up; }
+.intro.is-cued .intro__cue { opacity: 1; transform: none; }
+.intro.is-lifted .intro__cue, .intro.is-held .intro__cue { opacity: 0; transition-duration: .2s; }
+.intro__btn { white-space: nowrap; }
+@media (max-width: 400px) { .intro__bar { gap: 8px; } .intro__cue { padding: 11px 12px; gap: 5px; } }
+@media (max-width: 340px) { .intro__cue span { display: none; } } /* the smallest phones: the arrow alone */
+@keyframes intro-cue { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+@keyframes intro-cue-up { 0%, 100% { transform: rotate(180deg) translateY(-2px); } 50% { transform: rotate(180deg) translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .intro, .intro__cue { transition: none; } .intro__cue svg { animation: none; } .intro__cue.is-up svg { transform: rotate(180deg); } }

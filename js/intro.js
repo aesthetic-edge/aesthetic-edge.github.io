@@ -331,7 +331,7 @@ void main() {
     // jumps: if the page stalls while the site starts under the jelly, the jelly waits instead of skipping ahead). Before
     // that, a spring pulls it to where the scroll says, so it overshoots a little and settles. live: time for the waves.
     let t = 0, prev = 0, live = 0, vel = 0, rate = 1, slosh = 0, sloshV = 0, awake = false, dead = false;
-    const rest = () => { awake = false; prev = 0; t = vel = acc = 0; cv.style.display = 'none'; if (film && vol !== null) { try { film.volume = vol; } catch {} } vol = null; }; // it sank back: the film goes on
+    const rest = () => { awake = false; prev = 0; t = vel = acc = 0; cv.style.display = 'none'; if (el) el.classList.remove('is-lifted'); if (film && vol !== null) { try { film.volume = vol; } catch {} } vol = null; }; // it sank back: the film goes on
     const frame = (clock) => {
       if (dead) return;
       const dt = prev ? Math.min(clock - prev, 34) : 0, sec = dt / 1000, before = vel;
@@ -453,7 +453,7 @@ void main() {
       else { hush(false); untune(1500); cv.remove(); const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); }
     };
     return {
-      wake: () => { if (!awake && !dead) { awake = true; cv.style.display = ''; requestAnimationFrame(frame); } },
+      wake: () => { if (!awake && !dead) { awake = true; cv.style.display = ''; if (el) el.classList.add('is-lifted'); requestAnimationFrame(frame); } }, // the scroll cue steps aside while the jelly is up
       drop: () => { dead = true; cv.remove(); const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); },
     };
   };
@@ -506,6 +506,7 @@ void main() {
   const commit = () => {
     if (washing) return;
     washing = true;
+    if (el) el.classList.add('is-lifted');
     hush(true);
     loud = !!film && !film.muted;
     sfx('wash', 1);
@@ -575,6 +576,8 @@ void main() {
       '<p class="intro__logo" aria-hidden="true">Aesthetic Edge Marketing</p>' + // only on a screen held upright, where the film leaves room above it
       '<button class="intro__play" type="button" hidden>Play the film</button>' +
       '<div class="intro__bar"><button class="intro__btn intro__sound" type="button" aria-pressed="false">Sound on</button>' +
+      // what scrolling does here. Words and one arrow, not a control: Skip and the keyboard already enter the site.
+      '<span class="intro__btn intro__cue" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg><span></span></span>' +
       '<button class="intro__btn intro__skip" type="button">Skip</button></div>';
     film = el.querySelector('.intro__film');
     const glow = el.firstChild, pen = glow.getContext('2d');
@@ -591,7 +594,10 @@ void main() {
     el.querySelector('.intro__skip').onclick = close;
     film.onended = close;
     film.onerror = close;
-    film.onplaying = () => { clearTimeout(wait); clearTimeout(stall); if (!calm && ask !== 'flat' && !made && stage === null) setTimeout(prep, 400); };
+    const cue = el.querySelector('.intro__cue'), swipe = matchMedia('(pointer: coarse)').matches;
+    cue.lastChild.textContent = swipe ? 'Swipe up' : innerWidth < 560 ? 'Scroll' : 'Scroll to enter';
+    if (swipe) cue.classList.add('is-up'); // a finger moves up, a wheel down
+    film.onplaying = () => { clearTimeout(wait); clearTimeout(stall); setTimeout(() => el.classList.add('is-cued'), 1500); /* the cue: once the first headline has been read */ if (!calm && ask !== 'flat' && !made && stage === null) setTimeout(prep, 400); };
     // the line cannot keep up: the second time the large film has to wait (or after 4 s of waiting) the light one takes over at the same moment;
     // if the light one waits 6 s, the visitor is let in
     let waits = 0;
