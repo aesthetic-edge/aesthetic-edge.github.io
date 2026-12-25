@@ -298,7 +298,7 @@ void main() {
     const send = (slot, source) => { try { gl.activeTexture(gl.TEXTURE0 + slot); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source); } catch {} };
     // where a point of the screen falls in the film's picture, the way css/intro.css places it (object-fit: cover, object-position: 50% 54.5%)
     const fr = film.getBoundingClientRect(), gr = glow.getBoundingClientRect(), vw = film.videoWidth || 16, vh = film.videoHeight || 9;
-    const fs = Math.max(fr.width / vw, fr.height / vh), fx = fr.x + (fr.width - vw * fs) * 0.5, fy = fr.y + (fr.height - vh * fs) * 0.545;
+    const fs = Math.max(fr.width / vw, fr.height / vh), fx = fr.x + (fr.width - vw * fs) * 0.5, fy = fr.y + (fr.height - vh * fs) * (el.classList.contains('is-tall') ? 0.5 : 0.545); // as the film is placed in css/intro.css
     gl.uniform2f(U('uFA'), 1 / (k * vw * fs), 1 / (k * vh * fs));
     gl.uniform2f(U('uFB'), -fx / (vw * fs), -fy / (vh * fs));
     gl.uniform4f(U('uGRect'), gr.x * k, gr.y * k, gr.width * k, gr.height * k);
@@ -565,8 +565,11 @@ void main() {
 
   const build = () => {
     const small = matchMedia('(max-width: 900px), (max-height: 600px)').matches; // by screen only: the browser's own guess of the line speed is not reliable
+    // a phone held upright gets the film's upright cut, edge to edge: the same film and sound, laid out for a tall screen.
+    // Only where the screen is at least 8 tall for 5 wide: on a squarer one (a tablet, a small phone under its browser's bars) that cut would lose its top and bottom.
+    const up = matchMedia('(max-aspect-ratio: 5/8) and (max-width: 900px)'), pick = () => (up.matches ? 'media/intro-tall.mp4' : small ? 'media/intro-720.mp4' : 'media/intro-1080.mp4');
     el = document.createElement('div');
-    el.className = 'intro';
+    el.className = up.matches ? 'intro is-tall' : 'intro';
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
     el.setAttribute('aria-label', 'Opening film');
@@ -610,7 +613,7 @@ void main() {
       stall = setTimeout(() => { if (open) (big ? lighter : close)(); }, big ? 4000 : 6000);
     };
     // the browser refused to start it (power saving, its own settings): show a still and a button; a press may start it with sound
-    const held = () => { clearTimeout(wait); film.poster = 'media/intro.webp'; film.currentTime = 3.2; el.classList.add('is-held'); play.hidden = false; play.focus(); }; // 3.2 s: the headline, as the still
+    const held = () => { clearTimeout(wait); film.poster = up.matches ? 'media/intro-tall.webp' : 'media/intro.webp'; film.currentTime = 3.2; el.classList.add('is-held'); play.hidden = false; play.focus(); }; // 3.2 s: the headline, as the still
     play.onclick = () => { el.classList.remove('is-held'); play.hidden = true; film.currentTime = 0; setSound(true); film.play().catch(close); };
     for (const c of document.body.children) c.inert = true;
     document.body.append(el);
@@ -621,7 +624,14 @@ void main() {
     addEventListener('touchend', touch, { passive: true });
     addEventListener('touchcancel', touch, { passive: true });
     document.addEventListener('visibilitychange', vis);
-    film.src = small ? 'media/intro-720.mp4' : 'media/intro-1080.mp4';
+    film.src = pick();
+    // the phone is turned while the film plays: the other cut takes over at the same moment (the two share their timing)
+    up.addEventListener('change', () => {
+      if (!open || washing) return;
+      const t = film.currentTime, m = film.muted, still = el.classList.contains('is-held');
+      el.classList.toggle('is-tall', up.matches); film.src = pick(); film.muted = m;
+      if (still) { film.poster = up.matches ? 'media/intro-tall.webp' : 'media/intro.webp'; film.currentTime = 3.2; } else { film.currentTime = t; film.play().catch(close); }
+    });
     wait = setTimeout(close, 8000); // nothing on screen after 8 s (slow line): let the visitor in
     film.play().catch(held);
     el.tabIndex = -1;

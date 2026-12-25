@@ -15,6 +15,10 @@ html.intro-on body::before { content: ""; position: fixed; inset: 0; z-index: 99
 @media (min-aspect-ratio: 2/1) { .intro__film { -webkit-mask-image: linear-gradient(to right, transparent, #000 1.5%, #000 98.5%, transparent); mask-image: linear-gradient(to right, transparent, #000 1.5%, #000 98.5%, transparent); } }
 @media (max-aspect-ratio: 16/9) { .intro__film { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent); } }
 @media (orientation: portrait) and (max-width: 900px) { .intro__glow { opacity: .6; } } /* the logo above the film stays readable */
+/* A phone held upright plays the film's upright cut (media/intro-tall.mp4), edge to edge. A long screen cuts up to a tenth off each side,
+   a short one up to 5% off its top and bottom; that cut keeps its type inside both. */
+.intro.is-tall .intro__logo { display: none; }
+.intro.is-tall .intro__film { position: absolute; inset: 0; width: 100%; height: 100%; object-position: 50% 50%; -webkit-mask-image: none; mask-image: none; }
 .intro-wash { position: fixed; inset: 0; z-index: 1000; width: 100%; height: 100%; pointer-events: none; } /* the jelly wash on scroll (js/intro.js): a WebGL canvas, or an svg without WebGL */
 .intro__bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 12px; padding: 0 max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); pointer-events: none; }
 .intro__btn { pointer-events: auto; min-height: 44px; padding: 11px 20px; border: 1px solid rgba(20, 18, 43, .1); border-radius: 999px; background: rgba(255, 255, 255, .82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--ink); font: 600 15px/1.2 var(--body); cursor: pointer; box-shadow: 0 10px 26px -16px rgba(20, 18, 43, .5); transition: transform .2s var(--ease), background .2s; }
