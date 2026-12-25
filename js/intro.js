@@ -3,7 +3,7 @@
 // The film plays once per browser session. It does not play for a visitor who asked for reduced motion or data saving,
 // on a very slow connection, or on a link to a part of the page (#book).
 // Browsers do not let a page start sound by itself: the film starts silent (its captions carry it) with a "Sound on" button.
-// Scrolling during the film (wheel, swipe up, arrow down) washes it away in the brand colours and shows the site. The jelly
+// Scrolling during the film (wheel, swipe up, arrow down), or the film's own end, washes it away in the brand colours and shows the site. The jelly
 // follows the scroll: a small scroll lifts it a little and it sinks back, a real one (or a wheel notch, or a key) enters.
 // With the film's sound on, the wash has two small sounds of its own (media/wash.mp3, media/plip.mp3).
 // For checking: ?intro=1 always plays it, ?intro=0 never does, ?intro=flat plays it with the plain wash (no WebGL).
@@ -595,7 +595,9 @@ void main() {
     sound.onclick = () => setSound(film.muted);
     film.onclick = () => setSound(film.muted);
     el.querySelector('.intro__skip').onclick = close;
-    film.onended = close;
+    // the film ran to its end: the site is entered through the same wash as a scroll (a plain fade for reduced motion, see wash()).
+    // If the wash has not taken the film away 2.5 s later (a tab in the background draws nothing), the film leaves by itself.
+    film.onended = () => { wash(0, true); setTimeout(() => { if (open) close(); }, 2500); };
     film.onerror = close;
     const cue = el.querySelector('.intro__cue'), swipe = matchMedia('(pointer: coarse)').matches;
     cue.lastChild.textContent = swipe ? 'Swipe up' : innerWidth < 560 ? 'Scroll' : 'Scroll to enter';
