@@ -1,12 +1,21 @@
 /* The opening film as the site's entrance (js/intro.js). Without that script none of this applies. */
 html.intro-on { overflow: hidden; }
 html.intro-on body::before { content: ""; position: fixed; inset: 0; z-index: 998; background: var(--soft); } /* the page never shows before the film */
-.intro { position: fixed; inset: 0; z-index: 999; display: grid; place-items: center; background: var(--soft); transition: opacity .7s var(--ease), visibility 0s .7s; }
+.intro { position: fixed; inset: 0; z-index: 999; overflow: hidden; display: grid; place-items: center; background: var(--soft); transition: opacity .7s var(--ease), visibility 0s .7s; }
 .intro:focus { outline: none; }
 .intro__logo { display: none; position: absolute; left: 0; right: 0; top: 13vh; margin: 0; text-align: center; color: var(--ink); font: 700 22px/1.2 var(--logo); }
 @media (orientation: portrait) and (max-width: 900px) { .intro__logo { display: block; } }
 .intro.is-out { opacity: 0; visibility: hidden; pointer-events: none; }
-.intro__film { grid-area: 1 / 1; width: 100%; height: 100%; object-fit: contain; cursor: pointer; }
+/* The film fills the screen. On a window wider than the film it grows until 6% of its top and 5% of its bottom are off screen:
+   the headlines and labels that stand still start about 9% from the top and end about 93% down (looked at four frames a second).
+   Never sideways: a headline runs edge to edge. Where it still does not reach (a taller window, a phone held upright),
+   the film's own colours, blurred, carry on to the edge of the screen. */
+.intro__glow { position: absolute; left: 37%; top: 37%; width: 26%; height: 26%; transform: scale(4.4); filter: blur(1vmax); pointer-events: none; }
+.intro__film { position: relative; grid-area: 1 / 1; width: min(100vw, 100vh * 1.9975); width: min(100vw, 100dvh * 1.9975); height: min(100vh, 100vw * .5625); height: min(100dvh, 100vw * .5625); object-fit: cover; object-position: 50% 54.5%; cursor: pointer; }
+@media (min-aspect-ratio: 2/1) { .intro__film { -webkit-mask-image: linear-gradient(to right, transparent, #000 1.5%, #000 98.5%, transparent); mask-image: linear-gradient(to right, transparent, #000 1.5%, #000 98.5%, transparent); } }
+@media (max-aspect-ratio: 16/9) { .intro__film { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent); } }
+@media (orientation: portrait) and (max-width: 900px) { .intro__glow { opacity: .6; } } /* the logo above the film stays readable */
+.intro-wash { position: fixed; inset: 0; z-index: 1000; width: 100%; height: 100%; pointer-events: none; } /* the jelly wash on scroll (js/intro.js): a WebGL canvas, or an svg without WebGL */
 .intro__bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 12px; padding: 0 max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); pointer-events: none; }
 .intro__btn { pointer-events: auto; min-height: 44px; padding: 11px 20px; border: 1px solid rgba(20, 18, 43, .1); border-radius: 999px; background: rgba(255, 255, 255, .82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: var(--ink); font: 600 15px/1.2 var(--body); cursor: pointer; box-shadow: 0 10px 26px -16px rgba(20, 18, 43, .5); transition: transform .2s var(--ease), background .2s; }
 .intro__btn:hover { background: #fff; transform: translateY(-1px); }
