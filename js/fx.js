@@ -468,8 +468,11 @@ void main() {
       const t = now / 1000;
       clouds.forEach(([bx, by, r, , pace], i) => {
         const lean = i === 4 ? 1 : 0.14; // the last cloud goes all the way to the pointer, the others lean a little
-        C.set([bx + (px - bx) * lean + 0.1 * Math.sin(t * pace * 2 + i * 1.9), (by + (py - by) * lean + 0.09 * Math.cos(t * pace * 1.6 + i * 2.7)) * asp,
-          0.5 * Math.sin(t * pace + i * 1.3) - 0.25, r * (1 + 0.1 * Math.sin(t * pace * 3 + i))], i * 4);
+        // each cloud wanders by itself all the time, scroll or no scroll: two swings of different lengths on each axis, so its path
+        // does not repeat for minutes. A swing takes 9 to 21 seconds and carries it up to a quarter of the screen.
+        const w = t * pace;
+        C.set([bx + (px - bx) * lean + 0.19 * Math.sin(w * 3.4 + i * 1.9) + 0.08 * Math.sin(w * 2.1 + i * 4.1), (by + (py - by) * lean + 0.16 * Math.cos(w * 2.8 + i * 2.7) + 0.07 * Math.cos(w * 1.7 + i * 0.6)) * asp,
+          0.8 * Math.sin(w * 1.6 + i * 1.3) - 0.25, r * (1 + 0.16 * Math.sin(w * 4.2 + i))], i * 4);
         K.set([col[i][0] / 255, col[i][1] / 255, col[i][2] / 255, off ? 0 : (i === 4 ? 0.2 : 0.5) * strength], i * 4);
       });
       gl.uniform4fv(uC, C); gl.uniform4fv(uK, K);
