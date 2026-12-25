@@ -17,6 +17,11 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/fx.css">
+<link rel="stylesheet" href="css/intro.css">
+<link rel="preload" href="js/main.js" as="script">
+<link rel="preload" href="js/fx.js" as="script">
+<!-- the opening film as the entrance: once per session, with Skip and Sound buttons -->
+<script src="js/intro.js"></script>
 </head>
 <body>
 
@@ -173,7 +178,12 @@
   <div class="wrap"><p class="footer__small">Results vary by market, offer, pricing and clinic capacity. We don’t guarantee a specific number of patients or revenue. We don’t provide medical advice; all treatments are performed and priced by the clinic.</p></div>
 </footer>
 
-<script src="js/main.js" defer></script>
-<script src="js/fx.js" defer></script>
+<script>
+// The page's own scripts start when the opening film has ended (js/intro.js), so the hero's effects play in front of the visitor.
+// With no film, or if js/intro.js did not load, they start at once.
+(function (go) { window.__intro ? window.__intro.then(go) : go(); })(function () {
+  ['js/main.js', 'js/fx.js'].forEach(function (src) { var s = document.createElement('script'); s.src = src; s.async = false; document.body.appendChild(s); });
+});
+</script>
 </body>
 </html>
