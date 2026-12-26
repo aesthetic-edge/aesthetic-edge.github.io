@@ -297,7 +297,8 @@ void main() {
     const tiny = Object.assign(document.createElement('canvas'), { width: 8, height: 5 }), pen = tiny.getContext('2d'); // so few points that stretching it over the screen gives a smooth blur
     const send = (slot, source) => { try { gl.activeTexture(gl.TEXTURE0 + slot); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source); } catch {} };
     // where a point of the screen falls in the film's picture, the way css/intro.css places it (object-fit: cover, object-position: 50% 54.5%)
-    const fr = film.getBoundingClientRect(), gr = glow.getBoundingClientRect(), vw = film.videoWidth || 16, vh = film.videoHeight || 9;
+    const pic = el.querySelector('.intro__still'); let lent = false; // while the film waits for a press its still is on screen, so the still is what the jelly bends; it also gives the size if the film has none yet
+    const fr = film.getBoundingClientRect(), gr = glow.getBoundingClientRect(), vw = film.videoWidth || pic.naturalWidth || 16, vh = film.videoHeight || pic.naturalHeight || 9;
     const fs = Math.max(fr.width / vw, fr.height / vh), fx = fr.x + (fr.width - vw * fs) * 0.5, fy = fr.y + (fr.height - vh * fs) * (el.classList.contains('is-tall') ? 0.5 : 0.545); // as the film is placed in css/intro.css
     gl.uniform2f(U('uFA'), 1 / (k * vw * fs), 1 / (k * vh * fs));
     gl.uniform2f(U('uFB'), -fx / (vw * fs), -fy / (vh * fs));
@@ -358,7 +359,8 @@ void main() {
       kick = 0;
       slosh = Math.max(-0.6, Math.min(0.9, slosh + sloshV * sec));
       if (!swapped) {
-        if (film.readyState >= 2) send(0, film);
+        const stills = !pic.hidden; // the still is on screen (the film waits for a press, or was pressed and has not started yet)
+        if (film.readyState >= 2 && !stills) send(0, film); else if (stills && !lent && pic.naturalWidth) { send(0, pic); lent = true; }
         try { pen.drawImage(glow, 0, 0, 8, 5); send(1, tiny); } catch {}
         if (t >= GEL.swap) { swapped = true; enter(); }
       }
@@ -576,6 +578,7 @@ void main() {
     el.innerHTML =
       '<canvas class="intro__glow" width="64" height="36" aria-hidden="true"></canvas>' + // the film's own colours, blurred, wherever the film does not reach
       '<video class="intro__film" muted playsinline preload="auto"></video>' +
+      '<img class="intro__still" alt="" hidden>' + // the film's still, over the film, while the film waits for a press (see held)
       '<p class="intro__logo" aria-hidden="true">Aesthetic Edge Marketing</p>' + // only on a screen held upright, where the film leaves room above it
       '<button class="intro__play" type="button" hidden>Play the film</button>' +
       '<div class="intro__bar"><button class="intro__btn intro__sound" type="button" aria-pressed="false">Sound on</button>' +
@@ -586,14 +589,14 @@ void main() {
     const glow = el.firstChild, pen = glow.getContext('2d');
     const paint = () => {
       if (!open) return;
-      if (film.readyState >= 2) pen.drawImage(film, 0, 0, glow.width, glow.height);
+      if (film.readyState >= 2 && !el.classList.contains('is-held')) pen.drawImage(film, 0, 0, glow.width, glow.height);
       if (film.requestVideoFrameCallback) film.requestVideoFrameCallback(paint); else requestAnimationFrame(paint);
     };
     paint();
-    const play = el.querySelector('.intro__play'), sound = el.querySelector('.intro__sound');
+    const play = el.querySelector('.intro__play'), sound = el.querySelector('.intro__sound'), pic = el.querySelector('.intro__still');
     const setSound = (on) => { if (on) tune(); film.muted = !on; sound.setAttribute('aria-pressed', on); sound.textContent = on ? 'Sound off' : 'Sound on'; };
     sound.onclick = () => setSound(film.muted);
-    film.onclick = () => setSound(film.muted);
+    film.onclick = () => (el.classList.contains('is-held') ? play.click() : setSound(film.muted)); // on the still, a tap anywhere starts the film
     el.querySelector('.intro__skip').onclick = close;
     // the film ran to its end: the site is entered through the same wash as a scroll (a plain fade for reduced motion, see wash()).
     // If the wash has not taken the film away 2.5 s later (a tab in the background draws nothing), the film leaves by itself.
@@ -602,7 +605,7 @@ void main() {
     const cue = el.querySelector('.intro__cue'), swipe = matchMedia('(pointer: coarse)').matches;
     cue.lastChild.textContent = swipe ? 'Swipe up' : innerWidth < 560 ? 'Scroll' : 'Scroll to enter';
     if (swipe) cue.classList.add('is-up'); // a finger moves up, a wheel down
-    film.onplaying = () => { clearTimeout(wait); clearTimeout(stall); setTimeout(() => el.classList.add('is-cued'), 1500); /* the cue: once the first headline has been read */ if (!calm && ask !== 'flat' && !made && stage === null) setTimeout(prep, 400); };
+    film.onplaying = () => { clearTimeout(wait); clearTimeout(stall); pic.hidden = true; setTimeout(() => el.classList.add('is-cued'), 1500); /* the cue: once the first headline has been read */ if (!calm && ask !== 'flat' && !made && stage === null) setTimeout(prep, 400); };
     // the line cannot keep up: the second time the large film has to wait (or after 4 s of waiting) the light one takes over at the same moment;
     // if the light one waits 6 s, the visitor is let in
     let waits = 0;
@@ -614,9 +617,16 @@ void main() {
       if (big && ++waits >= 2) return lighter();
       stall = setTimeout(() => { if (open) (big ? lighter : close)(); }, big ? 4000 : 6000);
     };
-    // the browser refused to start it (power saving, its own settings): show a still and a button; a press may start it with sound
-    const held = () => { clearTimeout(wait); film.poster = up.matches ? 'media/intro-tall.webp' : 'media/intro.webp'; film.currentTime = 3.2; el.classList.add('is-held'); play.hidden = false; play.focus(); }; // 3.2 s: the headline, as the still
-    play.onclick = () => { el.classList.remove('is-held'); play.hidden = true; film.currentTime = 0; setSound(true); film.play().catch(close); };
+    // the browser refused to start it (a phone that saves power, its own settings): a still of the film and a button; a press may start it with sound.
+    // The still is a picture of its own, fetched with the film, not the film's poster: on an iPhone the poster way showed an empty screen
+    // (seen 2026-12-26, probably Low Power Mode). It stays until the film really plays.
+    const frame = () => (up.matches ? 'media/intro-tall.webp' : 'media/intro.webp');
+    const show = () => { if (pic.getAttribute('src') !== frame()) pic.src = frame(); pic.hidden = false; };
+    const tint = () => { if (open && pic.naturalWidth && el.classList.contains('is-held')) pen.drawImage(pic, 0, 0, glow.width, glow.height); }; // its colours beside it, as with the film
+    pic.onload = tint;
+    const held = () => { clearTimeout(wait); show(); el.classList.add('is-held'); tint(); play.hidden = false; play.focus(); };
+    // nothing of the film may be loaded yet: if it has not started 8 s after the press (slow line), the visitor is let in
+    play.onclick = () => { el.classList.remove('is-held'); play.hidden = true; film.currentTime = 0; setSound(true); clearTimeout(wait); wait = setTimeout(close, 8000); film.play().catch(close); };
     for (const c of document.body.children) c.inert = true;
     document.body.append(el);
     addEventListener('keydown', key);
@@ -627,12 +637,13 @@ void main() {
     addEventListener('touchcancel', touch, { passive: true });
     document.addEventListener('visibilitychange', vis);
     film.src = pick();
+    pic.src = frame(); // hidden; ready if the film may not start
     // the phone is turned while the film plays: the other cut takes over at the same moment (the two share their timing)
     up.addEventListener('change', () => {
       if (!open || washing) return;
       const t = film.currentTime, m = film.muted, still = el.classList.contains('is-held');
       el.classList.toggle('is-tall', up.matches); film.src = pick(); film.muted = m;
-      if (still) { film.poster = up.matches ? 'media/intro-tall.webp' : 'media/intro.webp'; film.currentTime = 3.2; } else { film.currentTime = t; film.play().catch(close); }
+      if (still) show(); else { film.currentTime = t; film.play().catch(close); }
     });
     wait = setTimeout(close, 8000); // nothing on screen after 8 s (slow line): let the visitor in
     film.play().catch(held);
